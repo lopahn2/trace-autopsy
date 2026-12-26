@@ -5,5 +5,5 @@ dist
 !.env.example
 .DS_Store
 *.tsbuildinfo
-notices
-records/*.sentry
+/notices
+/records/*.sentry
