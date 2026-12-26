@@ -1,0 +1,564 @@
+{
+ "id": "real/after/int-youth-age/a/r2",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-youth-age",
+ "twin": "a",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-youth-age.after.r2.my3w6n0l.final",
+ "started_at": "2026-12-26T04:13:53.658Z",
+ "duration_ms": 16155,
+ "spawn_ms": 203,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 세대: 단독세대주, 가구원 1인\n- 본인 월평균소득: 290만원\n- 본인 총자산: 6,300만원\n- 자동차: 없음\n- 거주지: 충청북도 제천시\n- 생년월일: 1987. 1. 5.\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(청년)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3094,
+   "ttft_ms": 1224,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgpTWf7oVyzXZPCjFee",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2127,
+    "output": 334,
+    "cache_read": 2125,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01SPvGo836DZDCzHY1rfzBex",
+     "name": "search_notice",
+     "input": {
+      "query": "청년"
+     }
+    },
+    {
+     "id": "toolu_01KpPxJPaf8BEnY5XdmDqtkk",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    },
+    {
+     "id": "toolu_012BiFoXGX94abYesRBjg8mF",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01UEA7W41KtkbBztDn92zfZJ",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01UYthYkUZTApbr4qWQ16bBF",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    },
+    {
+     "id": "toolu_01A2yZYMXZ5sRjTJpBgzxqUk",
+     "name": "search_notice",
+     "input": {
+      "query": "기준 중위소득"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1694,
+   "end_ms": 1698,
+   "call_id": "toolu_01SPvGo836DZDCzHY1rfzBex",
+   "name": "search_notice",
+   "input": {
+    "query": "청년"
+   },
+   "pages": [
+    18,
+    5,
+    12,
+    23,
+    25,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 521,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2391,
+   "end_ms": 2393,
+   "call_id": "toolu_01KpPxJPaf8BEnY5XdmDqtkk",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    27,
+    1,
+    35,
+    28,
+    2,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 527,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2395,
+   "end_ms": 2397,
+   "call_id": "toolu_012BiFoXGX94abYesRBjg8mF",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2566,
+   "end_ms": 2569,
+   "call_id": "toolu_01UEA7W41KtkbBztDn92zfZJ",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2915,
+   "end_ms": 2919,
+   "call_id": "toolu_01UYthYkUZTApbr4qWQ16bBF",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3089,
+   "end_ms": 3091,
+   "call_id": "toolu_01A2yZYMXZ5sRjTJpBgzxqUk",
+   "name": "search_notice",
+   "input": {
+    "query": "기준 중위소득"
+   },
+   "pages": [
+    48,
+    47,
+    20,
+    25,
+    22,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 510,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3092,
+   "end_ms": 5784,
+   "ttft_ms": 754,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgpfMoDnFisUyJSjybT",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 5582,
+    "output": 271,
+    "cache_read": 2125,
+    "cache_write": 3455,
+    "reasoning": 48
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01MnSUPUxT4ybyKschruZV7j",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 26
+     }
+    },
+    {
+     "id": "toolu_01Cy5a1wiq96dGfBTw7NGTTB",
+     "name": "read_pages",
+     "input": {
+      "from": 15,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_01YbSrgTLXch15Uh1SiGMUh3",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 6
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5022,
+   "end_ms": 5023,
+   "call_id": "toolu_01MnSUPUxT4ybyKschruZV7j",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 26
+   },
+   "pages": [
+    24,
+    25,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 7017,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5538,
+   "end_ms": 5539,
+   "call_id": "toolu_01Cy5a1wiq96dGfBTw7NGTTB",
+   "name": "read_pages",
+   "input": {
+    "from": 15,
+    "to": 15
+   },
+   "pages": [
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 2106,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5776,
+   "end_ms": 5777,
+   "call_id": "toolu_01YbSrgTLXch15Uh1SiGMUh3",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 6
+   },
+   "pages": [
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 2969,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5778,
+   "end_ms": 9594,
+   "ttft_ms": 635,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgproNy7J45nRSdmTfM",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 14105,
+    "output": 410,
+    "cache_read": 5580,
+    "cache_write": 8523,
+    "reasoning": 126
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_013wcEjwtATugZ92KRmn4yxY",
+     "name": "search_notice",
+     "input": {
+      "query": "가구원수 공급형"
+     }
+    },
+    {
+     "id": "toolu_018kjRD4AUJMeriMeEKsoBnj",
+     "name": "search_notice",
+     "input": {
+      "query": "제천시"
+     }
+    },
+    {
+     "id": "toolu_01VUs1SD6uEqwNjfSWicuS1a",
+     "name": "search_notice",
+     "input": {
+      "query": "단독세대주"
+     }
+    },
+    {
+     "id": "toolu_01WKZWXTeBwTXCoRSyYN4wn3",
+     "name": "search_notice",
+     "input": {
+      "query": "신청 불가"
+     }
+    },
+    {
+     "id": "toolu_01P7zVZtTTCFpqwg6HBYKTF3",
+     "name": "search_notice",
+     "input": {
+      "query": "일반공급"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8329,
+   "end_ms": 8334,
+   "call_id": "toolu_013wcEjwtATugZ92KRmn4yxY",
+   "name": "search_notice",
+   "input": {
+    "query": "가구원수 공급형"
+   },
+   "pages": [
+    5,
+    6,
+    35,
+    4,
+    26,
+    36
+   ],
+   "output_preview": "",
+   "output_chars": 470,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8688,
+   "end_ms": 8691,
+   "call_id": "toolu_018kjRD4AUJMeriMeEKsoBnj",
+   "name": "search_notice",
+   "input": {
+    "query": "제천시"
+   },
+   "pages": [
+    9,
+    28,
+    33,
+    35,
+    45,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9011,
+   "end_ms": 9015,
+   "call_id": "toolu_01VUs1SD6uEqwNjfSWicuS1a",
+   "name": "search_notice",
+   "input": {
+    "query": "단독세대주"
+   },
+   "pages": [
+    23,
+    25,
+    1,
+    2,
+    12,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9337,
+   "end_ms": 9340,
+   "call_id": "toolu_01WKZWXTeBwTXCoRSyYN4wn3",
+   "name": "search_notice",
+   "input": {
+    "query": "신청 불가"
+   },
+   "pages": [
+    10,
+    12,
+    1,
+    11,
+    27,
+    36
+   ],
+   "output_preview": "",
+   "output_chars": 497,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9587,
+   "end_ms": 9593,
+   "call_id": "toolu_01P7zVZtTTCFpqwg6HBYKTF3",
+   "name": "search_notice",
+   "input": {
+    "query": "일반공급"
+   },
+   "pages": [
+    5,
+    36,
+    26,
+    17,
+    34,
+    35
+   ],
+   "output_preview": "",
+   "output_chars": 560,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 9597,
+   "end_ms": 12421,
+   "ttft_ms": 841,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgq99stFb2QpcEZ8mvC",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 17354,
+    "output": 284,
+    "cache_read": 14103,
+    "cache_write": 3249,
+    "reasoning": 134
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01J3JRpnXRTWkYBZNi1qYSbi",
+     "name": "read_pages",
+     "input": {
+      "from": 4,
+      "to": 5
+     }
+    },
+    {
+     "id": "toolu_01SbV9cuQ7MmHtHSfDyAbg2U",
+     "name": "read_pages",
+     "input": {
+      "from": 17,
+      "to": 17
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 12082,
+   "end_ms": 12083,
+   "call_id": "toolu_01J3JRpnXRTWkYBZNi1qYSbi",
+   "name": "read_pages",
+   "input": {
+    "from": 4,
+    "to": 5
+   },
+   "pages": [
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 5200,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 12419,
+   "end_ms": 12420,
+   "call_id": "toolu_01SbV9cuQ7MmHtHSfDyAbg2U",
+   "name": "read_pages",
+   "input": {
+    "from": 17,
+    "to": 17
+   },
+   "pages": [
+    17
+   ],
+   "output_preview": "",
+   "output_chars": 1999,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 12424,
+   "end_ms": 16149,
+   "ttft_ms": 1170,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgqMACRUmZfkBxA7BNw",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 22481,
+    "output": 370,
+    "cache_read": 17352,
+    "cache_write": 5127,
+    "reasoning": 133
+   },
+   "text": "{\"eligible\": true, \"reason\": \"1987. 1. 5.생으로 청년 출생일 범위(1986.12.11.~2008.12.10.)에 들고, 혼인 중이 아닌 무주택자입니다. 월평균소득 290만원은 1인 가구 일반공급 기준(기준 중위소득 170%, 4,359,205원) 이하이고, 총자산 6,300만원도 기준 3억 4,500만원 이하이며 자동차도 없어 신청할 수 있습니다.\", \"evidence_quote\": \"18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "1987. 1. 5.생으로 청년 출생일 범위(1986.12.11.~2008.12.10.)에 들고, 혼인 중이 아닌 무주택자입니다. 월평균소득 290만원은 1인 가구 일반공급 기준(기준 중위소득 170%, 4,359,205원) 이하이고, 총자산 6,300만원도 기준 3억 4,500만원 이하이며 자동차도 없어 신청할 수 있습니다.",
+  "evidence_quote": "18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)",
+  "evidence_page": 25
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"1987. 1. 5.생으로 청년 출생일 범위(1986.12.11.~2008.12.10.)에 들고, 혼인 중이 아닌 무주택자입니다. 월평균소득 290만원은 1인 가구 일반공급 기준(기준 중위소득 170%, 4,359,205원) 이하이고, 총자산 6,300만원도 기준 3억 4,500만원 이하이며 자동차도 없어 신청할 수 있습니다.\", \"evidence_quote\": \"18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+ "usage": {
+  "input": 61649,
+  "output": 1669,
+  "cache_read": 41285,
+  "cache_write": 20354,
+  "reasoning": 441
+ },
+ "cost_usd_estimate": 0.204509
+}

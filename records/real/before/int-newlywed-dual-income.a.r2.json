@@ -1,0 +1,284 @@
+{
+ "id": "real/before/int-newlywed-dual-income/a/r2",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "int-newlywed-dual-income",
+ "twin": "a",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-newlywed-dual-income.before.r2.my3w6n0v.final",
+ "started_at": "2026-12-26T04:13:34.088Z",
+ "duration_ms": 9549,
+ "spawn_ms": 162,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 혼인 중 (2024. 3. 혼인신고)\n- 주택: 부부 모두 무주택\n- 세대: 가구원 2인: 부부 (자녀 없음, 임신 중 아님)\n- 맞벌이 여부: 맞벌이 (부부 모두 근로소득이 있음)\n- 세대 총자산: 1억 9,000만원 (자동차 포함)\n- 자동차: 1대, 차량가액 2,000만원\n- 거주지: 충청북도 제천시\n- 세대 월평균소득: 770만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(신혼부부)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2408,
+   "ttft_ms": 991,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgo1XSYt3YHTEht8eZN",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2060,
+    "output": 245,
+    "cache_read": 2058,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_015LJZdHEqpTdsKficfMctzJ",
+     "name": "search_notice",
+     "input": {
+      "query": "신혼부부 소득"
+     }
+    },
+    {
+     "id": "toolu_01Y217ReaFq5duq7LLjaQYa1",
+     "name": "search_notice",
+     "input": {
+      "query": "맞벌이"
+     }
+    },
+    {
+     "id": "toolu_013EJrTDxCuKgKSEnpaem8Cu",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01XHUSChz64X8WgUvqcN5Wat",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1522,
+   "end_ms": 1531,
+   "call_id": "toolu_015LJZdHEqpTdsKficfMctzJ",
+   "name": "search_notice",
+   "input": {
+    "query": "신혼부부 소득"
+   },
+   "pages": [
+    48,
+    25,
+    23,
+    24,
+    17,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 506,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2042,
+   "end_ms": 2046,
+   "call_id": "toolu_01Y217ReaFq5duq7LLjaQYa1",
+   "name": "search_notice",
+   "input": {
+    "query": "맞벌이"
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 197,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2067,
+   "end_ms": 2071,
+   "call_id": "toolu_013EJrTDxCuKgKSEnpaem8Cu",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2402,
+   "end_ms": 2403,
+   "call_id": "toolu_01XHUSChz64X8WgUvqcN5Wat",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 31572,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2407,
+   "end_ms": 4370,
+   "ttft_ms": 769,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgoAmoqV1eztf4aa4xh",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 14053,
+    "output": 222,
+    "cache_read": 2058,
+    "cache_write": 11993,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_014xfjDxR8bzgjposxiQ4q26",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 16
+     }
+    },
+    {
+     "id": "toolu_01XnhX2Dis5jU7ikxepgBSWW",
+     "name": "read_pages",
+     "input": {
+      "from": 17,
+      "to": 19
+     }
+    },
+    {
+     "id": "toolu_01WJbJWuzM7nTRt9m2uSrjBK",
+     "name": "read_pages",
+     "input": {
+      "from": 23,
+      "to": 26
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3653,
+   "end_ms": 3654,
+   "call_id": "toolu_014xfjDxR8bzgjposxiQ4q26",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 16
+   },
+   "pages": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "output_preview": "",
+   "output_chars": 9900,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4137,
+   "end_ms": 4138,
+   "call_id": "toolu_01XnhX2Dis5jU7ikxepgBSWW",
+   "name": "read_pages",
+   "input": {
+    "from": 17,
+    "to": 19
+   },
+   "pages": [
+    17,
+    18,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 6695,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4363,
+   "end_ms": 4364,
+   "call_id": "toolu_01WJbJWuzM7nTRt9m2uSrjBK",
+   "name": "read_pages",
+   "input": {
+    "from": 23,
+    "to": 26
+   },
+   "pages": [
+    23,
+    24,
+    25,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 8435,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4368,
+   "end_ms": 9544,
+   "ttft_ms": 1119,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgoK4tBgmnvh9oZ3915",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 33192,
+    "output": 542,
+    "cache_read": 14051,
+    "cache_write": 19139,
+    "reasoning": 290
+   },
+   "text": "{\"eligible\": true, \"reason\": \"2024년 3월 혼인신고로 혼인기간이 7년 이내이고 부부 모두 무주택이며, 맞벌이 2인 가구의 소득기준은 기준 중위소득의 190%(150%+맞벌이 30%p+2인 10%p)인 7,978,655원이라 월평균소득 770만원은 기준 이하입니다. 총자산 1억 9,000만원과 자동차 2,000만원도 각각 기준(345,000,000원, 45,420,000원) 이하이므로 신청할 수 있습니다.\", \"evidence_quote\": \"① 신혼부부 맞벌이 우대비율 : 30%p 가산\", \"evidence_page\": 24}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "2024년 3월 혼인신고로 혼인기간이 7년 이내이고 부부 모두 무주택이며, 맞벌이 2인 가구의 소득기준은 기준 중위소득의 190%(150%+맞벌이 30%p+2인 10%p)인 7,978,655원이라 월평균소득 770만원은 기준 이하입니다. 총자산 1억 9,000만원과 자동차 2,000만원도 각각 기준(345,000,000원, 45,420,000원) 이하이므로 신청할 수 있습니다.",
+  "evidence_quote": "① 신혼부부 맞벌이 우대비율 : 30%p 가산",
+  "evidence_page": 24
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"2024년 3월 혼인신고로 혼인기간이 7년 이내이고 부부 모두 무주택이며, 맞벌이 2인 가구의 소득기준은 기준 중위소득의 190%(150%+맞벌이 30%p+2인 10%p)인 7,978,655원이라 월평균소득 770만원은 기준 이하입니다. 총자산 1억 9,000만원과 자동차 2,000만원도 각각 기준(345,000,000원, 45,420,000원) 이하이므로 신청할 수 있습니다.\", \"evidence_quote\": \"① 신혼부부 맞벌이 우대비율 : 30%p 가산\", \"evidence_page\": 24}",
+ "usage": {
+  "input": 49305,
+  "output": 1009,
+  "cache_read": 18167,
+  "cache_write": 31132,
+  "reasoning": 290
+ },
+ "cost_usd_estimate": 0.2728934
+}

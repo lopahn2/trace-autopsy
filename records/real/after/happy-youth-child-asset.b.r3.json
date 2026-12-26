@@ -1,0 +1,390 @@
+{
+ "id": "real/after/happy-youth-child-asset/b/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "happy-youth-child-asset",
+ "twin": "b",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-youth-child-asset.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:07:49.650Z",
+ "duration_ms": 11469,
+ "spawn_ms": 155,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 생년월일: 1993. 8. 2.\n- 세대: 세대주. 가구원 2인: 본인과 자녀 1명(2024. 9. 출생, 같은 주민등록표에 올라 있음)\n- 세대 월평균소득: 380만원\n- 자동차: 1대, 차량가액 1,200만원\n- 거주지: 서울특별시 중랑구\n- 하는 일: 직장인 (재직 중)\n- 청약통장: 주택청약종합저축 가입\n- 세대 총자산: 2억 9,000만원 (자동차 포함)\n\n이 신청자는 이 공고의 행복주택 청년 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3674,
+   "ttft_ms": 844,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgMcuhrpHH3VAZByT2B",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2223,
+    "output": 464,
+    "cache_read": 2221,
+    "cache_write": 0,
+    "reasoning": 17
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01WqpLeYZeSnz5pJfbiXSRC9",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 계층 신청자격"
+     }
+    },
+    {
+     "id": "toolu_01EU6CqXty3Fwi94wrezW3pi",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01DPp36Kho8GgiRMo665sxGs",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01T5CML4GJk2ggjdBuJEV2De",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01AdVaHiFZJNGJizUwXPk21k",
+     "name": "search_notice",
+     "input": {
+      "query": "청약통장"
+     }
+    },
+    {
+     "id": "toolu_01RnkEBs1sswwD9mroWz8JjG",
+     "name": "search_notice",
+     "input": {
+      "query": "만 39세"
+     }
+    },
+    {
+     "id": "toolu_011vw6rBKyvAeJhjKTTLg8PC",
+     "name": "search_notice",
+     "input": {
+      "query": "자녀"
+     }
+    },
+    {
+     "id": "toolu_013wCofuVex3VWxaJpEvbVuq",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1508,
+   "end_ms": 1515,
+   "call_id": "toolu_01WqpLeYZeSnz5pJfbiXSRC9",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 계층 신청자격"
+   },
+   "pages": [
+    1,
+    4,
+    31,
+    3,
+    8,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1877,
+   "end_ms": 1880,
+   "call_id": "toolu_01EU6CqXty3Fwi94wrezW3pi",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2136,
+   "end_ms": 2138,
+   "call_id": "toolu_01DPp36Kho8GgiRMo665sxGs",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2594,
+   "end_ms": 2595,
+   "call_id": "toolu_01T5CML4GJk2ggjdBuJEV2De",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    27,
+    29,
+    30,
+    6,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2848,
+   "end_ms": 2850,
+   "call_id": "toolu_01AdVaHiFZJNGJizUwXPk21k",
+   "name": "search_notice",
+   "input": {
+    "query": "청약통장"
+   },
+   "pages": [
+    9,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 199,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3142,
+   "end_ms": 3144,
+   "call_id": "toolu_01RnkEBs1sswwD9mroWz8JjG",
+   "name": "search_notice",
+   "input": {
+    "query": "만 39세"
+   },
+   "pages": [
+    1,
+    8,
+    22,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 367,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3476,
+   "end_ms": 3478,
+   "call_id": "toolu_011vw6rBKyvAeJhjKTTLg8PC",
+   "name": "search_notice",
+   "input": {
+    "query": "자녀"
+   },
+   "pages": [
+    5,
+    6,
+    12,
+    11,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 544,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3667,
+   "end_ms": 3669,
+   "call_id": "toolu_013wCofuVex3VWxaJpEvbVuq",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3672,
+   "end_ms": 6357,
+   "ttft_ms": 626,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgMsUoWE6KhH7U6861h",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6778,
+    "output": 299,
+    "cache_read": 2221,
+    "cache_write": 4555,
+    "reasoning": 82
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_018Uck333cw6EozMnDiyekve",
+     "name": "read_pages",
+     "input": {
+      "from": 8,
+      "to": 9
+     }
+    },
+    {
+     "id": "toolu_01WjRMUp33arL7as31A9AHrL",
+     "name": "read_pages",
+     "input": {
+      "from": 5,
+      "to": 5
+     }
+    },
+    {
+     "id": "toolu_017fhBe1RfcPtWqo72vaBvj3",
+     "name": "search_notice",
+     "input": {
+      "query": "가구원수별 2인 120% 소득금액"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5537,
+   "end_ms": 5538,
+   "call_id": "toolu_018Uck333cw6EozMnDiyekve",
+   "name": "read_pages",
+   "input": {
+    "from": 8,
+    "to": 9
+   },
+   "pages": [
+    8,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 4708,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6059,
+   "end_ms": 6060,
+   "call_id": "toolu_01WjRMUp33arL7as31A9AHrL",
+   "name": "read_pages",
+   "input": {
+    "from": 5,
+    "to": 5
+   },
+   "pages": [
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 1874,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6347,
+   "end_ms": 6352,
+   "call_id": "toolu_017fhBe1RfcPtWqo72vaBvj3",
+   "name": "search_notice",
+   "input": {
+    "query": "가구원수별 2인 120% 소득금액"
+   },
+   "pages": [
+    10,
+    8,
+    6,
+    12,
+    11,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 538,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6355,
+   "end_ms": 11463,
+   "ttft_ms": 609,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgN4wNw9oUVbUVA9zqN",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 12319,
+    "output": 544,
+    "cache_read": 6776,
+    "cache_write": 5541,
+    "reasoning": 324
+   },
+   "text": "{\"eligible\": false, \"reason\": \"세대주인 2인 가구로 2023. 3. 28. 이후 출생한 자녀 1명이 있어 10% 가산된 총자산 기준 2억 7,600만원이 적용되는데, 세대 총자산이 2억 9,000만원이어서 기준을 넘습니다. 나이, 혼인, 무주택, 소득(380만원, 기준 7,039,524원 이하), 자동차가액, 거주지, 청약통장 요건은 충족합니다.\", \"evidence_quote\": \"1인         120%    276,000,000원    49,960,000원\", \"evidence_page\": 8}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "세대주인 2인 가구로 2023. 3. 28. 이후 출생한 자녀 1명이 있어 10% 가산된 총자산 기준 2억 7,600만원이 적용되는데, 세대 총자산이 2억 9,000만원이어서 기준을 넘습니다. 나이, 혼인, 무주택, 소득(380만원, 기준 7,039,524원 이하), 자동차가액, 거주지, 청약통장 요건은 충족합니다.",
+  "evidence_quote": "1인         120%    276,000,000원    49,960,000원",
+  "evidence_page": 8
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"세대주인 2인 가구로 2023. 3. 28. 이후 출생한 자녀 1명이 있어 10% 가산된 총자산 기준 2억 7,600만원이 적용되는데, 세대 총자산이 2억 9,000만원이어서 기준을 넘습니다. 나이, 혼인, 무주택, 소득(380만원, 기준 7,039,524원 이하), 자동차가액, 거주지, 청약통장 요건은 충족합니다.\", \"evidence_quote\": \"1인         120%    276,000,000원    49,960,000원\", \"evidence_page\": 8}",
+ "usage": {
+  "input": 21320,
+  "output": 1307,
+  "cache_read": 11218,
+  "cache_write": 10096,
+  "reasoning": 423
+ },
+ "cost_usd_estimate": 0.1091756
+}

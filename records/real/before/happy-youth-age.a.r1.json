@@ -1,0 +1,291 @@
+{
+ "id": "real/before/happy-youth-age/a/r1",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "happy-youth-age",
+ "twin": "a",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-youth-age.before.r1.my3v1fb8.final",
+ "started_at": "2026-12-26T03:29:48.599Z",
+ "duration_ms": 10137,
+ "spawn_ms": 186,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 세대: 부모의 주민등록표에 함께 올라 있는 세대원\n- 본인 월평균소득: 330만원\n- 본인 총자산: 7,400만원\n- 자동차: 없음\n- 거주지: 서울특별시 중랑구\n- 일한 기간: 소득이 있는 업무에 종사한 기간 총 13년 (지금도 재직 중)\n- 청약통장: 주택청약종합저축 가입\n- 생년월일: 1987. 1. 20.\n\n이 신청자는 이 공고의 행복주택 청년 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2574,
+   "ttft_ms": 1129,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdTUo7f34j4KDuUyUGx",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2051,
+    "output": 254,
+    "cache_read": 1191,
+    "cache_write": 858,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_016qB86HCFwUWETkPVpzijaC",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 계층"
+     }
+    },
+    {
+     "id": "toolu_01YU32HisCzpjDUmhEHhcrnH",
+     "name": "search_notice",
+     "input": {
+      "query": "소득이 있는 업무에 종사한 기간"
+     }
+    },
+    {
+     "id": "toolu_01XoKkZYY5JYRcJ7AnPR53Ph",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_015qwkNZKjFzBCoNSBCDdK8f",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1578,
+   "end_ms": 1580,
+   "call_id": "toolu_016qB86HCFwUWETkPVpzijaC",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 계층"
+   },
+   "pages": [
+    3,
+    8,
+    4,
+    31,
+    1,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 526,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2067,
+   "end_ms": 2069,
+   "call_id": "toolu_01YU32HisCzpjDUmhEHhcrnH",
+   "name": "search_notice",
+   "input": {
+    "query": "소득이 있는 업무에 종사한 기간"
+   },
+   "pages": [
+    9,
+    23,
+    31,
+    8,
+    1,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 561,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2281,
+   "end_ms": 2282,
+   "call_id": "toolu_01XoKkZYY5JYRcJ7AnPR53Ph",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2566,
+   "end_ms": 2567,
+   "call_id": "toolu_015qwkNZKjFzBCoNSBCDdK8f",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 17569,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2570,
+   "end_ms": 5171,
+   "ttft_ms": 758,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdTeGdEWbkvK15rhWz2",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 12786,
+    "output": 270,
+    "cache_read": 2049,
+    "cache_write": 10735,
+    "reasoning": 47
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01V6XraNK9cCWM31HF717b9t",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_01GcyjxNizZQNGGkGS7YAwwu",
+     "name": "read_pages",
+     "input": {
+      "from": 11,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_01C1mKZcUHytQ1bAFVB9gBUk",
+     "name": "read_pages",
+     "input": {
+      "from": 27,
+      "to": 31
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4401,
+   "end_ms": 4402,
+   "call_id": "toolu_01V6XraNK9cCWM31HF717b9t",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11417,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4833,
+   "end_ms": 4834,
+   "call_id": "toolu_01GcyjxNizZQNGGkGS7YAwwu",
+   "name": "read_pages",
+   "input": {
+    "from": 11,
+    "to": 15
+   },
+   "pages": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 13397,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5167,
+   "end_ms": 5168,
+   "call_id": "toolu_01C1mKZcUHytQ1bAFVB9gBUk",
+   "name": "read_pages",
+   "input": {
+    "from": 27,
+    "to": 31
+   },
+   "pages": [
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 12282,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5170,
+   "end_ms": 10131,
+   "ttft_ms": 751,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdTqLdsF83ZvpVEe82Q",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 36907,
+    "output": 584,
+    "cache_read": 12784,
+    "cache_write": 24121,
+    "reasoning": 275
+   },
+   "text": "{\"eligible\": true, \"reason\": \"1987. 1. 20.생으로 청년의 출생일 범위(1986.12.23.~2007.12.22.)에 들어 '청년' 요건으로 신청할 수 있으며, 업무 종사기간 5년 이내 제한은 '사회초년생'에만 적용되어 13년 근무는 문제가 되지 않습니다. 혼인 중이 아닌 무주택자이고, 세대원이라 본인 기준으로 보는 소득 330만원(기준 4,576,036원 이하)과 총자산 7,400만원(기준 25,100만원 이하), 자동차, 청약통장, 거주지(서울) 요건도 모두 충족합니다.\", \"evidence_quote\": \"청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)\", \"evidence_page\": 1}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "1987. 1. 20.생으로 청년의 출생일 범위(1986.12.23.~2007.12.22.)에 들어 '청년' 요건으로 신청할 수 있으며, 업무 종사기간 5년 이내 제한은 '사회초년생'에만 적용되어 13년 근무는 문제가 되지 않습니다. 혼인 중이 아닌 무주택자이고, 세대원이라 본인 기준으로 보는 소득 330만원(기준 4,576,036원 이하)과 총자산 7,400만원(기준 25,100만원 이하), 자동차, 청약통장, 거주지(서울) 요건도 모두 충족합니다.",
+  "evidence_quote": "청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)",
+  "evidence_page": 1
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"1987. 1. 20.생으로 청년의 출생일 범위(1986.12.23.~2007.12.22.)에 들어 '청년' 요건으로 신청할 수 있으며, 업무 종사기간 5년 이내 제한은 '사회초년생'에만 적용되어 13년 근무는 문제가 되지 않습니다. 혼인 중이 아닌 무주택자이고, 세대원이라 본인 기준으로 보는 소득 330만원(기준 4,576,036원 이하)과 총자산 7,400만원(기준 25,100만원 이하), 자동차, 청약통장, 거주지(서울) 요건도 모두 충족합니다.\", \"evidence_quote\": \"청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)\", \"evidence_page\": 1}",
+ "usage": {
+  "input": 51744,
+  "output": 1108,
+  "cache_read": 16024,
+  "cache_write": 35714,
+  "reasoning": 322
+ },
+ "cost_usd_estimate": 0.3111008
+}

@@ -1,0 +1,592 @@
+{
+ "id": "real/after/int-general-child-income/b/r1",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-general-child-income",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-general-child-income.after.r1.my3vdd6s.final",
+ "started_at": "2026-12-26T03:44:04.388Z",
+ "duration_ms": 15540,
+ "spawn_ms": 176,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 세대: 가구원 3인: 부부(혼인 10년차)와 자녀 1명(2024. 2. 출생). 모두 같은 주민등록표에 올라 있음\n- 맞벌이 여부: 외벌이 (신청자만 근로소득이 있고 배우자는 소득 없음)\n- 주택: 세대구성원 모두 무주택\n- 세대 총자산: 2억 2,000만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,700만원\n- 거주지: 충청북도 제천시\n- 세대 월평균소득: 880만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3734,
+   "ttft_ms": 1013,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeYZMDHGAJLf5xHNaCa",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2210,
+    "output": 458,
+    "cache_read": 1335,
+    "cache_write": 873,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01Q2DNGdEk64VGMNwBJUzT87",
+     "name": "search_notice",
+     "input": {
+      "query": "일반공급 신청자격"
+     }
+    },
+    {
+     "id": "toolu_01RU63MPkTCczkUBwg7vpU9v",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01NXJ4R6KccLaJLY9WF5fwCS",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Jk2NMzfRNZCUF5HFU4XPFi",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차가액"
+     }
+    },
+    {
+     "id": "toolu_01NenVbhRGfhE7zCAKqoRK4x",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    },
+    {
+     "id": "toolu_016Krah5D7ZFSXpPUzGPnooW",
+     "name": "search_notice",
+     "input": {
+      "query": "출생 자녀 가산"
+     }
+    },
+    {
+     "id": "toolu_01DYyi8FMLBVXHa24S9Waf17",
+     "name": "search_notice",
+     "input": {
+      "query": "맞벌이"
+     }
+    },
+    {
+     "id": "toolu_018QEbqRF7HGTvy5cmJLjzVG",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택세대구성원"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1478,
+   "end_ms": 1483,
+   "call_id": "toolu_01Q2DNGdEk64VGMNwBJUzT87",
+   "name": "search_notice",
+   "input": {
+    "query": "일반공급 신청자격"
+   },
+   "pages": [
+    26,
+    5,
+    17,
+    19,
+    36,
+    4
+   ],
+   "output_preview": "",
+   "output_chars": 540,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1959,
+   "end_ms": 1961,
+   "call_id": "toolu_01RU63MPkTCczkUBwg7vpU9v",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2104,
+   "end_ms": 2106,
+   "call_id": "toolu_01NXJ4R6KccLaJLY9WF5fwCS",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2439,
+   "end_ms": 2442,
+   "call_id": "toolu_01Jk2NMzfRNZCUF5HFU4XPFi",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차가액"
+   },
+   "pages": [
+    15,
+    16,
+    17,
+    19,
+    24,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 568,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2815,
+   "end_ms": 2818,
+   "call_id": "toolu_01NenVbhRGfhE7zCAKqoRK4x",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3201,
+   "end_ms": 3205,
+   "call_id": "toolu_016Krah5D7ZFSXpPUzGPnooW",
+   "name": "search_notice",
+   "input": {
+    "query": "출생 자녀 가산"
+   },
+   "pages": [
+    24,
+    25,
+    26,
+    23,
+    19,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3538,
+   "end_ms": 3540,
+   "call_id": "toolu_01DYyi8FMLBVXHa24S9Waf17",
+   "name": "search_notice",
+   "input": {
+    "query": "맞벌이"
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 197,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3729,
+   "end_ms": 3731,
+   "call_id": "toolu_018QEbqRF7HGTvy5cmJLjzVG",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택세대구성원"
+   },
+   "pages": [
+    12,
+    22,
+    23,
+    25,
+    21,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 537,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3734,
+   "end_ms": 7233,
+   "ttft_ms": 691,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeYpTosT6XPfQ4pZdVL",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6688,
+    "output": 394,
+    "cache_read": 2208,
+    "cache_write": 4478,
+    "reasoning": 59
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_019oiadQ7gbkvPejpzdyaWKR",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 26
+     }
+    },
+    {
+     "id": "toolu_01QtYpXh4ZhST8oHqU1m5rL5",
+     "name": "read_pages",
+     "input": {
+      "from": 15,
+      "to": 17
+     }
+    },
+    {
+     "id": "toolu_01M9UR4esUvmQU4iGAtTbNkD",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 12
+     }
+    },
+    {
+     "id": "toolu_01WC2rrFFNXajgPN3FFz1sBb",
+     "name": "search_notice",
+     "input": {
+      "query": "제천시"
+     }
+    },
+    {
+     "id": "toolu_01UuVHDMp1m7PiNMMvu1upW7",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지역 제한"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5744,
+   "end_ms": 5745,
+   "call_id": "toolu_019oiadQ7gbkvPejpzdyaWKR",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 26
+   },
+   "pages": [
+    24,
+    25,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 7017,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6174,
+   "end_ms": 6175,
+   "call_id": "toolu_01QtYpXh4ZhST8oHqU1m5rL5",
+   "name": "read_pages",
+   "input": {
+    "from": 15,
+    "to": 17
+   },
+   "pages": [
+    15,
+    16,
+    17
+   ],
+   "output_preview": "",
+   "output_chars": 6109,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6603,
+   "end_ms": 6604,
+   "call_id": "toolu_01M9UR4esUvmQU4iGAtTbNkD",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 12
+   },
+   "pages": [
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 1787,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6988,
+   "end_ms": 6991,
+   "call_id": "toolu_01WC2rrFFNXajgPN3FFz1sBb",
+   "name": "search_notice",
+   "input": {
+    "query": "제천시"
+   },
+   "pages": [
+    9,
+    28,
+    33,
+    35,
+    45,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7227,
+   "end_ms": 7232,
+   "call_id": "toolu_01UuVHDMp1m7PiNMMvu1upW7",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지역 제한"
+   },
+   "pages": [
+    20,
+    53,
+    42,
+    2,
+    15,
+    33
+   ],
+   "output_preview": "",
+   "output_chars": 551,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7235,
+   "end_ms": 9811,
+   "ttft_ms": 796,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeZ58MgDqwFKEVEKCcT",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 19182,
+    "output": 266,
+    "cache_read": 6686,
+    "cache_write": 12494,
+    "reasoning": 77
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_0124bNyMCX3vKXbDPcX3UjBh",
+     "name": "search_notice",
+     "input": {
+      "query": "기준 중위소득 160%"
+     }
+    },
+    {
+     "id": "toolu_01D43fWP5Brjru3FFyXs7QJ2",
+     "name": "search_notice",
+     "input": {
+      "query": "가구원수별 기준 중위소득"
+     }
+    },
+    {
+     "id": "toolu_014Mgo8tZe9qohLPzFz2qHVM",
+     "name": "search_notice",
+     "input": {
+      "query": "소득기준금액 3인"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9188,
+   "end_ms": 9193,
+   "call_id": "toolu_0124bNyMCX3vKXbDPcX3UjBh",
+   "name": "search_notice",
+   "input": {
+    "query": "기준 중위소득 160%"
+   },
+   "pages": [
+    24,
+    48,
+    26,
+    17,
+    47,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 483,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9606,
+   "end_ms": 9609,
+   "call_id": "toolu_01D43fWP5Brjru3FFyXs7QJ2",
+   "name": "search_notice",
+   "input": {
+    "query": "가구원수별 기준 중위소득"
+   },
+   "pages": [
+    48,
+    6,
+    47,
+    18,
+    20,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 481,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9803,
+   "end_ms": 9807,
+   "call_id": "toolu_014Mgo8tZe9qohLPzFz2qHVM",
+   "name": "search_notice",
+   "input": {
+    "query": "소득기준금액 3인"
+   },
+   "pages": [
+    17,
+    24,
+    18,
+    6,
+    19,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 557,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 9810,
+   "end_ms": 11182,
+   "ttft_ms": 1019,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeZG8PvaSP8eN7GeYvQ",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 20935,
+    "output": 76,
+    "cache_read": 19180,
+    "cache_write": 1753,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01Kdre88uveQoDFMtxcHQLg8",
+     "name": "read_pages",
+     "input": {
+      "from": 18,
+      "to": 18
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 11181,
+   "end_ms": 11182,
+   "call_id": "toolu_01Kdre88uveQoDFMtxcHQLg8",
+   "name": "read_pages",
+   "input": {
+    "from": 18,
+    "to": 18
+   },
+   "pages": [
+    18
+   ],
+   "output_preview": "",
+   "output_chars": 2803,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 11185,
+   "end_ms": 15531,
+   "ttft_ms": 1042,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeZMvACaFQ9KJuAUE77",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 22750,
+    "output": 455,
+    "cache_read": 20933,
+    "cache_write": 1815,
+    "reasoning": 218
+   },
+   "text": "{\"eligible\": false, \"reason\": \"3인 가구에 2023. 3. 28. 이후 출산한 자녀가 1명이고 외벌이여서, 일반공급 소득기준은 기준 중위소득의 160%(150%+10%p)인 월 8,574,458원(18쪽 표)입니다. 세대 월평균소득 880만원이 이 한도를 넘으므로, 무주택·자산·자동차 기준을 충족해도 신청할 수 없습니다.\", \"evidence_quote\": \"소득기준 : 기준 중위소득의 150% 이하 + @% (우대비율, 우대항목 중복 시 합산 적용)\", \"evidence_page\": 24}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "3인 가구에 2023. 3. 28. 이후 출산한 자녀가 1명이고 외벌이여서, 일반공급 소득기준은 기준 중위소득의 160%(150%+10%p)인 월 8,574,458원(18쪽 표)입니다. 세대 월평균소득 880만원이 이 한도를 넘으므로, 무주택·자산·자동차 기준을 충족해도 신청할 수 없습니다.",
+  "evidence_quote": "소득기준 : 기준 중위소득의 150% 이하 + @% (우대비율, 우대항목 중복 시 합산 적용)",
+  "evidence_page": 24
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"3인 가구에 2023. 3. 28. 이후 출산한 자녀가 1명이고 외벌이여서, 일반공급 소득기준은 기준 중위소득의 160%(150%+10%p)인 월 8,574,458원(18쪽 표)입니다. 세대 월평균소득 880만원이 이 한도를 넘으므로, 무주택·자산·자동차 기준을 충족해도 신청할 수 없습니다.\", \"evidence_quote\": \"소득기준 : 기준 중위소득의 150% 이하 + @% (우대비율, 우대항목 중복 시 합산 적용)\", \"evidence_page\": 24}",
+ "usage": {
+  "input": 71765,
+  "output": 1649,
+  "cache_read": 50342,
+  "cache_write": 21413,
+  "reasoning": 354
+ },
+ "cost_usd_estimate": 0.21439239999999998
+}

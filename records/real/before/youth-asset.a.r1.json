@@ -1,0 +1,361 @@
+{
+ "id": "real/before/youth-asset/a/r1",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "youth-asset",
+ "twin": "a",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.youth-asset.before.r1.my3uyvne.final",
+ "started_at": "2026-12-26T03:27:49.827Z",
+ "duration_ms": 10474,
+ "spawn_ms": 196,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 미혼\n- 주택: 무주택 (본인 명의의 주택과 분양권 없음)\n- 생년월일: 1996. 5. 14.\n- 하는 일: 직장인 (재직 중, 대학 재학 아님)\n- 본인 월평균소득: 310만원\n- 자동차: 1대, 차량가액 1,500만원\n- 본인 총자산: 2억 3,000만원 (자동차 포함)\n\n이 신청자는 이 공고의 청년 매입임대주택 3순위에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2700,
+   "ttft_ms": 1012,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdJidK25psasnsxy7Yu",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2011,
+    "output": 294,
+    "cache_read": 1191,
+    "cache_write": 818,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_019ocwy4g8kJj2yAyZerojqZ",
+     "name": "search_notice",
+     "input": {
+      "query": "3순위"
+     }
+    },
+    {
+     "id": "toolu_01RB6P5njn9shMykbskdLecH",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Wbk9VqZttrjJPNq6BRTy6m",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01DTCv61Vx47mHSqnYbGMJLX",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01Qx6GmbjMkPiuGEJL4LZnmu",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1503,
+   "end_ms": 1504,
+   "call_id": "toolu_019ocwy4g8kJj2yAyZerojqZ",
+   "name": "search_notice",
+   "input": {
+    "query": "3순위"
+   },
+   "pages": [
+    3,
+    4,
+    9,
+    2,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 439,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1949,
+   "end_ms": 1951,
+   "call_id": "toolu_01RB6P5njn9shMykbskdLecH",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    4,
+    3,
+    16,
+    17,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 508,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1988,
+   "end_ms": 1990,
+   "call_id": "toolu_01Wbk9VqZttrjJPNq6BRTy6m",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    17,
+    30,
+    19,
+    4,
+    16,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 532,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2324,
+   "end_ms": 2325,
+   "call_id": "toolu_01DTCv61Vx47mHSqnYbGMJLX",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 115,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2610,
+   "end_ms": 2611,
+   "call_id": "toolu_01Qx6GmbjMkPiuGEJL4LZnmu",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 10779,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2613,
+   "end_ms": 6578,
+   "ttft_ms": 920,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdJu1QBXZexWsQR3bwB",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 11678,
+    "output": 451,
+    "cache_read": 2009,
+    "cache_write": 9667,
+    "reasoning": 118
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_018f6sFM33BCBCoQR7G8oCut",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_01P6sDjxY4vUJ27fqFUiQHwL",
+     "name": "read_pages",
+     "input": {
+      "from": 11,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_017ijwXosR2Ge6noNUsyXXXN",
+     "name": "read_pages",
+     "input": {
+      "from": 16,
+      "to": 20
+     }
+    },
+    {
+     "id": "toolu_019vRpv4AaoD9LsCGhpp9VNC",
+     "name": "search_notice",
+     "input": {
+      "query": "행복주택"
+     }
+    },
+    {
+     "id": "toolu_01E8ZjZyoK8oHFZtJxtkrhs4",
+     "name": "search_notice",
+     "input": {
+      "query": "자산기준"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5327,
+   "end_ms": 5328,
+   "call_id": "toolu_018f6sFM33BCBCoQR7G8oCut",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11220,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5618,
+   "end_ms": 5619,
+   "call_id": "toolu_01P6sDjxY4vUJ27fqFUiQHwL",
+   "name": "read_pages",
+   "input": {
+    "from": 11,
+    "to": 15
+   },
+   "pages": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 8371,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6047,
+   "end_ms": 6048,
+   "call_id": "toolu_017ijwXosR2Ge6noNUsyXXXN",
+   "name": "read_pages",
+   "input": {
+    "from": 16,
+    "to": 20
+   },
+   "pages": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 11655,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6383,
+   "end_ms": 6385,
+   "call_id": "toolu_019vRpv4AaoD9LsCGhpp9VNC",
+   "name": "search_notice",
+   "input": {
+    "query": "행복주택"
+   },
+   "pages": [
+    3,
+    21
+   ],
+   "output_preview": "",
+   "output_chars": 199,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6576,
+   "end_ms": 6578,
+   "call_id": "toolu_01E8ZjZyoK8oHFZtJxtkrhs4",
+   "name": "search_notice",
+   "input": {
+    "query": "자산기준"
+   },
+   "pages": [
+    3,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 198,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6580,
+   "end_ms": 10470,
+   "ttft_ms": 971,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdKBZogjV2yfgxXKXfL",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 34197,
+    "output": 424,
+    "cache_read": 11676,
+    "cache_write": 22519,
+    "reasoning": 224
+   },
+   "text": "{\"eligible\": true, \"reason\": \"1996년생(만 30세) 미혼 무주택자로 청년 자격에 해당하고, 본인 월평균소득 310만원은 3순위 1인 가구 기준 4,576,036원 이하입니다. 총자산 2억 3,000만원(자동차 포함)과 자동차 1,500만원도 3순위 자산기준인 총자산 25,100만원 이하, 자동차 4,542만원 이하를 충족합니다.\", \"evidence_quote\": \"총자산 25,100만원 이하\", \"evidence_page\": 3}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "1996년생(만 30세) 미혼 무주택자로 청년 자격에 해당하고, 본인 월평균소득 310만원은 3순위 1인 가구 기준 4,576,036원 이하입니다. 총자산 2억 3,000만원(자동차 포함)과 자동차 1,500만원도 3순위 자산기준인 총자산 25,100만원 이하, 자동차 4,542만원 이하를 충족합니다.",
+  "evidence_quote": "총자산 25,100만원 이하",
+  "evidence_page": 3
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"1996년생(만 30세) 미혼 무주택자로 청년 자격에 해당하고, 본인 월평균소득 310만원은 3순위 1인 가구 기준 4,576,036원 이하입니다. 총자산 2억 3,000만원(자동차 포함)과 자동차 1,500만원도 3순위 자산기준인 총자산 25,100만원 이하, 자동차 4,542만원 이하를 충족합니다.\", \"evidence_quote\": \"총자산 25,100만원 이하\", \"evidence_page\": 3}",
+ "usage": {
+  "input": 47886,
+  "output": 1169,
+  "cache_read": 14876,
+  "cache_write": 33004,
+  "reasoning": 342
+ },
+ "cost_usd_estimate": 0.2904112
+}

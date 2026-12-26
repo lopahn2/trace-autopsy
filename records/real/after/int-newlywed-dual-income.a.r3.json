@@ -1,0 +1,610 @@
+{
+ "id": "real/after/int-newlywed-dual-income/a/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-newlywed-dual-income",
+ "twin": "a",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-newlywed-dual-income.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:15:17.668Z",
+ "duration_ms": 13463,
+ "spawn_ms": 164,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 (2024. 3. 혼인신고)\n- 주택: 부부 모두 무주택\n- 세대: 가구원 2인: 부부 (자녀 없음, 임신 중 아님)\n- 맞벌이 여부: 맞벌이 (부부 모두 근로소득이 있음)\n- 세대 총자산: 1억 9,000만원 (자동차 포함)\n- 자동차: 1대, 차량가액 2,000만원\n- 거주지: 충청북도 제천시\n- 세대 월평균소득: 770만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(신혼부부)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3206,
+   "ttft_ms": 970,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgveUsxjZcnRMZVQUEd",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2204,
+    "output": 397,
+    "cache_read": 2202,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01HgACQAVTGc7cz95GVirm8J",
+     "name": "search_notice",
+     "input": {
+      "query": "신혼부부 일반공급 신청자격"
+     }
+    },
+    {
+     "id": "toolu_01EURrbjVonqk7Q8SHAfSVEm",
+     "name": "search_notice",
+     "input": {
+      "query": "맞벌이"
+     }
+    },
+    {
+     "id": "toolu_018UDxtShucrMG7DSWCh7yhN",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01VEsKXKJg3KQj6UfyHSdj6X",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01XpN4TnCVnwmCT6B7QxXZPG",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01HUa5C6iA5SqRYin6xu21Ug",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택"
+     }
+    },
+    {
+     "id": "toolu_01Ti8xMbKA7gDUNbLav6LivD",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1461,
+   "end_ms": 1464,
+   "call_id": "toolu_01HgACQAVTGc7cz95GVirm8J",
+   "name": "search_notice",
+   "input": {
+    "query": "신혼부부 일반공급 신청자격"
+   },
+   "pages": [
+    5,
+    17,
+    36,
+    26,
+    19,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 510,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1926,
+   "end_ms": 1930,
+   "call_id": "toolu_01EURrbjVonqk7Q8SHAfSVEm",
+   "name": "search_notice",
+   "input": {
+    "query": "맞벌이"
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 197,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2049,
+   "end_ms": 2052,
+   "call_id": "toolu_018UDxtShucrMG7DSWCh7yhN",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2339,
+   "end_ms": 2342,
+   "call_id": "toolu_01VEsKXKJg3KQj6UfyHSdj6X",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2664,
+   "end_ms": 2666,
+   "call_id": "toolu_01XpN4TnCVnwmCT6B7QxXZPG",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    16,
+    17,
+    51,
+    15,
+    52,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3007,
+   "end_ms": 3009,
+   "call_id": "toolu_01HUa5C6iA5SqRYin6xu21Ug",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택"
+   },
+   "pages": [
+    23,
+    25,
+    22,
+    12,
+    21,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 503,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3199,
+   "end_ms": 3202,
+   "call_id": "toolu_01Ti8xMbKA7gDUNbLav6LivD",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3205,
+   "end_ms": 5195,
+   "ttft_ms": 783,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgvryxTVCgBavCLzVcm",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 5967,
+    "output": 222,
+    "cache_read": 2202,
+    "cache_write": 3763,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_015V184n8tdgBmAtzdoNPfhT",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 25
+     }
+    },
+    {
+     "id": "toolu_01XStjJgXa1QThq5j1jW6etB",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 12
+     }
+    },
+    {
+     "id": "toolu_01HY2vWHQTKK8KBf9xAM4Wmb",
+     "name": "read_pages",
+     "input": {
+      "from": 15,
+      "to": 15
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4454,
+   "end_ms": 4455,
+   "call_id": "toolu_015V184n8tdgBmAtzdoNPfhT",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 25
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 4659,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4914,
+   "end_ms": 4915,
+   "call_id": "toolu_01XStjJgXa1QThq5j1jW6etB",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 12
+   },
+   "pages": [
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 1787,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5188,
+   "end_ms": 5189,
+   "call_id": "toolu_01HY2vWHQTKK8KBf9xAM4Wmb",
+   "name": "read_pages",
+   "input": {
+    "from": 15,
+    "to": 15
+   },
+   "pages": [
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 2106,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5190,
+   "end_ms": 9091,
+   "ttft_ms": 955,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgw1TgxNTTTrBW9cNNA",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 12222,
+    "output": 427,
+    "cache_read": 5965,
+    "cache_write": 6255,
+    "reasoning": 87
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_013dCpmshUm4j84ksG97DUE6",
+     "name": "search_notice",
+     "input": {
+      "query": "190%"
+     }
+    },
+    {
+     "id": "toolu_01EtCPiVewjrNt1vLuTf9tZ4",
+     "name": "search_notice",
+     "input": {
+      "query": "소득기준금액"
+     }
+    },
+    {
+     "id": "toolu_01UFXbXYMx2ATyx5UevnVfRh",
+     "name": "search_notice",
+     "input": {
+      "query": "기준 중위소득 2인 가구"
+     }
+    },
+    {
+     "id": "toolu_017cGD2zTQQGtRinpsp3LJVM",
+     "name": "search_notice",
+     "input": {
+      "query": "제천"
+     }
+    },
+    {
+     "id": "toolu_01N7zRV52bR6tvaXhboFLyQQ",
+     "name": "search_notice",
+     "input": {
+      "query": "거주"
+     }
+    },
+    {
+     "id": "toolu_01FR7QTvXyoKKYSFSbWY1Fam",
+     "name": "search_notice",
+     "input": {
+      "query": "지역 제한"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7408,
+   "end_ms": 7419,
+   "call_id": "toolu_013dCpmshUm4j84ksG97DUE6",
+   "name": "search_notice",
+   "input": {
+    "query": "190%"
+   },
+   "pages": [
+    24,
+    6,
+    18,
+    47,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 457,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7863,
+   "end_ms": 7870,
+   "call_id": "toolu_01EtCPiVewjrNt1vLuTf9tZ4",
+   "name": "search_notice",
+   "input": {
+    "query": "소득기준금액"
+   },
+   "pages": [
+    17
+   ],
+   "output_preview": "",
+   "output_chars": 118,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8215,
+   "end_ms": 8218,
+   "call_id": "toolu_01UFXbXYMx2ATyx5UevnVfRh",
+   "name": "search_notice",
+   "input": {
+    "query": "기준 중위소득 2인 가구"
+   },
+   "pages": [
+    20,
+    25,
+    22,
+    26,
+    23,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 533,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8562,
+   "end_ms": 8564,
+   "call_id": "toolu_017cGD2zTQQGtRinpsp3LJVM",
+   "name": "search_notice",
+   "input": {
+    "query": "제천"
+   },
+   "pages": [
+    9,
+    33,
+    57,
+    40,
+    1,
+    28
+   ],
+   "output_preview": "",
+   "output_chars": 509,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8838,
+   "end_ms": 8841,
+   "call_id": "toolu_01N7zRV52bR6tvaXhboFLyQQ",
+   "name": "search_notice",
+   "input": {
+    "query": "거주"
+   },
+   "pages": [
+    22,
+    5,
+    47,
+    14,
+    20,
+    38
+   ],
+   "output_preview": "",
+   "output_chars": 547,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9084,
+   "end_ms": 9087,
+   "call_id": "toolu_01FR7QTvXyoKKYSFSbWY1Fam",
+   "name": "search_notice",
+   "input": {
+    "query": "지역 제한"
+   },
+   "pages": [
+    20,
+    14,
+    35,
+    36,
+    53,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 498,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 9090,
+   "end_ms": 10686,
+   "ttft_ms": 593,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgwJ7JrMMHjXh4JA5VV",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 15457,
+    "output": 165,
+    "cache_read": 12220,
+    "cache_write": 3235,
+    "reasoning": 15
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01FRy5s5cT3haw3Yh71u6xZc",
+     "name": "read_pages",
+     "input": {
+      "from": 17,
+      "to": 18
+     }
+    },
+    {
+     "id": "toolu_0113qZEKYJE4wBodN7A2YELw",
+     "name": "read_pages",
+     "input": {
+      "from": 5,
+      "to": 6
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10352,
+   "end_ms": 10353,
+   "call_id": "toolu_01FRy5s5cT3haw3Yh71u6xZc",
+   "name": "read_pages",
+   "input": {
+    "from": 17,
+    "to": 18
+   },
+   "pages": [
+    17,
+    18
+   ],
+   "output_preview": "",
+   "output_chars": 4804,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10680,
+   "end_ms": 10681,
+   "call_id": "toolu_0113qZEKYJE4wBodN7A2YELw",
+   "name": "read_pages",
+   "input": {
+    "from": 5,
+    "to": 6
+   },
+   "pages": [
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 5663,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 10682,
+   "end_ms": 13452,
+   "ttft_ms": 694,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgwQxZVqoaE4CZV3PkB",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 22865,
+    "output": 316,
+    "cache_read": 15455,
+    "cache_write": 7408,
+    "reasoning": 94
+   },
+   "text": "{\"eligible\": true, \"reason\": \"혼인기간 7년 이내의 무주택 신혼부부입니다. 맞벌이(+30%p)와 2인 가구(+10%p) 우대로 소득기준이 기준 중위소득의 190%(2인 7,978,655원)가 되어 월평균소득 770만원이 기준 이하이고, 총자산 1억 9,000만원과 자동차 2,000만원도 기준(345,000,000원, 45,420,000원) 이하입니다.\", \"evidence_quote\": \"① 신혼부부 맞벌이 우대비율 : 30%p 가산\", \"evidence_page\": 24}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "혼인기간 7년 이내의 무주택 신혼부부입니다. 맞벌이(+30%p)와 2인 가구(+10%p) 우대로 소득기준이 기준 중위소득의 190%(2인 7,978,655원)가 되어 월평균소득 770만원이 기준 이하이고, 총자산 1억 9,000만원과 자동차 2,000만원도 기준(345,000,000원, 45,420,000원) 이하입니다.",
+  "evidence_quote": "① 신혼부부 맞벌이 우대비율 : 30%p 가산",
+  "evidence_page": 24
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"혼인기간 7년 이내의 무주택 신혼부부입니다. 맞벌이(+30%p)와 2인 가구(+10%p) 우대로 소득기준이 기준 중위소득의 190%(2인 7,978,655원)가 되어 월평균소득 770만원이 기준 이하이고, 총자산 1억 9,000만원과 자동차 2,000만원도 기준(345,000,000원, 45,420,000원) 이하입니다.\", \"evidence_quote\": \"① 신혼부부 맞벌이 우대비율 : 30%p 가산\", \"evidence_page\": 24}",
+ "usage": {
+  "input": 58715,
+  "output": 1527,
+  "cache_read": 38044,
+  "cache_write": 20661,
+  "reasoning": 196
+ },
+ "cost_usd_estimate": 0.20347679999999999
+}

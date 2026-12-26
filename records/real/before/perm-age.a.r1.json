@@ -1,0 +1,456 @@
+{
+ "id": "real/before/perm-age/a/r1",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "perm-age",
+ "twin": "a",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.perm-age.before.r1.my3v4v5q.final",
+ "started_at": "2026-12-26T03:32:52.378Z",
+ "duration_ms": 11585,
+ "spawn_ms": 202,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 세대: 단독세대주, 가구원 1인\n- 혼인: 미혼, 자녀 없음. 부양하는 형제자매 없음. 부모는 모두 대한민국 국민\n- 주택: 무주택\n- 거주지: 전북특별자치도 정읍시\n- 수급 여부: 수급자, 장애인, 국가유공자 등에 해당하지 않음\n- 세대 월평균소득: 110만원\n- 세대 총자산: 400만원\n- 자동차: 없음\n- 생년월일: 2007. 11. 3.\n\n이 신청자는 이 공고의 영구임대주택 일반공급(일반입주자)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2511,
+   "ttft_ms": 1191,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdh2QWAkXawWQwcSJq6",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2055,
+    "output": 240,
+    "cache_read": 1191,
+    "cache_write": 862,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01MG7KrmeanZ5V48YMoxVYvM",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    },
+    {
+     "id": "toolu_01SBjPXn8trdLtTWGsv6CfKQ",
+     "name": "search_notice",
+     "input": {
+      "query": "미성년자"
+     }
+    },
+    {
+     "id": "toolu_01V1CJHkwNyGoUCrKLDQV8Ea",
+     "name": "search_notice",
+     "input": {
+      "query": "성년"
+     }
+    },
+    {
+     "id": "toolu_01EqKtxtVDjnFoqnQXoVy2f5",
+     "name": "search_notice",
+     "input": {
+      "query": "단독세대주"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1640,
+   "end_ms": 1641,
+   "call_id": "toolu_01MG7KrmeanZ5V48YMoxVYvM",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 11661,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2154,
+   "end_ms": 2157,
+   "call_id": "toolu_01SBjPXn8trdLtTWGsv6CfKQ",
+   "name": "search_notice",
+   "input": {
+    "query": "미성년자"
+   },
+   "pages": [
+    2,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 198,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2310,
+   "end_ms": 2311,
+   "call_id": "toolu_01V1CJHkwNyGoUCrKLDQV8Ea",
+   "name": "search_notice",
+   "input": {
+    "query": "성년"
+   },
+   "pages": [
+    2,
+    9,
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 275,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2498,
+   "end_ms": 2500,
+   "call_id": "toolu_01EqKtxtVDjnFoqnQXoVy2f5",
+   "name": "search_notice",
+   "input": {
+    "query": "단독세대주"
+   },
+   "pages": [],
+   "output_preview": "",
+   "output_chars": 34,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2502,
+   "end_ms": 6341,
+   "ttft_ms": 687,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdhBkpp6wT57nuq9wLu",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 9939,
+    "output": 473,
+    "cache_read": 2053,
+    "cache_write": 7884,
+    "reasoning": 100
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_011S2kmtAUbKVo7mjN38CKfb",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_01UhzmLFLZEsdhu8Qfq7nFJF",
+     "name": "read_pages",
+     "input": {
+      "from": 11,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_01N2wuVuWGn47ZdBbtFFjvr6",
+     "name": "search_notice",
+     "input": {
+      "query": "일반입주자"
+     }
+    },
+    {
+     "id": "toolu_01VoQW9XxHHE6ZJrUCjZGTrK",
+     "name": "search_notice",
+     "input": {
+      "query": "19세"
+     }
+    },
+    {
+     "id": "toolu_01D52a5xoExqi5AyU5bxG2T3",
+     "name": "search_notice",
+     "input": {
+      "query": "1인 가구"
+     }
+    },
+    {
+     "id": "toolu_01Hg3L6TvWWThL4XynXqrnY9",
+     "name": "search_notice",
+     "input": {
+      "query": "신청할 수 없"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4608,
+   "end_ms": 4609,
+   "call_id": "toolu_011S2kmtAUbKVo7mjN38CKfb",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11838,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5080,
+   "end_ms": 5081,
+   "call_id": "toolu_01UhzmLFLZEsdhu8Qfq7nFJF",
+   "name": "read_pages",
+   "input": {
+    "from": 11,
+    "to": 15
+   },
+   "pages": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 10921,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5409,
+   "end_ms": 5411,
+   "call_id": "toolu_01N2wuVuWGn47ZdBbtFFjvr6",
+   "name": "search_notice",
+   "input": {
+    "query": "일반입주자"
+   },
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 287,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5812,
+   "end_ms": 5814,
+   "call_id": "toolu_01VoQW9XxHHE6ZJrUCjZGTrK",
+   "name": "search_notice",
+   "input": {
+    "query": "19세"
+   },
+   "pages": [
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 111,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6135,
+   "end_ms": 6137,
+   "call_id": "toolu_01D52a5xoExqi5AyU5bxG2T3",
+   "name": "search_notice",
+   "input": {
+    "query": "1인 가구"
+   },
+   "pages": [
+    5,
+    29,
+    8,
+    4,
+    14,
+    37
+   ],
+   "output_preview": "",
+   "output_chars": 547,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6335,
+   "end_ms": 6337,
+   "call_id": "toolu_01Hg3L6TvWWThL4XynXqrnY9",
+   "name": "search_notice",
+   "input": {
+    "query": "신청할 수 없"
+   },
+   "pages": [
+    2,
+    14,
+    37,
+    38
+   ],
+   "output_preview": "",
+   "output_chars": 362,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6339,
+   "end_ms": 8603,
+   "ttft_ms": 680,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdhU3cVYMnDNY756Px8",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 27552,
+    "output": 260,
+    "cache_read": 9937,
+    "cache_write": 17613,
+    "reasoning": 37
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01Dv5WPDdJ7LTiq33y76Qz3e",
+     "name": "read_pages",
+     "input": {
+      "from": 16,
+      "to": 20
+     }
+    },
+    {
+     "id": "toolu_01P9JGRZWCcbVDjNFib7c7WX",
+     "name": "read_pages",
+     "input": {
+      "from": 21,
+      "to": 25
+     }
+    },
+    {
+     "id": "toolu_014cZDwXBDwDYXiJ1tqN2qYC",
+     "name": "read_pages",
+     "input": {
+      "from": 26,
+      "to": 30
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7914,
+   "end_ms": 7915,
+   "call_id": "toolu_01Dv5WPDdJ7LTiq33y76Qz3e",
+   "name": "read_pages",
+   "input": {
+    "from": 16,
+    "to": 20
+   },
+   "pages": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 7667,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8484,
+   "end_ms": 8485,
+   "call_id": "toolu_01P9JGRZWCcbVDjNFib7c7WX",
+   "name": "read_pages",
+   "input": {
+    "from": 21,
+    "to": 25
+   },
+   "pages": [
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 7188,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8597,
+   "end_ms": 8598,
+   "call_id": "toolu_014cZDwXBDwDYXiJ1tqN2qYC",
+   "name": "read_pages",
+   "input": {
+    "from": 26,
+    "to": 30
+   },
+   "pages": [
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 12000,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 8600,
+   "end_ms": 11580,
+   "ttft_ms": 883,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdhdvvhxdHwbq4XyUKL",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 47272,
+    "output": 310,
+    "cache_read": 27550,
+    "cache_write": 19720,
+    "reasoning": 73
+   },
+   "text": "{\"eligible\": true, \"reason\": \"2007. 11. 3.생으로 모집공고일(2026. 12. 18.) 현재 만 19세 성년자이며, 정읍시에 거주하는 무주택 단독세대주입니다. 월평균소득 110만원은 1인 가구 일반입주자 기준인 70%(2,669,354원) 이하이고, 총자산 400만원도 24,500만원 이하이며 자동차가 없어 차목(일반입주자) 2순위로 신청할 수 있습니다.\", \"evidence_quote\": \"「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.\", \"evidence_page\": 2}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "2007. 11. 3.생으로 모집공고일(2026. 12. 18.) 현재 만 19세 성년자이며, 정읍시에 거주하는 무주택 단독세대주입니다. 월평균소득 110만원은 1인 가구 일반입주자 기준인 70%(2,669,354원) 이하이고, 총자산 400만원도 24,500만원 이하이며 자동차가 없어 차목(일반입주자) 2순위로 신청할 수 있습니다.",
+  "evidence_quote": "「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.",
+  "evidence_page": 2
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"2007. 11. 3.생으로 모집공고일(2026. 12. 18.) 현재 만 19세 성년자이며, 정읍시에 거주하는 무주택 단독세대주입니다. 월평균소득 110만원은 1인 가구 일반입주자 기준인 70%(2,669,354원) 이하이고, 총자산 400만원도 24,500만원 이하이며 자동차가 없어 차목(일반입주자) 2순위로 신청할 수 있습니다.\", \"evidence_quote\": \"「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.\", \"evidence_page\": 2}",
+ "usage": {
+  "input": 86818,
+  "output": 1283,
+  "cache_read": 40731,
+  "cache_write": 46079,
+  "reasoning": 210
+ },
+ "cost_usd_estimate": 0.4024702
+}

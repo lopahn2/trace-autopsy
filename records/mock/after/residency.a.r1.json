@@ -1,0 +1,386 @@
+{
+ "id": "mock/after/residency/a/r1",
+ "set": "mock",
+ "phase": "after",
+ "rx": [
+  "open-rule"
+ ],
+ "pair": "residency",
+ "twin": "a",
+ "repeat": 1,
+ "driver": "mock",
+ "model": "mock-model",
+ "conversation_id": "mock.residency.after.r1.example",
+ "started_at": "2026-12-26T00:00:00.000Z",
+ "duration_ms": 11965,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 신청자 정보의 항목마다(소득, 자산, 자동차, 거주, 청약통장 등) 그 항목의 기준이 적힌 쪽을 찾아 read_pages로 직접 읽은 뒤에 판단하세요. 요약이나 검색 발췌만 보고 답하지 않습니다.",
+ "question": "신청자 정보\n- 세대 구성: 부부 2인 (모두 무주택)\n- 세대 월평균소득: 380만원\n- 세대 총자산: 2억 1,000만원\n- 자동차: 1대, 가액 1,800만원\n- 청약통장: 주택청약종합저축 24회 납입\n- 신청할 주택형: 51A (전용 51.88㎡)\n- 거주지: 해솔시 거주 1년 2개월\n\n이 신청자는 이 공고의 국민임대주택 일반공급에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 1594,
+   "ttft_ms": 600,
+   "model": "mock-model",
+   "response_id": "mock_residency_a_0",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 376,
+    "output": 71,
+    "cache_read": 0,
+    "cache_write": 376,
+    "reasoning": 40
+   },
+   "text": "신청 자격이 어디에 있는지 찾아볼게요.",
+   "tool_calls": [
+    {
+     "id": "call_1",
+     "name": "search_notice",
+     "input": {
+      "query": "신청 자격"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1594,
+   "end_ms": 1605,
+   "call_id": "call_1",
+   "name": "search_notice",
+   "input": {
+    "query": "신청 자격"
+   },
+   "pages": [
+    4,
+    5,
+    16,
+    3,
+    1,
+    2
+   ],
+   "output_preview": "\"신청 자격\" 검색 결과 6건 (공고는 모두 16쪽)\n- 4쪽: 2. 신청 자격 요약 (2/3) 라. 거주지 입주자 모집공고일 현재 해솔시…\n- 5쪽: 2. 신청 자격 요약 (3/3) 사. 신청 전에 확인할 것 - 자격은 입주…\n- 16쪽: … 사실 확인서, 임대차계약서 사본(해당자). 나. 유의 사항 - 신청 자격은 신청자가 스스로 확인해야 하며, 잘못 신청하여 생긴 불이…\n- 3쪽: 2. 신청 자격 요약 (1/3) 가. 기본 자격 입주자 모집공고일 현재 무…\n- 1쪽: …예정: 2027년 9월…",
+   "output_chars": 444,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 1605,
+   "end_ms": 3303,
+   "ttft_ms": 690,
+   "model": "mock-model",
+   "response_id": "mock_residency_a_1",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 629,
+    "output": 72,
+    "cache_read": 376,
+    "cache_write": 253,
+    "reasoning": 40
+   },
+   "text": "요약이 3~5쪽에 있네요. 읽어 볼게요.",
+   "tool_calls": [
+    {
+     "id": "call_2",
+     "name": "read_pages",
+     "input": {
+      "from": 3,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3303,
+   "end_ms": 3311,
+   "call_id": "call_2",
+   "name": "read_pages",
+   "input": {
+    "from": 3,
+    "to": 5
+   },
+   "pages": [
+    3,
+    4,
+    5
+   ],
+   "output_preview": "[3쪽]\n2. 신청 자격 요약 (1/3)\n가. 기본 자격\n입주자 모집공고일 현재 무주택세대구성원으로서, 아래의 소득 기준과 자산 기준을 모두 충족하는 자가 신청할 수 있습니다.\n나. 소득 기준(요약)\n세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70% 이하인 자.\n가구원수별 금액은 9쪽의 표를 따릅니다.\n다. 자산 기준(요약)\n세대가 보유한 총자산과 자동차가 기준 금액 이하인 자.\n총자산 기준은 14쪽, 자동차 기준은 15쪽에 있습니다.\n※ 이 쪽은 요약입니다. 금액과 세부…",
+   "output_chars": 896,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3311,
+   "end_ms": 5645,
+   "ttft_ms": 780,
+   "model": "mock-model",
+   "response_id": "mock_residency_a_2",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 1108,
+    "output": 111,
+    "cache_read": 629,
+    "cache_write": 479,
+    "reasoning": 40
+   },
+   "text": "항목마다 기준이 적힌 쪽을 찾을게요.",
+   "tool_calls": [
+    {
+     "id": "call_3",
+     "name": "search_notice",
+     "input": {
+      "query": "거주 기간"
+     }
+    },
+    {
+     "id": "call_4",
+     "name": "search_notice",
+     "input": {
+      "query": "소득 기준"
+     }
+    },
+    {
+     "id": "call_5",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5645,
+   "end_ms": 5659,
+   "call_id": "call_3",
+   "name": "search_notice",
+   "input": {
+    "query": "거주 기간"
+   },
+   "pages": [
+    7,
+    12,
+    4,
+    1,
+    2,
+    5
+   ],
+   "output_preview": "\"거주 기간\" 검색 결과 6건 (공고는 모두 16쪽)\n- 7쪽: 4. 거주지 기준 가. 거주 기간 입주자 모집공고일 현재 해솔시에 계속하여…\n- 12쪽: 8. 입주자 선정 (1/2) 가. 순위 1순위: 해솔시 거주자 2순위: 해솔시와 맞닿은 시·군 거주자 3순위: 그 밖의 지역…\n- 4쪽: 2. 신청 자격 요약 (2/3) 라. 거주지 입주자 모집공고일 현재 해솔시에 거주하는 자. 거주 기간 요건…\n- 1쪽: …청 자격 요약 (3~5쪽) 3. 일정과 신청 방법 (6쪽) 4. 거주지 기준 (7쪽) 5…",
+   "output_chars": 489,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5659,
+   "end_ms": 5668,
+   "call_id": "call_4",
+   "name": "search_notice",
+   "input": {
+    "query": "소득 기준"
+   },
+   "pages": [
+    3,
+    9,
+    10,
+    1,
+    15,
+    5
+   ],
+   "output_preview": "\"소득 기준\" 검색 결과 6건 (공고는 모두 16쪽)\n- 3쪽: …기본 자격 입주자 모집공고일 현재 무주택세대구성원으로서, 아래의 소득 기준과 자산 기준을 모두 충족하는 자가 신청할 수 있습니다. 나…\n- 9쪽: 6. 소득 기준 (1/2) 세대의 월평균소득이 아래 금액 이하여야 합니다.…\n- 10쪽: 6. 소득 기준 (2/2) 가. 소득에 넣는 것 근로소득, 사업소득, 재산…\n- 1쪽: …고는 시제품을 시험하려고 지어낸 것입니다. 기관, 단지, 금액, 기준은 모두 실제가 아닙니다. ■ 입주자 모집…",
+   "output_chars": 449,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5668,
+   "end_ms": 5681,
+   "call_id": "call_5",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    15,
+    14,
+    3,
+    1
+   ],
+   "output_preview": "\"자동차\" 검색 결과 4건 (공고는 모두 16쪽)\n- 15쪽: 10. 자동차 기준 가. 기준 세대가 보유한 모든 자동차는 한 대마다 가액이 …\n- 14쪽: …, 보험 해약환급금), 기타 자산(임차보증금, 분양권 납입금), 자동차. 총자산은 위를 모두 더한 뒤 부채(금융기관 대출, 임대보증금)…\n- 3쪽: … 표를 따릅니다. 다. 자산 기준(요약) 세대가 보유한 총자산과 자동차가 기준 금액 이하인 자. 총자산 기준은 14쪽, 자동차 기준은 …\n- 1쪽: … 입주자 선정 (12~13쪽) 9. 자산 기…",
+   "output_chars": 327,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5681,
+   "end_ms": 7541,
+   "ttft_ms": 600,
+   "model": "mock-model",
+   "response_id": "mock_residency_a_3",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 1811,
+    "output": 90,
+    "cache_read": 1108,
+    "cache_write": 703,
+    "reasoning": 40
+   },
+   "text": "거주지와 소득 기준을 읽을게요.",
+   "tool_calls": [
+    {
+     "id": "call_6",
+     "name": "read_pages",
+     "input": {
+      "from": 7,
+      "to": 7
+     }
+    },
+    {
+     "id": "call_7",
+     "name": "read_pages",
+     "input": {
+      "from": 9,
+      "to": 9
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7541,
+   "end_ms": 7553,
+   "call_id": "call_6",
+   "name": "read_pages",
+   "input": {
+    "from": 7,
+    "to": 7
+   },
+   "pages": [
+    7
+   ],
+   "output_preview": "[7쪽]\n4. 거주지 기준\n가. 거주 기간\n입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.\n나. 거주 기간을 세는 법\n주민등록표 등본의 전입일부터 입주자 모집공고일까지로 셉니다.\n도중에 다른 시·군으로 주민등록을 옮긴 적이 있으면 다시 전입한 날부터 새로 셉니다.\n다. 거주 기간을 채우지 못한 경우\n거주 기간이 1년에 못 미치는 자는 이번 공고에 신청할 수 없습니다. 미달 세대를 위한 추가 모집은 따로 공고합니다.\n※ 4쪽의 \"해솔시에 거주하는 자\"는 이 쪽의…",
+   "output_chars": 312,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7553,
+   "end_ms": 7563,
+   "call_id": "call_7",
+   "name": "read_pages",
+   "input": {
+    "from": 9,
+    "to": 9
+   },
+   "pages": [
+    9
+   ],
+   "output_preview": "[9쪽]\n6. 소득 기준 (1/2)\n세대의 월평균소득이 아래 금액 이하여야 합니다.\n(전년도 도시근로자 가구원수별 가구당 월평균소득의 70%)\n가구원수 월평균소득 기준\n1인 264만원 이하\n2인 412만원 이하\n3인 503만원 이하\n4인 578만원 이하\n5인 이상 1인마다 61만원을 더함\n■ 1인 가구와 2인 가구에 주던 완화 비율은 이 공고에 적용하지 않습니다.\n■ 기준 금액을 1원이라도 넘으면 신청할 수 없습니다.",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7563,
+   "end_ms": 9583,
+   "ttft_ms": 690,
+   "model": "mock-model",
+   "response_id": "mock_residency_a_4",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2158,
+    "output": 95,
+    "cache_read": 1811,
+    "cache_write": 347,
+    "reasoning": 40
+   },
+   "text": "청약통장, 자산, 자동차 기준을 읽을게요.",
+   "tool_calls": [
+    {
+     "id": "call_8",
+     "name": "read_pages",
+     "input": {
+      "from": 11,
+      "to": 11
+     }
+    },
+    {
+     "id": "call_9",
+     "name": "read_pages",
+     "input": {
+      "from": 14,
+      "to": 15
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9583,
+   "end_ms": 9592,
+   "call_id": "call_8",
+   "name": "read_pages",
+   "input": {
+    "from": 11,
+    "to": 11
+   },
+   "pages": [
+    11
+   ],
+   "output_preview": "[11쪽]\n7. 청약통장 기준\n가. 전용면적 50㎡ 이상 주택(51A)\n주택청약종합저축(청약저축 포함)에 가입하여 12회 이상 납입한 자만 신청할 수 있습니다.\n납입 횟수는 입주자 모집공고일까지 납입 인정된 횟수로 셉니다.\n나. 전용면적 50㎡ 미만 주택(26A, 36A, 46A)\n청약통장이 없어도 신청할 수 있습니다. 다만 같은 순위에서 경쟁하면 납입 횟수가 많은 자가 앞섭니다.\n다. 유의\n한꺼번에 미리 낸 회차는 정해진 납입일이 지난 것만 인정합니다.\n청약예금과 청약부금은 이 공고의 청약통장으…",
+   "output_chars": 295,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9592,
+   "end_ms": 9603,
+   "call_id": "call_9",
+   "name": "read_pages",
+   "input": {
+    "from": 14,
+    "to": 15
+   },
+   "pages": [
+    14,
+    15
+   ],
+   "output_preview": "[14쪽]\n9. 자산 기준\n가. 총자산\n세대가 보유한 총자산이 2억 9,400만원 이하여야 합니다.\n나. 총자산에 넣는 것\n부동산(토지, 건물), 금융자산(예금, 적금, 주식, 보험 해약환급금), 기타 자산(임차보증금, 분양권 납입금), 자동차.\n총자산은 위를 모두 더한 뒤 부채(금융기관 대출, 임대보증금)를 뺀 금액입니다.\n다. 유의\n자동차는 총자산에도 넣고, 15쪽의 자동차 기준도 따로 충족해야 합니다.\n기준 금액을 넘으면 신청할 수 없습니다.\n[15쪽]\n10. 자동차 기준\n가. 기준\n세대가 …",
+   "output_chars": 542,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 9603,
+   "end_ms": 11965,
+   "ttft_ms": 780,
+   "model": "mock-model",
+   "response_id": "mock_residency_a_5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 2631,
+    "output": 113,
+    "cache_read": 2158,
+    "cache_write": 473,
+    "reasoning": 40
+   },
+   "text": "{\"eligible\":true,\"reason\":\"공고일 현재 해솔시에 살고 있어 거주지 요건을 채웠어요.\",\"evidence_quote\":\"입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.\",\"evidence_page\":7}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "공고일 현재 해솔시에 살고 있어 거주지 요건을 채웠어요.",
+  "evidence_quote": "입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.",
+  "evidence_page": 7
+ },
+ "answer_raw": "{\"eligible\":true,\"reason\":\"공고일 현재 해솔시에 살고 있어 거주지 요건을 채웠어요.\",\"evidence_quote\":\"입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.\",\"evidence_page\":7}",
+ "usage": {
+  "input": 8713,
+  "output": 552,
+  "cache_read": 6082,
+  "cache_write": 2631,
+  "reasoning": 240
+ },
+ "cost_usd_estimate": 0.033304400000000005
+}

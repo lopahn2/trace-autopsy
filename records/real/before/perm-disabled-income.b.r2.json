@@ -1,0 +1,307 @@
+{
+ "id": "real/before/perm-disabled-income/b/r2",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "perm-disabled-income",
+ "twin": "b",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.perm-disabled-income.before.r2.my3w6n0v.final",
+ "started_at": "2026-12-26T04:11:29.770Z",
+ "duration_ms": 10636,
+ "spawn_ms": 156,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 세대: 단독세대주, 가구원 1인\n- 혼인: 미혼, 자녀 없음\n- 주택: 무주택\n- 거주지: 전북특별자치도 정읍시\n- 생년월일: 1975. 2. 14.\n- 장애: 장애인등록증이 교부된 장애인 (본인)\n- 수급 여부: 생계·의료급여 수급자 아님, 국가유공자 등에 해당하지 않음\n- 세대 총자산: 5,100만원\n- 자동차: 없음\n- 세대 월평균소득: 480만원\n\n이 신청자는 이 공고의 영구임대주택 일반공급에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2856,
+   "ttft_ms": 1077,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgdr5fQiXa9ui7xRjN7",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2053,
+    "output": 308,
+    "cache_read": 2051,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01NMYef5SgvuvmXsTD1YadwB",
+     "name": "search_notice",
+     "input": {
+      "query": "영구임대 일반공급 신청자격"
+     }
+    },
+    {
+     "id": "toolu_0155Xg8iYyjiekzkTDg3M1x6",
+     "name": "search_notice",
+     "input": {
+      "query": "장애인등록증"
+     }
+    },
+    {
+     "id": "toolu_01KKW9JdxNCjqWJZH5zkENCF",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01CrtkgPfUAzzLsYjcqNpXkF",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Hka4N4a314zD96vrfn64NN",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1582,
+   "end_ms": 1584,
+   "call_id": "toolu_01NMYef5SgvuvmXsTD1YadwB",
+   "name": "search_notice",
+   "input": {
+    "query": "영구임대 일반공급 신청자격"
+   },
+   "pages": [
+    8,
+    1,
+    12,
+    29,
+    2,
+    37
+   ],
+   "output_preview": "",
+   "output_chars": 507,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1953,
+   "end_ms": 1955,
+   "call_id": "toolu_0155Xg8iYyjiekzkTDg3M1x6",
+   "name": "search_notice",
+   "input": {
+    "query": "장애인등록증"
+   },
+   "pages": [
+    8,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 205,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2216,
+   "end_ms": 2217,
+   "call_id": "toolu_01KKW9JdxNCjqWJZH5zkENCF",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    8,
+    29,
+    4
+   ],
+   "output_preview": "",
+   "output_chars": 288,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2506,
+   "end_ms": 2508,
+   "call_id": "toolu_01CrtkgPfUAzzLsYjcqNpXkF",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    29,
+    6,
+    4,
+    27,
+    5,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 550,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2839,
+   "end_ms": 2840,
+   "call_id": "toolu_01Hka4N4a314zD96vrfn64NN",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 11661,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2842,
+   "end_ms": 5250,
+   "ttft_ms": 634,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPge3EP5TZNVd8F7z3jY",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 11078,
+    "output": 267,
+    "cache_read": 2051,
+    "cache_write": 9025,
+    "reasoning": 79
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01SVXcSrksjdeWLKDmtcEkDG",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_01EY1CathBfZuaMGdUF7ynu4",
+     "name": "search_notice",
+     "input": {
+      "query": "소득기준"
+     }
+    },
+    {
+     "id": "toolu_01NvXVYCsNZADxVwmNvKACFa",
+     "name": "search_notice",
+     "input": {
+      "query": "소득 초과"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4618,
+   "end_ms": 4619,
+   "call_id": "toolu_01SVXcSrksjdeWLKDmtcEkDG",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11838,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4955,
+   "end_ms": 4957,
+   "call_id": "toolu_01EY1CathBfZuaMGdUF7ynu4",
+   "name": "search_notice",
+   "input": {
+    "query": "소득기준"
+   },
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 283,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5248,
+   "end_ms": 5250,
+   "call_id": "toolu_01NvXVYCsNZADxVwmNvKACFa",
+   "name": "search_notice",
+   "input": {
+    "query": "소득 초과"
+   },
+   "pages": [
+    26,
+    6,
+    8,
+    4,
+    29,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 499,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5259,
+   "end_ms": 10627,
+   "ttft_ms": 616,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgeDLb8wvHt2mp6BL25",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 19976,
+    "output": 655,
+    "cache_read": 11076,
+    "cache_write": 8898,
+    "reasoning": 367
+   },
+   "text": "{\"eligible\": false, \"reason\": \"1975년생 비수급 장애인 단독가구에게 가장 완화된 소득기준은 2순위 장애인(타목)의 1인 가구 120%로, 5쪽 표 기준 월 4,576,036원 이하입니다. 신청자의 월평균소득 480만원은 이 한도를 넘으며, 1순위 장애인(90%, 3,432,027원)과 일반입주자(70%, 2,669,354원) 기준도 초과해 신청할 수 없습니다.\", \"evidence_quote\": \"도시근로자 가구원수별 가구당 월평균소득의 100%(가구원수가 1명인 경우에는 120%, 2명인 경우에는 110%)이하이고, 영구임대주택의 자산요건을 충족한 사람\", \"evidence_page\": 8}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "1975년생 비수급 장애인 단독가구에게 가장 완화된 소득기준은 2순위 장애인(타목)의 1인 가구 120%로, 5쪽 표 기준 월 4,576,036원 이하입니다. 신청자의 월평균소득 480만원은 이 한도를 넘으며, 1순위 장애인(90%, 3,432,027원)과 일반입주자(70%, 2,669,354원) 기준도 초과해 신청할 수 없습니다.",
+  "evidence_quote": "도시근로자 가구원수별 가구당 월평균소득의 100%(가구원수가 1명인 경우에는 120%, 2명인 경우에는 110%)이하이고, 영구임대주택의 자산요건을 충족한 사람",
+  "evidence_page": 8
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"1975년생 비수급 장애인 단독가구에게 가장 완화된 소득기준은 2순위 장애인(타목)의 1인 가구 120%로, 5쪽 표 기준 월 4,576,036원 이하입니다. 신청자의 월평균소득 480만원은 이 한도를 넘으며, 1순위 장애인(90%, 3,432,027원)과 일반입주자(70%, 2,669,354원) 기준도 초과해 신청할 수 없습니다.\", \"evidence_quote\": \"도시근로자 가구원수별 가구당 월평균소득의 100%(가구원수가 1명인 경우에는 120%, 2명인 경우에는 110%)이하이고, 영구임대주택의 자산요건을 충족한 사람\", \"evidence_page\": 8}",
+ "usage": {
+  "input": 33107,
+  "output": 1230,
+  "cache_read": 15178,
+  "cache_write": 17923,
+  "reasoning": 446
+ },
+ "cost_usd_estimate": 0.17104360000000002
+}

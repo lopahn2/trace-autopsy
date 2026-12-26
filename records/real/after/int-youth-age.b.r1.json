@@ -1,0 +1,309 @@
+{
+ "id": "real/after/int-youth-age/b/r1",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-youth-age",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-youth-age.after.r1.my3vdd6s.final",
+ "started_at": "2026-12-26T03:43:05.758Z",
+ "duration_ms": 7957,
+ "spawn_ms": 181,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 세대: 단독세대주, 가구원 1인\n- 본인 월평균소득: 290만원\n- 본인 총자산: 6,300만원\n- 자동차: 없음\n- 거주지: 충청북도 제천시\n- 생년월일: 1986. 11. 20.\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(청년)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2893,
+   "ttft_ms": 953,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeUEeTxSuKt7fNN4Po2",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2127,
+    "output": 342,
+    "cache_read": 1335,
+    "cache_write": 790,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01LJapg1V8h8UHcfKkrWdNGj",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 나이"
+     }
+    },
+    {
+     "id": "toolu_01KdmNmCdi5wWkYGhB1DGZiM",
+     "name": "search_notice",
+     "input": {
+      "query": "일반공급 청년 신청자격"
+     }
+    },
+    {
+     "id": "toolu_013M5RiJQbQo7adJ7q98MXvS",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01RMcZYxKUMu5VzTBVp5ZaGV",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_0149i26jYET3GwhYQsZw7fqC",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    },
+    {
+     "id": "toolu_01TmZpr3JbPEWm9SSJN4gzaK",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1408,
+   "end_ms": 1414,
+   "call_id": "toolu_01LJapg1V8h8UHcfKkrWdNGj",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 나이"
+   },
+   "pages": [
+    18,
+    5,
+    1,
+    12,
+    23,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 523,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1854,
+   "end_ms": 1857,
+   "call_id": "toolu_01KdmNmCdi5wWkYGhB1DGZiM",
+   "name": "search_notice",
+   "input": {
+    "query": "일반공급 청년 신청자격"
+   },
+   "pages": [
+    5,
+    26,
+    17,
+    36,
+    19,
+    4
+   ],
+   "output_preview": "",
+   "output_chars": 541,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2020,
+   "end_ms": 2024,
+   "call_id": "toolu_013M5RiJQbQo7adJ7q98MXvS",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2357,
+   "end_ms": 2358,
+   "call_id": "toolu_01RMcZYxKUMu5VzTBVp5ZaGV",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2702,
+   "end_ms": 2704,
+   "call_id": "toolu_0149i26jYET3GwhYQsZw7fqC",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    27,
+    1,
+    35,
+    28,
+    2,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 527,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2885,
+   "end_ms": 2887,
+   "call_id": "toolu_01TmZpr3JbPEWm9SSJN4gzaK",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2889,
+   "end_ms": 5112,
+   "ttft_ms": 612,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeURrewQityPA2q5fXR",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 5620,
+    "output": 231,
+    "cache_read": 2125,
+    "cache_write": 3493,
+    "reasoning": 81
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01Q7WUpNn1AjPqJnKhjM5B7r",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 25
+     }
+    },
+    {
+     "id": "toolu_01AzWkSNUtmm9aCcE9PadFeN",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 1
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4821,
+   "end_ms": 4822,
+   "call_id": "toolu_01Q7WUpNn1AjPqJnKhjM5B7r",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 25
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 4659,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5105,
+   "end_ms": 5106,
+   "call_id": "toolu_01AzWkSNUtmm9aCcE9PadFeN",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 1
+   },
+   "pages": [
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 2214,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5107,
+   "end_ms": 7953,
+   "ttft_ms": 740,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeUbTMjgaexzknZVkh8",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 10095,
+    "output": 272,
+    "cache_read": 5618,
+    "cache_write": 4475,
+    "reasoning": 94
+   },
+   "text": "{\"eligible\": false, \"reason\": \"청년 일반공급은 출생일이 1986.12.11.~2008.12.10.인 사람만 신청할 수 있는데, 신청자는 1986.11.20.생으로 모집공고일(2026.12.10.) 현재 만 40세여서 나이 요건을 충족하지 못합니다.\", \"evidence_quote\": \"18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "청년 일반공급은 출생일이 1986.12.11.~2008.12.10.인 사람만 신청할 수 있는데, 신청자는 1986.11.20.생으로 모집공고일(2026.12.10.) 현재 만 40세여서 나이 요건을 충족하지 못합니다.",
+  "evidence_quote": "18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)",
+  "evidence_page": 25
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"청년 일반공급은 출생일이 1986.12.11.~2008.12.10.인 사람만 신청할 수 있는데, 신청자는 1986.11.20.생으로 모집공고일(2026.12.10.) 현재 만 40세여서 나이 요건을 충족하지 못합니다.\", \"evidence_quote\": \"18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+ "usage": {
+  "input": 17842,
+  "output": 845,
+  "cache_read": 9078,
+  "cache_write": 8758,
+  "reasoning": 175
+ },
+ "cost_usd_estimate": 0.0888036
+}

@@ -1,0 +1,598 @@
+{
+ "id": "real/after/int-youth-income/b/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-youth-income",
+ "twin": "b",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-youth-income.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:13:35.685Z",
+ "duration_ms": 17394,
+ "spawn_ms": 238,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 생년월일: 1995. 3. 3.\n- 세대: 단독세대주, 가구원 1인\n- 본인 총자산: 8,200만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,100만원\n- 거주지: 충청북도 제천시\n- 본인 월평균소득: 450만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(청년)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3109,
+   "ttft_ms": 980,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgo8BYFTKCRqHoBBhTp",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2148,
+    "output": 385,
+    "cache_read": 2146,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_018TKCDjsX8sGXx7NDWZuUZh",
+     "name": "search_notice",
+     "input": {
+      "query": "청년"
+     }
+    },
+    {
+     "id": "toolu_01QbwcfawNvAQBY8zdBrSH9T",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_018oiE9oVZmcizjaxBCMZffD",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Lm1SNWZLAo443ASNEcGECh",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01MyqjjKg2C3LzpiKhbjh3Gq",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택"
+     }
+    },
+    {
+     "id": "toolu_01JnTZi95V64jB2f5CvKKSM9",
+     "name": "search_notice",
+     "input": {
+      "query": "거주"
+     }
+    },
+    {
+     "id": "toolu_01H2KVH3CGBmGx12ZnBbJSP4",
+     "name": "search_notice",
+     "input": {
+      "query": "기준 중위소득"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1401,
+   "end_ms": 1416,
+   "call_id": "toolu_018TKCDjsX8sGXx7NDWZuUZh",
+   "name": "search_notice",
+   "input": {
+    "query": "청년"
+   },
+   "pages": [
+    18,
+    5,
+    12,
+    23,
+    25,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 521,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1832,
+   "end_ms": 1835,
+   "call_id": "toolu_01QbwcfawNvAQBY8zdBrSH9T",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1861,
+   "end_ms": 1864,
+   "call_id": "toolu_018oiE9oVZmcizjaxBCMZffD",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2196,
+   "end_ms": 2199,
+   "call_id": "toolu_01Lm1SNWZLAo443ASNEcGECh",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    16,
+    17,
+    51,
+    15,
+    52,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2561,
+   "end_ms": 2564,
+   "call_id": "toolu_01MyqjjKg2C3LzpiKhbjh3Gq",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택"
+   },
+   "pages": [
+    23,
+    25,
+    22,
+    12,
+    21,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 503,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2863,
+   "end_ms": 2868,
+   "call_id": "toolu_01JnTZi95V64jB2f5CvKKSM9",
+   "name": "search_notice",
+   "input": {
+    "query": "거주"
+   },
+   "pages": [
+    22,
+    5,
+    47,
+    14,
+    20,
+    38
+   ],
+   "output_preview": "",
+   "output_chars": 547,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3102,
+   "end_ms": 3105,
+   "call_id": "toolu_01H2KVH3CGBmGx12ZnBbJSP4",
+   "name": "search_notice",
+   "input": {
+    "query": "기준 중위소득"
+   },
+   "pages": [
+    48,
+    47,
+    20,
+    25,
+    22,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 510,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3107,
+   "end_ms": 7112,
+   "ttft_ms": 744,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgoLZRXTdPmwuntHpMp",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6483,
+    "output": 472,
+    "cache_read": 2146,
+    "cache_write": 4335,
+    "reasoning": 136
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01HFVQSguFTNbAiKRipox5pB",
+     "name": "read_pages",
+     "input": {
+      "from": 25,
+      "to": 26
+     }
+    },
+    {
+     "id": "toolu_015tNwouePDg32ZW1bvF3Yz4",
+     "name": "read_pages",
+     "input": {
+      "from": 15,
+      "to": 16
+     }
+    },
+    {
+     "id": "toolu_012wjHBikDBrHJdLXHGWANVB",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 12
+     }
+    },
+    {
+     "id": "toolu_011MyNxoCRmX7aGt98xQCTaz",
+     "name": "search_notice",
+     "input": {
+      "query": "단독세대주"
+     }
+    },
+    {
+     "id": "toolu_01JjRghRPRUvfSn73Mk5vSVJ",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지 제한"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5692,
+   "end_ms": 5693,
+   "call_id": "toolu_01HFVQSguFTNbAiKRipox5pB",
+   "name": "read_pages",
+   "input": {
+    "from": 25,
+    "to": 26
+   },
+   "pages": [
+    25,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 3600,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6055,
+   "end_ms": 6056,
+   "call_id": "toolu_015tNwouePDg32ZW1bvF3Yz4",
+   "name": "read_pages",
+   "input": {
+    "from": 15,
+    "to": 16
+   },
+   "pages": [
+    15,
+    16
+   ],
+   "output_preview": "",
+   "output_chars": 4108,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6484,
+   "end_ms": 6485,
+   "call_id": "toolu_012wjHBikDBrHJdLXHGWANVB",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 12
+   },
+   "pages": [
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 1787,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6862,
+   "end_ms": 6866,
+   "call_id": "toolu_011MyNxoCRmX7aGt98xQCTaz",
+   "name": "search_notice",
+   "input": {
+    "query": "단독세대주"
+   },
+   "pages": [
+    23,
+    25,
+    1,
+    2,
+    12,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7107,
+   "end_ms": 7111,
+   "call_id": "toolu_01JjRghRPRUvfSn73Mk5vSVJ",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지 제한"
+   },
+   "pages": [
+    22,
+    20,
+    53,
+    42,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7118,
+   "end_ms": 11574,
+   "ttft_ms": 853,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgodzuhRSqrvVafJEcW",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 16257,
+    "output": 515,
+    "cache_read": 6481,
+    "cache_write": 9774,
+    "reasoning": 125
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_018rWjgxeNU2ZwQEyHrsnag2",
+     "name": "read_pages",
+     "input": {
+      "from": 5,
+      "to": 6
+     }
+    },
+    {
+     "id": "toolu_01NaebMokFfhprUovubJJFNf",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 24
+     }
+    },
+    {
+     "id": "toolu_01FrjNmGEUNze6ghbfhp5Kyi",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 1
+     }
+    },
+    {
+     "id": "toolu_01FBu5KL7pjXxT9uf3Bfhbxd",
+     "name": "search_notice",
+     "input": {
+      "query": "제천"
+     }
+    },
+    {
+     "id": "toolu_012YNH81VrKFz9rE71WQjdpZ",
+     "name": "search_notice",
+     "input": {
+      "query": "충청북도"
+     }
+    },
+    {
+     "id": "toolu_014NvfXnBdQD9YgB4mCD1sRN",
+     "name": "search_notice",
+     "input": {
+      "query": "해당 지역 순위"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9888,
+   "end_ms": 9889,
+   "call_id": "toolu_018rWjgxeNU2ZwQEyHrsnag2",
+   "name": "read_pages",
+   "input": {
+    "from": 5,
+    "to": 6
+   },
+   "pages": [
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 5663,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10225,
+   "end_ms": 10226,
+   "call_id": "toolu_01NaebMokFfhprUovubJJFNf",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 24
+   },
+   "pages": [
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 3415,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10663,
+   "end_ms": 10664,
+   "call_id": "toolu_01FrjNmGEUNze6ghbfhp5Kyi",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 1
+   },
+   "pages": [
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 2214,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10993,
+   "end_ms": 11000,
+   "call_id": "toolu_01FBu5KL7pjXxT9uf3Bfhbxd",
+   "name": "search_notice",
+   "input": {
+    "query": "제천"
+   },
+   "pages": [
+    9,
+    33,
+    57,
+    40,
+    1,
+    28
+   ],
+   "output_preview": "",
+   "output_chars": 509,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 11323,
+   "end_ms": 11326,
+   "call_id": "toolu_012YNH81VrKFz9rE71WQjdpZ",
+   "name": "search_notice",
+   "input": {
+    "query": "충청북도"
+   },
+   "pages": [
+    45,
+    1,
+    57
+   ],
+   "output_preview": "",
+   "output_chars": 285,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 11568,
+   "end_ms": 11571,
+   "call_id": "toolu_014NvfXnBdQD9YgB4mCD1sRN",
+   "name": "search_notice",
+   "input": {
+    "query": "해당 지역 순위"
+   },
+   "pages": [
+    14,
+    20,
+    36,
+    35,
+    21,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 460,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 11573,
+   "end_ms": 17386,
+   "ttft_ms": 624,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgoxi3p9z6F777cAyEC",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 25161,
+    "output": 682,
+    "cache_read": 16255,
+    "cache_write": 8904,
+    "reasoning": 448
+   },
+   "text": "{\"eligible\": false, \"reason\": \"일반공급 청년 1인 가구의 소득 한도는 기준 중위소득의 170%(150%+1인 가구 우대 20%p)인 월 4,359,205원(6쪽 표)인데, 신청자의 월평균소득은 450만원으로 이를 초과합니다. 나이·혼인·무주택·총자산·자동차 기준은 충족하지만 소득기준을 넘어 신청할 수 없습니다.\", \"evidence_quote\": \"소득기준 : 기준 중위소득의 150% 이하 + @% (우대비율, 우대항목 중복 시 합산 적용)\", \"evidence_page\": 24}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "일반공급 청년 1인 가구의 소득 한도는 기준 중위소득의 170%(150%+1인 가구 우대 20%p)인 월 4,359,205원(6쪽 표)인데, 신청자의 월평균소득은 450만원으로 이를 초과합니다. 나이·혼인·무주택·총자산·자동차 기준은 충족하지만 소득기준을 넘어 신청할 수 없습니다.",
+  "evidence_quote": "소득기준 : 기준 중위소득의 150% 이하 + @% (우대비율, 우대항목 중복 시 합산 적용)",
+  "evidence_page": 24
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"일반공급 청년 1인 가구의 소득 한도는 기준 중위소득의 170%(150%+1인 가구 우대 20%p)인 월 4,359,205원(6쪽 표)인데, 신청자의 월평균소득은 450만원으로 이를 초과합니다. 나이·혼인·무주택·총자산·자동차 기준은 충족하지만 소득기준을 넘어 신청할 수 없습니다.\", \"evidence_quote\": \"소득기준 : 기준 중위소득의 150% 이하 + @% (우대비율, 우대항목 중복 시 합산 적용)\", \"evidence_page\": 24}",
+ "usage": {
+  "input": 50049,
+  "output": 2054,
+  "cache_read": 27028,
+  "cache_write": 23013,
+  "reasoning": 709
+ },
+ "cost_usd_estimate": 0.23062159999999998
+}

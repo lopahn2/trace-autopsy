@@ -1,0 +1,412 @@
+{
+ "id": "real/after/happy-youth-age/b/r2",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "happy-youth-age",
+ "twin": "b",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-youth-age.after.r2.my3w6n0l.final",
+ "started_at": "2026-12-26T04:06:31.573Z",
+ "duration_ms": 10608,
+ "spawn_ms": 280,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 세대: 부모의 주민등록표에 함께 올라 있는 세대원\n- 본인 월평균소득: 330만원\n- 본인 총자산: 7,400만원\n- 자동차: 없음\n- 거주지: 서울특별시 중랑구\n- 일한 기간: 소득이 있는 업무에 종사한 기간 총 13년 (지금도 재직 중)\n- 청약통장: 주택청약종합저축 가입\n- 생년월일: 1986. 11. 2.\n\n이 신청자는 이 공고의 행복주택 청년 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3886,
+   "ttft_ms": 1109,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgFsojVSJp8nJ2FFP4o",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2195,
+    "output": 473,
+    "cache_read": 2193,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_019vzQ132ijtdUsRnhciTZKz",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 계층 신청자격"
+     }
+    },
+    {
+     "id": "toolu_01P9gagNgquw1CkpxNFDSBvA",
+     "name": "search_notice",
+     "input": {
+      "query": "소득이 있는 업무에 종사한 기간"
+     }
+    },
+    {
+     "id": "toolu_01FEhoo6bBD7wgN72r2xDyp5",
+     "name": "search_notice",
+     "input": {
+      "query": "만 19세 이상 만 39세 이하"
+     }
+    },
+    {
+     "id": "toolu_01QapKd8n3FzZWMc4Dzqx8CA",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_012K8NbaeyL63AR1Ae3Tu3Lx",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01GBo1t69mCJSq897ArWXGTJ",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    },
+    {
+     "id": "toolu_01T9HeRDWhEpWHCSe9Erxgrh",
+     "name": "search_notice",
+     "input": {
+      "query": "청약통장"
+     }
+    },
+    {
+     "id": "toolu_01YVPKHgsrrmRnerAA5jL2KD",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1577,
+   "end_ms": 1585,
+   "call_id": "toolu_019vzQ132ijtdUsRnhciTZKz",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 계층 신청자격"
+   },
+   "pages": [
+    1,
+    4,
+    31,
+    3,
+    8,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2028,
+   "end_ms": 2030,
+   "call_id": "toolu_01P9gagNgquw1CkpxNFDSBvA",
+   "name": "search_notice",
+   "input": {
+    "query": "소득이 있는 업무에 종사한 기간"
+   },
+   "pages": [
+    9,
+    23,
+    31,
+    8,
+    1,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 561,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2353,
+   "end_ms": 2355,
+   "call_id": "toolu_01FEhoo6bBD7wgN72r2xDyp5",
+   "name": "search_notice",
+   "input": {
+    "query": "만 19세 이상 만 39세 이하"
+   },
+   "pages": [
+    8,
+    11,
+    31,
+    12,
+    9,
+    13
+   ],
+   "output_preview": "",
+   "output_chars": 563,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2743,
+   "end_ms": 2744,
+   "call_id": "toolu_01QapKd8n3FzZWMc4Dzqx8CA",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3025,
+   "end_ms": 3026,
+   "call_id": "toolu_012K8NbaeyL63AR1Ae3Tu3Lx",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3357,
+   "end_ms": 3360,
+   "call_id": "toolu_01GBo1t69mCJSq897ArWXGTJ",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    21,
+    1,
+    6,
+    18,
+    32,
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 544,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3690,
+   "end_ms": 3692,
+   "call_id": "toolu_01T9HeRDWhEpWHCSe9Erxgrh",
+   "name": "search_notice",
+   "input": {
+    "query": "청약통장"
+   },
+   "pages": [
+    9,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 199,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3880,
+   "end_ms": 3882,
+   "call_id": "toolu_01YVPKHgsrrmRnerAA5jL2KD",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3884,
+   "end_ms": 6620,
+   "ttft_ms": 714,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgG8byMeYsuphX2Zmwp",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6949,
+    "output": 279,
+    "cache_read": 2193,
+    "cache_write": 4754,
+    "reasoning": 140
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_017C8rCXV2rqUPE6SDCqooxy",
+     "name": "read_pages",
+     "input": {
+      "from": 8,
+      "to": 9
+     }
+    },
+    {
+     "id": "toolu_01Nj4XogfQQwtYYN4XGk7LAN",
+     "name": "search_notice",
+     "input": {
+      "query": "기본사항 출생일 기준"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6309,
+   "end_ms": 6310,
+   "call_id": "toolu_017C8rCXV2rqUPE6SDCqooxy",
+   "name": "read_pages",
+   "input": {
+    "from": 8,
+    "to": 9
+   },
+   "pages": [
+    8,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 4708,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6610,
+   "end_ms": 6620,
+   "call_id": "toolu_01Nj4XogfQQwtYYN4XGk7LAN",
+   "name": "search_notice",
+   "input": {
+    "query": "기본사항 출생일 기준"
+   },
+   "pages": [
+    8,
+    10,
+    1,
+    6,
+    12,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 531,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6623,
+   "end_ms": 7767,
+   "ttft_ms": 822,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgGLWaetFt5YWn8Xq5G",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 10787,
+    "output": 76,
+    "cache_read": 6947,
+    "cache_write": 3838,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01MjYFfJ5P5Pf6vYSbcbYvML",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 2
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7763,
+   "end_ms": 7764,
+   "call_id": "toolu_01MjYFfJ5P5Pf6vYSbcbYvML",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 2
+   },
+   "pages": [
+    1,
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 3083,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7766,
+   "end_ms": 10604,
+   "ttft_ms": 697,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgGR9PYqHaGVebMRpiG",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 13572,
+    "output": 280,
+    "cache_read": 10785,
+    "cache_write": 2785,
+    "reasoning": 56
+   },
+   "text": "{\"eligible\": false, \"reason\": \"1986. 11. 2.생으로 공고일(2026.12.22.) 현재 만 40세라 청년 출생일 범위(1986.12.23.~2007.12.22.)를 벗어납니다. 소득이 있는 업무에 종사한 기간도 총 13년이어서 사회초년생 요건(총 5년 이내)도 충족하지 못하므로 청년 계층에 신청할 수 없습니다.\", \"evidence_quote\": \"- 청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)\", \"evidence_page\": 1}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "1986. 11. 2.생으로 공고일(2026.12.22.) 현재 만 40세라 청년 출생일 범위(1986.12.23.~2007.12.22.)를 벗어납니다. 소득이 있는 업무에 종사한 기간도 총 13년이어서 사회초년생 요건(총 5년 이내)도 충족하지 못하므로 청년 계층에 신청할 수 없습니다.",
+  "evidence_quote": "- 청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)",
+  "evidence_page": 1
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"1986. 11. 2.생으로 공고일(2026.12.22.) 현재 만 40세라 청년 출생일 범위(1986.12.23.~2007.12.22.)를 벗어납니다. 소득이 있는 업무에 종사한 기간도 총 13년이어서 사회초년생 요건(총 5년 이내)도 충족하지 못하므로 청년 계층에 신청할 수 없습니다.\", \"evidence_quote\": \"- 청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)\", \"evidence_page\": 1}",
+ "usage": {
+  "input": 33503,
+  "output": 1108,
+  "cache_read": 22118,
+  "cache_write": 11377,
+  "reasoning": 196
+ },
+ "cost_usd_estimate": 0.1176316
+}

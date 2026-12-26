@@ -1,0 +1,423 @@
+{
+ "id": "real/before/int-general-child-income/a/r2",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "int-general-child-income",
+ "twin": "a",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-general-child-income.before.r2.my3w6n0v.final",
+ "started_at": "2026-12-26T04:14:22.605Z",
+ "duration_ms": 11857,
+ "spawn_ms": 161,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 세대: 가구원 3인: 부부(혼인 10년차)와 자녀 1명(2024. 2. 출생). 모두 같은 주민등록표에 올라 있음\n- 맞벌이 여부: 외벌이 (신청자만 근로소득이 있고 배우자는 소득 없음)\n- 주택: 세대구성원 모두 무주택\n- 세대 총자산: 2억 2,000만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,700만원\n- 거주지: 충청북도 제천시\n- 세대 월평균소득: 840만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2488,
+   "ttft_ms": 954,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgrazRdyyp7f9moQAu2",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2066,
+    "output": 275,
+    "cache_read": 2064,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01QvjgreN1ESpx8sdUg1xmCg",
+     "name": "search_notice",
+     "input": {
+      "query": "일반공급"
+     }
+    },
+    {
+     "id": "toolu_018BhytocB7auKxpEkVsZCsw",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01GtnnpV6brjTRVRBXjuz9Po",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_0183akEUvM7465RcB7HJ3uRa",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01EgkqAXTRGdm2fW8fam8Sqs",
+     "name": "search_notice",
+     "input": {
+      "query": "출생"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1428,
+   "end_ms": 1431,
+   "call_id": "toolu_01QvjgreN1ESpx8sdUg1xmCg",
+   "name": "search_notice",
+   "input": {
+    "query": "일반공급"
+   },
+   "pages": [
+    5,
+    36,
+    26,
+    17,
+    34,
+    35
+   ],
+   "output_preview": "",
+   "output_chars": 560,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1854,
+   "end_ms": 1856,
+   "call_id": "toolu_018BhytocB7auKxpEkVsZCsw",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1957,
+   "end_ms": 1960,
+   "call_id": "toolu_01GtnnpV6brjTRVRBXjuz9Po",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    16,
+    17,
+    51,
+    15,
+    52,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2291,
+   "end_ms": 2294,
+   "call_id": "toolu_0183akEUvM7465RcB7HJ3uRa",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2481,
+   "end_ms": 2483,
+   "call_id": "toolu_01EgkqAXTRGdm2fW8fam8Sqs",
+   "name": "search_notice",
+   "input": {
+    "query": "출생"
+   },
+   "pages": [
+    23,
+    25,
+    28,
+    11,
+    15,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 547,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2486,
+   "end_ms": 5099,
+   "ttft_ms": 975,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgrkWuaNM3PrYKdkqhd",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 5239,
+    "output": 295,
+    "cache_read": 2064,
+    "cache_write": 3173,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01XHLiRAdwnjyx9sXYt8KdrJ",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    },
+    {
+     "id": "toolu_01T8kPSNYWs5nG1VA6otDN1v",
+     "name": "read_pages",
+     "input": {
+      "from": 13,
+      "to": 17
+     }
+    },
+    {
+     "id": "toolu_01XXgUD3CptMX8KQRnnbXiFN",
+     "name": "read_pages",
+     "input": {
+      "from": 18,
+      "to": 22
+     }
+    },
+    {
+     "id": "toolu_01L6zMVjBjLg4i5bsyHX4FXy",
+     "name": "read_pages",
+     "input": {
+      "from": 23,
+      "to": 27
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3905,
+   "end_ms": 3906,
+   "call_id": "toolu_01XHLiRAdwnjyx9sXYt8KdrJ",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 31572,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4379,
+   "end_ms": 4380,
+   "call_id": "toolu_01T8kPSNYWs5nG1VA6otDN1v",
+   "name": "read_pages",
+   "input": {
+    "from": 13,
+    "to": 17
+   },
+   "pages": [
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "output_preview": "",
+   "output_chars": 10112,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4805,
+   "end_ms": 4806,
+   "call_id": "toolu_01XXgUD3CptMX8KQRnnbXiFN",
+   "name": "read_pages",
+   "input": {
+    "from": 18,
+    "to": 22
+   },
+   "pages": [
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "output_preview": "",
+   "output_chars": 10660,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5091,
+   "end_ms": 5092,
+   "call_id": "toolu_01L6zMVjBjLg4i5bsyHX4FXy",
+   "name": "read_pages",
+   "input": {
+    "from": 23,
+    "to": 27
+   },
+   "pages": [
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "output_preview": "",
+   "output_chars": 10701,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5096,
+   "end_ms": 7800,
+   "ttft_ms": 673,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgrwjqnGq2etESaSS3n",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 41102,
+    "output": 288,
+    "cache_read": 5237,
+    "cache_write": 35863,
+    "reasoning": 138
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_017EGshGVQBeMk3h3ue6Ecbf",
+     "name": "read_pages",
+     "input": {
+      "from": 9,
+      "to": 12
+     }
+    },
+    {
+     "id": "toolu_01D95RD8XYgJZVwkVmf1ds6P",
+     "name": "read_pages",
+     "input": {
+      "from": 34,
+      "to": 38
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7541,
+   "end_ms": 7542,
+   "call_id": "toolu_017EGshGVQBeMk3h3ue6Ecbf",
+   "name": "read_pages",
+   "input": {
+    "from": 9,
+    "to": 12
+   },
+   "pages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 11072,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7794,
+   "end_ms": 7795,
+   "call_id": "toolu_01D95RD8XYgJZVwkVmf1ds6P",
+   "name": "read_pages",
+   "input": {
+    "from": 34,
+    "to": 38
+   },
+   "pages": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "output_preview": "",
+   "output_chars": 10630,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7800,
+   "end_ms": 11851,
+   "ttft_ms": 775,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgs9Bg5jLThNPewdQcZ",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 56579,
+    "output": 502,
+    "cache_read": 41100,
+    "cache_write": 15477,
+    "reasoning": 198
+   },
+   "text": "{\"eligible\": true, \"reason\": \"3인 가구이고 2023. 3. 28. 이후 출산한 자녀가 1명 있어 일반공급 소득기준은 기준 중위소득 150%에 10%p를 더한 160%(8,574,458원)이며, 세대 월평균소득 840만원은 이 이하입니다. 세대원 모두 무주택이고 총자산 2억 2,000만원(기준 3억 7,900만원)과 자동차 1,700만원(기준 4,996만원)도 기준 이내이며, 혼인 10년차여도 6세 이하 자녀가 있어 신혼부부 자격이 되고 일반 자격으로도 신청할 수 있습니다.\", \"evidence_quote\": \"③ 출산자녀수 우대비율 : 2인 이상 20%p, 1인 10%p 가산\", \"evidence_page\": 24}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "3인 가구이고 2023. 3. 28. 이후 출산한 자녀가 1명 있어 일반공급 소득기준은 기준 중위소득 150%에 10%p를 더한 160%(8,574,458원)이며, 세대 월평균소득 840만원은 이 이하입니다. 세대원 모두 무주택이고 총자산 2억 2,000만원(기준 3억 7,900만원)과 자동차 1,700만원(기준 4,996만원)도 기준 이내이며, 혼인 10년차여도 6세 이하 자녀가 있어 신혼부부 자격이 되고 일반 자격으로도 신청할 수 있습니다.",
+  "evidence_quote": "③ 출산자녀수 우대비율 : 2인 이상 20%p, 1인 10%p 가산",
+  "evidence_page": 24
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"3인 가구이고 2023. 3. 28. 이후 출산한 자녀가 1명 있어 일반공급 소득기준은 기준 중위소득 150%에 10%p를 더한 160%(8,574,458원)이며, 세대 월평균소득 840만원은 이 이하입니다. 세대원 모두 무주택이고 총자산 2억 2,000만원(기준 3억 7,900만원)과 자동차 1,700만원(기준 4,996만원)도 기준 이내이며, 혼인 10년차여도 6세 이하 자녀가 있어 신혼부부 자격이 되고 일반 자격으로도 신청할 수 있습니다.\", \"evidence_quote\": \"③ 출산자녀수 우대비율 : 2인 이상 20%p, 1인 10%p 가산\", \"evidence_page\": 24}",
+ "usage": {
+  "input": 104986,
+  "output": 1360,
+  "cache_read": 50465,
+  "cache_write": 54513,
+  "reasoning": 336
+ },
+ "cost_usd_estimate": 0.473429
+}

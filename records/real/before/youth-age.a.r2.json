@@ -1,0 +1,317 @@
+{
+ "id": "real/before/youth-age/a/r2",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "youth-age",
+ "twin": "a",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.youth-age.before.r2.my3w6n0v.final",
+ "started_at": "2026-12-26T04:01:07.385Z",
+ "duration_ms": 9149,
+ "spawn_ms": 1829,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 미혼\n- 주택: 무주택 (본인 명의의 주택과 분양권 없음)\n- 하는 일: 직장인 (재직 중, 대학 재학 아님)\n- 본인 월평균소득: 310만원\n- 본인 총자산: 9,800만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,500만원\n- 생년월일: 1987. 2. 10.\n\n이 신청자는 이 공고의 청년 매입임대주택 3순위에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2431,
+   "ttft_ms": 796,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPfqxRNx1QKMZL4qjaMn",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2008,
+    "output": 293,
+    "cache_read": 2006,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01EkLfZs5tw2TGxbVJNSUc8P",
+     "name": "search_notice",
+     "input": {
+      "query": "3순위"
+     }
+    },
+    {
+     "id": "toolu_01Whb5xv6u4JAbZLYkf7bqkR",
+     "name": "search_notice",
+     "input": {
+      "query": "공고일"
+     }
+    },
+    {
+     "id": "toolu_014zBLBUCjFNTMfJj9pP797D",
+     "name": "search_notice",
+     "input": {
+      "query": "만 39세"
+     }
+    },
+    {
+     "id": "toolu_019jFry7wQuf4Vs7GeA7X1eQ",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01HdZuyNdDSUfFdxDyRx2Dez",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1322,
+   "end_ms": 1323,
+   "call_id": "toolu_01EkLfZs5tw2TGxbVJNSUc8P",
+   "name": "search_notice",
+   "input": {
+    "query": "3순위"
+   },
+   "pages": [
+    3,
+    4,
+    9,
+    2,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 439,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1734,
+   "end_ms": 1736,
+   "call_id": "toolu_01Whb5xv6u4JAbZLYkf7bqkR",
+   "name": "search_notice",
+   "input": {
+    "query": "공고일"
+   },
+   "pages": [
+    8,
+    11,
+    1,
+    3,
+    6,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 525,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1800,
+   "end_ms": 1802,
+   "call_id": "toolu_014zBLBUCjFNTMfJj9pP797D",
+   "name": "search_notice",
+   "input": {
+    "query": "만 39세"
+   },
+   "pages": [
+    7,
+    1,
+    3,
+    26,
+    27
+   ],
+   "output_preview": "",
+   "output_chars": 427,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2159,
+   "end_ms": 2160,
+   "call_id": "toolu_019jFry7wQuf4Vs7GeA7X1eQ",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    17,
+    30,
+    19,
+    4,
+    16,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 532,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2428,
+   "end_ms": 2429,
+   "call_id": "toolu_01HdZuyNdDSUfFdxDyRx2Dez",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 10779,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2441,
+   "end_ms": 5630,
+   "ttft_ms": 603,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPfr8NAbF459RAo1wVgN",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 12012,
+    "output": 392,
+    "cache_read": 2006,
+    "cache_write": 10004,
+    "reasoning": 169
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01G4ouVMwbaiMjnUkrYL2uye",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_01Cr2WwKkB2UcuKy5NJWZNpi",
+     "name": "read_pages",
+     "input": {
+      "from": 11,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_01RiF9R4kDwPpWBxykMc6zQ9",
+     "name": "read_pages",
+     "input": {
+      "from": 16,
+      "to": 20
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4865,
+   "end_ms": 4866,
+   "call_id": "toolu_01G4ouVMwbaiMjnUkrYL2uye",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11220,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5302,
+   "end_ms": 5303,
+   "call_id": "toolu_01Cr2WwKkB2UcuKy5NJWZNpi",
+   "name": "read_pages",
+   "input": {
+    "from": 11,
+    "to": 15
+   },
+   "pages": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 8371,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5627,
+   "end_ms": 5628,
+   "call_id": "toolu_01RiF9R4kDwPpWBxykMc6zQ9",
+   "name": "read_pages",
+   "input": {
+    "from": 16,
+    "to": 20
+   },
+   "pages": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 11655,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5630,
+   "end_ms": 9139,
+   "ttft_ms": 946,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPfrMyiZmEG6HFvT2Msk",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 34008,
+    "output": 353,
+    "cache_read": 12010,
+    "cache_write": 21996,
+    "reasoning": 85
+   },
+   "text": "{\"eligible\": true, \"reason\": \"1987. 2. 10.생으로 공고의 출생일 범위(1986.12.23.~2007.12.23.)에 들고, 공고일 현재 무주택 미혼이므로 재직 중이어도 청년 자격으로 신청할 수 있습니다. 본인 월평균소득 310만원(기준 4,576,036원 이하), 총자산 9,800만원(기준 25,100만원 이하), 자동차 1,500만원(기준 4,542만원 이하)으로 3순위 소득·자산 기준도 모두 충족합니다.\", \"evidence_quote\": \"① 19세 이상 39세 이하인 사람 (1986.12.23. ~ 2007.12.23. 출생자)\", \"evidence_page\": 3}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "1987. 2. 10.생으로 공고의 출생일 범위(1986.12.23.~2007.12.23.)에 들고, 공고일 현재 무주택 미혼이므로 재직 중이어도 청년 자격으로 신청할 수 있습니다. 본인 월평균소득 310만원(기준 4,576,036원 이하), 총자산 9,800만원(기준 25,100만원 이하), 자동차 1,500만원(기준 4,542만원 이하)으로 3순위 소득·자산 기준도 모두 충족합니다.",
+  "evidence_quote": "① 19세 이상 39세 이하인 사람 (1986.12.23. ~ 2007.12.23. 출생자)",
+  "evidence_page": 3
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"1987. 2. 10.생으로 공고의 출생일 범위(1986.12.23.~2007.12.23.)에 들고, 공고일 현재 무주택 미혼이므로 재직 중이어도 청년 자격으로 신청할 수 있습니다. 본인 월평균소득 310만원(기준 4,576,036원 이하), 총자산 9,800만원(기준 25,100만원 이하), 자동차 1,500만원(기준 4,542만원 이하)으로 3순위 소득·자산 기준도 모두 충족합니다.\", \"evidence_quote\": \"① 19세 이상 39세 이하인 사람 (1986.12.23. ~ 2007.12.23. 출생자)\", \"evidence_page\": 3}",
+ "usage": {
+  "input": 48028,
+  "output": 1038,
+  "cache_read": 16022,
+  "cache_write": 32000,
+  "reasoning": 254
+ },
+ "cost_usd_estimate": 0.2799884
+}

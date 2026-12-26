@@ -1,0 +1,467 @@
+{
+ "id": "real/after/youth-family-asset/a/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "youth-family-asset",
+ "twin": "a",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.youth-family-asset.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:04:25.594Z",
+ "duration_ms": 18064,
+ "spawn_ms": 207,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 미혼\n- 주택: 무주택 (본인 명의의 주택과 분양권 없음)\n- 생년월일: 1996. 5. 14.\n- 하는 일: 직장인 (재직 중, 대학 재학 아님)\n- 본인과 부모의 월평균소득 합계: 420만원\n- 자동차: 본인과 부모가 가진 차 가운데 가장 비싼 것의 차량가액 2,100만원\n- 본인과 부모의 총자산 합계: 3억 2,000만원 (자동차 포함)\n\n이 신청자는 이 공고의 청년 매입임대주택 2순위에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3735,
+   "ttft_ms": 1199,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg6annbZ775s8zqBL5s",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2194,
+    "output": 441,
+    "cache_read": 2192,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01NN8W2mmEtwWHSy4rcBBeZk",
+     "name": "search_notice",
+     "input": {
+      "query": "2순위"
+     }
+    },
+    {
+     "id": "toolu_01EPhAuN2Z1fXqnRhTyvxQDc",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_016oqoav8Rn7eSE8izFx6hfV",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01S1ZRuuKK7Gpx8w8reQVXSN",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01SiNpr3SnXZUGjr1vM9TYrk",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택"
+     }
+    },
+    {
+     "id": "toolu_01D6sBXw7bT1uDSL2SHKqjqq",
+     "name": "search_notice",
+     "input": {
+      "query": "미혼"
+     }
+    },
+    {
+     "id": "toolu_01QsNh1dMdX59kzhL7tqr4F9",
+     "name": "search_notice",
+     "input": {
+      "query": "19세 이상"
+     }
+    },
+    {
+     "id": "toolu_014qUSgTvSErYH4KLnaHohMP",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1774,
+   "end_ms": 1776,
+   "call_id": "toolu_01NN8W2mmEtwWHSy4rcBBeZk",
+   "name": "search_notice",
+   "input": {
+    "query": "2순위"
+   },
+   "pages": [
+    3,
+    4,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 279,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2171,
+   "end_ms": 2173,
+   "call_id": "toolu_01EPhAuN2Z1fXqnRhTyvxQDc",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 115,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2182,
+   "end_ms": 2186,
+   "call_id": "toolu_016oqoav8Rn7eSE8izFx6hfV",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    17,
+    30,
+    19,
+    4,
+    16,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 532,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2488,
+   "end_ms": 2489,
+   "call_id": "toolu_01S1ZRuuKK7Gpx8w8reQVXSN",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    4,
+    3,
+    16,
+    17,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 508,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2849,
+   "end_ms": 2850,
+   "call_id": "toolu_01SiNpr3SnXZUGjr1vM9TYrk",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택"
+   },
+   "pages": [
+    4,
+    15,
+    3,
+    5,
+    7,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 539,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3189,
+   "end_ms": 3190,
+   "call_id": "toolu_01D6sBXw7bT1uDSL2SHKqjqq",
+   "name": "search_notice",
+   "input": {
+    "query": "미혼"
+   },
+   "pages": [
+    3,
+    11
+   ],
+   "output_preview": "",
+   "output_chars": 193,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3483,
+   "end_ms": 3484,
+   "call_id": "toolu_01QsNh1dMdX59kzhL7tqr4F9",
+   "name": "search_notice",
+   "input": {
+    "query": "19세 이상"
+   },
+   "pages": [
+    27,
+    7,
+    4,
+    1,
+    3,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 514,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3728,
+   "end_ms": 3730,
+   "call_id": "toolu_014qUSgTvSErYH4KLnaHohMP",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    8,
+    11,
+    1,
+    10,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 462,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3732,
+   "end_ms": 4758,
+   "ttft_ms": 647,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg6qM9DZEzfhoV2htB7",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6059,
+    "output": 76,
+    "cache_read": 2192,
+    "cache_write": 3865,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01EQS7J4iBsP4Q4RzvoWx2nC",
+     "name": "read_pages",
+     "input": {
+      "from": 3,
+      "to": 4
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4756,
+   "end_ms": 4757,
+   "call_id": "toolu_01EQS7J4iBsP4Q4RzvoWx2nC",
+   "name": "read_pages",
+   "input": {
+    "from": 3,
+    "to": 4
+   },
+   "pages": [
+    3,
+    4
+   ],
+   "output_preview": "",
+   "output_chars": 4402,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4761,
+   "end_ms": 10523,
+   "ttft_ms": 540,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg6uh5uEyfVfonEfdFp",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 8973,
+    "output": 608,
+    "cache_read": 6057,
+    "cache_write": 2914,
+    "reasoning": 440
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01QovKPyFRVfHKvtHXQmgCJD",
+     "name": "search_notice",
+     "input": {
+      "query": "주차"
+     }
+    },
+    {
+     "id": "toolu_01V3R8c28u8P8up9xm7R6ebu",
+     "name": "search_notice",
+     "input": {
+      "query": "신청 불가"
+     }
+    },
+    {
+     "id": "toolu_01DuTFn7JdUyAUMEqjTy3Y4T",
+     "name": "search_notice",
+     "input": {
+      "query": "차량가액"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10000,
+   "end_ms": 10003,
+   "call_id": "toolu_01QovKPyFRVfHKvtHXQmgCJD",
+   "name": "search_notice",
+   "input": {
+    "query": "주차"
+   },
+   "pages": [],
+   "output_preview": "",
+   "output_chars": 31,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10272,
+   "end_ms": 10279,
+   "call_id": "toolu_01V3R8c28u8P8up9xm7R6ebu",
+   "name": "search_notice",
+   "input": {
+    "query": "신청 불가"
+   },
+   "pages": [
+    1,
+    10,
+    6,
+    3,
+    5,
+    11
+   ],
+   "output_preview": "",
+   "output_chars": 520,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10518,
+   "end_ms": 10523,
+   "call_id": "toolu_01DuTFn7JdUyAUMEqjTy3Y4T",
+   "name": "search_notice",
+   "input": {
+    "query": "차량가액"
+   },
+   "pages": [
+    4,
+    16,
+    17
+   ],
+   "output_preview": "",
+   "output_chars": 285,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 10525,
+   "end_ms": 12435,
+   "ttft_ms": 646,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg7LNtn6uYM8QcQiFkD",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 10540,
+    "output": 173,
+    "cache_read": 8971,
+    "cache_write": 1567,
+    "reasoning": 96
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_012WuAgFd826ihQVX61DCweo",
+     "name": "read_pages",
+     "input": {
+      "from": 2,
+      "to": 2
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 12435,
+   "end_ms": 12436,
+   "call_id": "toolu_012WuAgFd826ihQVX61DCweo",
+   "name": "read_pages",
+   "input": {
+    "from": 2,
+    "to": 2
+   },
+   "pages": [
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 1646,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 12438,
+   "end_ms": 18058,
+   "ttft_ms": 950,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg7UXnFNn4S6TYqkDQD",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 12065,
+    "output": 610,
+    "cache_read": 10538,
+    "cache_write": 1525,
+    "reasoning": 381
+   },
+   "text": "{\"eligible\": true, \"reason\": \"1996. 5. 14.생 무주택 미혼 청년으로 나이 요건(1986.12.23.~2007.12.23. 출생)을 충족합니다. 본인과 부모의 월평균소득 420만원은 가장 낮은 1인 기준 4,576,036원보다도 적고, 총자산 3억 2,000만원과 자동차 2,100만원도 2순위 기준(총자산 34,500만원 이하, 자동차 4,542만원 이하) 안에 있어 신청할 수 있습니다.\", \"evidence_quote\": \"총자산 34,500만원 이하\", \"evidence_page\": 3}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "1996. 5. 14.생 무주택 미혼 청년으로 나이 요건(1986.12.23.~2007.12.23. 출생)을 충족합니다. 본인과 부모의 월평균소득 420만원은 가장 낮은 1인 기준 4,576,036원보다도 적고, 총자산 3억 2,000만원과 자동차 2,100만원도 2순위 기준(총자산 34,500만원 이하, 자동차 4,542만원 이하) 안에 있어 신청할 수 있습니다.",
+  "evidence_quote": "총자산 34,500만원 이하",
+  "evidence_page": 3
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"1996. 5. 14.생 무주택 미혼 청년으로 나이 요건(1986.12.23.~2007.12.23. 출생)을 충족합니다. 본인과 부모의 월평균소득 420만원은 가장 낮은 1인 기준 4,576,036원보다도 적고, 총자산 3억 2,000만원과 자동차 2,100만원도 2순위 기준(총자산 34,500만원 이하, 자동차 4,542만원 이하) 안에 있어 신청할 수 있습니다.\", \"evidence_quote\": \"총자산 34,500만원 이하\", \"evidence_page\": 3}",
+ "usage": {
+  "input": 39831,
+  "output": 1908,
+  "cache_read": 29950,
+  "cache_write": 9871,
+  "reasoning": 917
+ },
+ "cost_usd_estimate": 0.123158
+}

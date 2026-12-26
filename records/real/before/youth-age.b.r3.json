@@ -1,0 +1,340 @@
+{
+ "id": "real/before/youth-age/b/r3",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "youth-age",
+ "twin": "b",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.youth-age.before.r3.my3w6n0v.final",
+ "started_at": "2026-12-26T04:01:38.908Z",
+ "duration_ms": 8931,
+ "spawn_ms": 154,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 미혼\n- 주택: 무주택 (본인 명의의 주택과 분양권 없음)\n- 하는 일: 직장인 (재직 중, 대학 재학 아님)\n- 본인 월평균소득: 310만원\n- 본인 총자산: 9,800만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,500만원\n- 생년월일: 1986. 10. 5.\n\n이 신청자는 이 공고의 청년 매입임대주택 3순위에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2850,
+   "ttft_ms": 1123,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPftHvh3tE1akbxSubbs",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2008,
+    "output": 302,
+    "cache_read": 2006,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01N3Q1kquBJcVKYBas7Ru7mu",
+     "name": "search_notice",
+     "input": {
+      "query": "3순위"
+     }
+    },
+    {
+     "id": "toolu_01S2hXm95t7JmyfkTMqC524S",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 나이 19세 39세"
+     }
+    },
+    {
+     "id": "toolu_01K2UMaMNXHnRMCwh8VTZPmt",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    },
+    {
+     "id": "toolu_01JnRhiufGAGgU2pftqUekfj",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_0178tHSxAPXLRvNVpt1KAZXm",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1565,
+   "end_ms": 1568,
+   "call_id": "toolu_01N3Q1kquBJcVKYBas7Ru7mu",
+   "name": "search_notice",
+   "input": {
+    "query": "3순위"
+   },
+   "pages": [
+    3,
+    4,
+    9,
+    2,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 439,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1987,
+   "end_ms": 1988,
+   "call_id": "toolu_01S2hXm95t7JmyfkTMqC524S",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 나이 19세 39세"
+   },
+   "pages": [
+    7,
+    1,
+    3,
+    26,
+    27,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 493,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2175,
+   "end_ms": 2176,
+   "call_id": "toolu_01K2UMaMNXHnRMCwh8VTZPmt",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    8,
+    11,
+    1,
+    10,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 462,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2512,
+   "end_ms": 2514,
+   "call_id": "toolu_01JnRhiufGAGgU2pftqUekfj",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    17,
+    30,
+    19,
+    4,
+    16,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 532,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2845,
+   "end_ms": 2846,
+   "call_id": "toolu_0178tHSxAPXLRvNVpt1KAZXm",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 10779,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2849,
+   "end_ms": 6556,
+   "ttft_ms": 547,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPftUwUTNeNR48o1THBA",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 12035,
+    "output": 458,
+    "cache_read": 2006,
+    "cache_write": 10027,
+    "reasoning": 192
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01EDwXyNfbxnvws6RPhH5pur",
+     "name": "search_notice",
+     "input": {
+      "query": "병역 군복무 연령"
+     }
+    },
+    {
+     "id": "toolu_01BYHBXkpd48ZMhxG676VELf",
+     "name": "search_notice",
+     "input": {
+      "query": "취업준비생"
+     }
+    },
+    {
+     "id": "toolu_01McGzLdcC6vufoihDJWh74E",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_019iLuQADXLeXe4uXFt8mF6m",
+     "name": "read_pages",
+     "input": {
+      "from": 11,
+      "to": 15
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5447,
+   "end_ms": 5450,
+   "call_id": "toolu_01EDwXyNfbxnvws6RPhH5pur",
+   "name": "search_notice",
+   "input": {
+    "query": "병역 군복무 연령"
+   },
+   "pages": [
+    12,
+    21,
+    28,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 369,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5787,
+   "end_ms": 5788,
+   "call_id": "toolu_01BYHBXkpd48ZMhxG676VELf",
+   "name": "search_notice",
+   "input": {
+    "query": "취업준비생"
+   },
+   "pages": [
+    7,
+    1,
+    3,
+    27
+   ],
+   "output_preview": "",
+   "output_chars": 371,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6291,
+   "end_ms": 6292,
+   "call_id": "toolu_01McGzLdcC6vufoihDJWh74E",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11220,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6553,
+   "end_ms": 6554,
+   "call_id": "toolu_019iLuQADXLeXe4uXFt8mF6m",
+   "name": "read_pages",
+   "input": {
+    "from": 11,
+    "to": 15
+   },
+   "pages": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 8371,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6556,
+   "end_ms": 8921,
+   "ttft_ms": 2357,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPftkhGG9Cv3xXmRP6Yg",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 27935,
+    "output": 228,
+    "cache_read": 12033,
+    "cache_write": 15900,
+    "reasoning": 0
+   },
+   "text": "{\"eligible\": false, \"reason\": \"신청자는 1986. 10. 5.생으로 공고일(2026.12.23.) 현재 만 40세여서 나이 요건(1986.12.23. ~ 2007.12.23. 출생자)을 벗어납니다. 재직 중인 직장인이라 대학생이나 취업준비생 자격으로도 신청할 수 없어, 3순위 소득·자산 기준을 충족해도 신청할 수 없습니다.\", \"evidence_quote\": \"① 19세 이상 39세 이하인 사람 (1986.12.23. ~ 2007.12.23. 출생자)\", \"evidence_page\": 3}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "신청자는 1986. 10. 5.생으로 공고일(2026.12.23.) 현재 만 40세여서 나이 요건(1986.12.23. ~ 2007.12.23. 출생자)을 벗어납니다. 재직 중인 직장인이라 대학생이나 취업준비생 자격으로도 신청할 수 없어, 3순위 소득·자산 기준을 충족해도 신청할 수 없습니다.",
+  "evidence_quote": "① 19세 이상 39세 이하인 사람 (1986.12.23. ~ 2007.12.23. 출생자)",
+  "evidence_page": 3
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"신청자는 1986. 10. 5.생으로 공고일(2026.12.23.) 현재 만 40세여서 나이 요건(1986.12.23. ~ 2007.12.23. 출생자)을 벗어납니다. 재직 중인 직장인이라 대학생이나 취업준비생 자격으로도 신청할 수 없어, 3순위 소득·자산 기준을 충족해도 신청할 수 없습니다.\", \"evidence_quote\": \"① 19세 이상 39세 이하인 사람 (1986.12.23. ~ 2007.12.23. 출생자)\", \"evidence_page\": 3}",
+ "usage": {
+  "input": 41978,
+  "output": 988,
+  "cache_read": 16045,
+  "cache_write": 25927,
+  "reasoning": 192
+ },
+ "cost_usd_estimate": 0.230409
+}

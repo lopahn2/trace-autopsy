@@ -1,0 +1,359 @@
+{
+ "id": "real/after/int-youth-age/b/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-youth-age",
+ "twin": "b",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-youth-age.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:14:39.556Z",
+ "duration_ms": 9458,
+ "spawn_ms": 161,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 세대: 단독세대주, 가구원 1인\n- 본인 월평균소득: 290만원\n- 본인 총자산: 6,300만원\n- 자동차: 없음\n- 거주지: 충청북도 제천시\n- 생년월일: 1986. 11. 20.\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(청년)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2965,
+   "ttft_ms": 1056,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgsqhjWnLCJXomzZpMW",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2127,
+    "output": 337,
+    "cache_read": 2125,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01AJPoWKfAyein285gLgfvm7",
+     "name": "search_notice",
+     "input": {
+      "query": "청년"
+     }
+    },
+    {
+     "id": "toolu_01P1wCvkJtBAkZYVtWQuwebF",
+     "name": "search_notice",
+     "input": {
+      "query": "일반공급 청년 나이"
+     }
+    },
+    {
+     "id": "toolu_01K7ZGBMDABdAKjtg9pqw4bE",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01HaGQQNF5gkZUdUUkRksgrS",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01139R1nviFnUqrq9jK8Vq2z",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    },
+    {
+     "id": "toolu_014XXYaB54RM7VraR5F7c8xy",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1469,
+   "end_ms": 1475,
+   "call_id": "toolu_01AJPoWKfAyein285gLgfvm7",
+   "name": "search_notice",
+   "input": {
+    "query": "청년"
+   },
+   "pages": [
+    18,
+    5,
+    12,
+    23,
+    25,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 521,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1944,
+   "end_ms": 1948,
+   "call_id": "toolu_01P1wCvkJtBAkZYVtWQuwebF",
+   "name": "search_notice",
+   "input": {
+    "query": "일반공급 청년 나이"
+   },
+   "pages": [
+    5,
+    36,
+    26,
+    17,
+    34,
+    35
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2106,
+   "end_ms": 2109,
+   "call_id": "toolu_01K7ZGBMDABdAKjtg9pqw4bE",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2386,
+   "end_ms": 2389,
+   "call_id": "toolu_01HaGQQNF5gkZUdUUkRksgrS",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2709,
+   "end_ms": 2712,
+   "call_id": "toolu_01139R1nviFnUqrq9jK8Vq2z",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    27,
+    1,
+    35,
+    28,
+    2,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 527,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2958,
+   "end_ms": 2961,
+   "call_id": "toolu_014XXYaB54RM7VraR5F7c8xy",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2963,
+   "end_ms": 6304,
+   "ttft_ms": 514,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgt2ytYNAnKh1AmTceP",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 5643,
+    "output": 410,
+    "cache_read": 2125,
+    "cache_write": 3516,
+    "reasoning": 114
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_013ic8F3c7fupB95KsZRUGFL",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 25
+     }
+    },
+    {
+     "id": "toolu_01SYR4fcAENWGkCn38m7jH43",
+     "name": "read_pages",
+     "input": {
+      "from": 17,
+      "to": 17
+     }
+    },
+    {
+     "id": "toolu_01MVNEwzPJB1QVry9fcoZDt3",
+     "name": "read_pages",
+     "input": {
+      "from": 15,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_01KUxAq9EAcejrcst97YxRLi",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 12
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5018,
+   "end_ms": 5019,
+   "call_id": "toolu_013ic8F3c7fupB95KsZRUGFL",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 25
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 4659,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5448,
+   "end_ms": 5449,
+   "call_id": "toolu_01SYR4fcAENWGkCn38m7jH43",
+   "name": "read_pages",
+   "input": {
+    "from": 17,
+    "to": 17
+   },
+   "pages": [
+    17
+   ],
+   "output_preview": "",
+   "output_chars": 1999,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5881,
+   "end_ms": 5882,
+   "call_id": "toolu_01MVNEwzPJB1QVry9fcoZDt3",
+   "name": "read_pages",
+   "input": {
+    "from": 15,
+    "to": 15
+   },
+   "pages": [
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 2106,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6303,
+   "end_ms": 6304,
+   "call_id": "toolu_01KUxAq9EAcejrcst97YxRLi",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 12
+   },
+   "pages": [
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 1787,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6308,
+   "end_ms": 9454,
+   "ttft_ms": 629,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgtHLb5oGHuPv6jiVoY",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 13576,
+    "output": 345,
+    "cache_read": 5641,
+    "cache_write": 7933,
+    "reasoning": 114
+   },
+   "text": "{\"eligible\": false, \"reason\": \"신청자의 생년월일은 1986. 11. 20.로 청년 자격의 출생일 범위(1986.12.11.~2008.12.10.)보다 앞서며, 모집공고일(2026.12.10.) 현재 만 40세여서 39세 이하 요건을 충족하지 못합니다. 혼인·무주택·자산 등 다른 요건과 관계없이 청년 자격으로는 신청할 수 없습니다.\", \"evidence_quote\": \"㉯ 18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "신청자의 생년월일은 1986. 11. 20.로 청년 자격의 출생일 범위(1986.12.11.~2008.12.10.)보다 앞서며, 모집공고일(2026.12.10.) 현재 만 40세여서 39세 이하 요건을 충족하지 못합니다. 혼인·무주택·자산 등 다른 요건과 관계없이 청년 자격으로는 신청할 수 없습니다.",
+  "evidence_quote": "㉯ 18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)",
+  "evidence_page": 25
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"신청자의 생년월일은 1986. 11. 20.로 청년 자격의 출생일 범위(1986.12.11.~2008.12.10.)보다 앞서며, 모집공고일(2026.12.10.) 현재 만 40세여서 39세 이하 요건을 충족하지 못합니다. 혼인·무주택·자산 등 다른 요건과 관계없이 청년 자격으로는 신청할 수 없습니다.\", \"evidence_quote\": \"㉯ 18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+ "usage": {
+  "input": 21346,
+  "output": 1092,
+  "cache_read": 9891,
+  "cache_write": 11449,
+  "reasoning": 228
+ },
+ "cost_usd_estimate": 0.11543420000000001
+}

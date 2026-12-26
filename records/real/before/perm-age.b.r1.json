@@ -1,0 +1,316 @@
+{
+ "id": "real/before/perm-age/b/r1",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "perm-age",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.perm-age.before.r1.my3v4v5q.final",
+ "started_at": "2026-12-26T03:33:04.665Z",
+ "duration_ms": 7752,
+ "spawn_ms": 167,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 세대: 단독세대주, 가구원 1인\n- 혼인: 미혼, 자녀 없음. 부양하는 형제자매 없음. 부모는 모두 대한민국 국민\n- 주택: 무주택\n- 거주지: 전북특별자치도 정읍시\n- 수급 여부: 수급자, 장애인, 국가유공자 등에 해당하지 않음\n- 세대 월평균소득: 110만원\n- 세대 총자산: 400만원\n- 자동차: 없음\n- 생년월일: 2008. 3. 9.\n\n이 신청자는 이 공고의 영구임대주택 일반공급(일반입주자)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2340,
+   "ttft_ms": 1012,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdhvws9dvvwCvVxcHhJ",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2055,
+    "output": 241,
+    "cache_read": 1191,
+    "cache_write": 862,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01NdWFVULQKZyF3b9rAqFHn8",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    },
+    {
+     "id": "toolu_01PNYv6dKzjbiVX7EXxrYbEf",
+     "name": "search_notice",
+     "input": {
+      "query": "미성년자"
+     }
+    },
+    {
+     "id": "toolu_01SQjpqRun8Pu5GcGCmYxinH",
+     "name": "search_notice",
+     "input": {
+      "query": "일반입주자"
+     }
+    },
+    {
+     "id": "toolu_01HKaKGggGpzUQiRfCPV8Rop",
+     "name": "search_notice",
+     "input": {
+      "query": "성년자"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1455,
+   "end_ms": 1456,
+   "call_id": "toolu_01NdWFVULQKZyF3b9rAqFHn8",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 11661,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1921,
+   "end_ms": 1928,
+   "call_id": "toolu_01PNYv6dKzjbiVX7EXxrYbEf",
+   "name": "search_notice",
+   "input": {
+    "query": "미성년자"
+   },
+   "pages": [
+    2,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 198,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2145,
+   "end_ms": 2147,
+   "call_id": "toolu_01SQjpqRun8Pu5GcGCmYxinH",
+   "name": "search_notice",
+   "input": {
+    "query": "일반입주자"
+   },
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 287,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2339,
+   "end_ms": 2340,
+   "call_id": "toolu_01HKaKGggGpzUQiRfCPV8Rop",
+   "name": "search_notice",
+   "input": {
+    "query": "성년자"
+   },
+   "pages": [
+    2,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 195,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2354,
+   "end_ms": 5588,
+   "ttft_ms": 607,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdi5repenRBy3P3bvGN",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 10084,
+    "output": 391,
+    "cache_read": 2053,
+    "cache_write": 8029,
+    "reasoning": 95
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01B8qnHca5wgjYeF55EMvFEZ",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_016KEdrR6ugzYk3xUoAeQPx5",
+     "name": "search_notice",
+     "input": {
+      "query": "미성년"
+     }
+    },
+    {
+     "id": "toolu_01RMwDRfCQXYaqDbaLeaj1W3",
+     "name": "search_notice",
+     "input": {
+      "query": "19세"
+     }
+    },
+    {
+     "id": "toolu_017UvUcmtBaohRfg6nG1i6ND",
+     "name": "search_notice",
+     "input": {
+      "query": "법정대리인"
+     }
+    },
+    {
+     "id": "toolu_01A7SBRfY6SAP8snFNk3DpuB",
+     "name": "search_notice",
+     "input": {
+      "query": "단독세대주"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4387,
+   "end_ms": 4388,
+   "call_id": "toolu_01B8qnHca5wgjYeF55EMvFEZ",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11838,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4718,
+   "end_ms": 4720,
+   "call_id": "toolu_016KEdrR6ugzYk3xUoAeQPx5",
+   "name": "search_notice",
+   "input": {
+    "query": "미성년"
+   },
+   "pages": [
+    2,
+    9,
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 279,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5062,
+   "end_ms": 5064,
+   "call_id": "toolu_01RMwDRfCQXYaqDbaLeaj1W3",
+   "name": "search_notice",
+   "input": {
+    "query": "19세"
+   },
+   "pages": [
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 111,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5390,
+   "end_ms": 5393,
+   "call_id": "toolu_017UvUcmtBaohRfg6nG1i6ND",
+   "name": "search_notice",
+   "input": {
+    "query": "법정대리인"
+   },
+   "pages": [
+    2,
+    11,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 289,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5584,
+   "end_ms": 5585,
+   "call_id": "toolu_01A7SBRfY6SAP8snFNk3DpuB",
+   "name": "search_notice",
+   "input": {
+    "query": "단독세대주"
+   },
+   "pages": [],
+   "output_preview": "",
+   "output_chars": 34,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5587,
+   "end_ms": 7751,
+   "ttft_ms": 2158,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdiKNFXVU2aZjMWU3L1",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 19121,
+    "output": 211,
+    "cache_read": 10082,
+    "cache_write": 9037,
+    "reasoning": 0
+   },
+   "text": "{\"eligible\": false, \"reason\": \"신청자는 2008. 3. 9.생으로 모집공고일(2026. 12. 18.) 현재 만 18세인 미성년자여서 공급 신청을 할 수 없습니다. 자녀나 형제자매를 부양하지 않고 부모도 모두 대한민국 국민이므로, 세대주인 미성년자에게 신청을 허용하는 예외에도 해당하지 않습니다.\", \"evidence_quote\": \"「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.\", \"evidence_page\": 2}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "신청자는 2008. 3. 9.생으로 모집공고일(2026. 12. 18.) 현재 만 18세인 미성년자여서 공급 신청을 할 수 없습니다. 자녀나 형제자매를 부양하지 않고 부모도 모두 대한민국 국민이므로, 세대주인 미성년자에게 신청을 허용하는 예외에도 해당하지 않습니다.",
+  "evidence_quote": "「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.",
+  "evidence_page": 2
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"신청자는 2008. 3. 9.생으로 모집공고일(2026. 12. 18.) 현재 만 18세인 미성년자여서 공급 신청을 할 수 없습니다. 자녀나 형제자매를 부양하지 않고 부모도 모두 대한민국 국민이므로, 세대주인 미성년자에게 신청을 허용하는 예외에도 해당하지 않습니다.\", \"evidence_quote\": \"「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.\", \"evidence_page\": 2}",
+ "usage": {
+  "input": 31260,
+  "output": 843,
+  "cache_read": 13326,
+  "cache_write": 17928,
+  "reasoning": 95
+ },
+ "cost_usd_estimate": 0.16297319999999998
+}

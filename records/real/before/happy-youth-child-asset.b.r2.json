@@ -1,0 +1,290 @@
+{
+ "id": "real/before/happy-youth-child-asset/b/r2",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "happy-youth-child-asset",
+ "twin": "b",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-youth-child-asset.before.r2.my3w6n0v.final",
+ "started_at": "2026-12-26T04:07:04.038Z",
+ "duration_ms": 9610,
+ "spawn_ms": 175,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 생년월일: 1993. 8. 2.\n- 세대: 세대주. 가구원 2인: 본인과 자녀 1명(2024. 9. 출생, 같은 주민등록표에 올라 있음)\n- 세대 월평균소득: 380만원\n- 자동차: 1대, 차량가액 1,200만원\n- 거주지: 서울특별시 중랑구\n- 하는 일: 직장인 (재직 중)\n- 청약통장: 주택청약종합저축 가입\n- 세대 총자산: 2억 9,000만원 (자동차 포함)\n\n이 신청자는 이 공고의 행복주택 청년 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2657,
+   "ttft_ms": 1064,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgJFzmvyDKQSZdALgC2",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2079,
+    "output": 296,
+    "cache_read": 2077,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01GvBFoywGgLquvfDwtGrJvV",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 계층"
+     }
+    },
+    {
+     "id": "toolu_01SGb25LEmZ69C2drW6q9Raq",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01HQXhTd6WFyDAFD7J3M2bW4",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01MrPFfbdBM6L2jsy3stpafS",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01PH6xvGmh3PRtw8RZqhNKzL",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1563,
+   "end_ms": 1567,
+   "call_id": "toolu_01GvBFoywGgLquvfDwtGrJvV",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 계층"
+   },
+   "pages": [
+    3,
+    8,
+    4,
+    31,
+    1,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 526,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2041,
+   "end_ms": 2043,
+   "call_id": "toolu_01SGb25LEmZ69C2drW6q9Raq",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2047,
+   "end_ms": 2049,
+   "call_id": "toolu_01HQXhTd6WFyDAFD7J3M2bW4",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    27,
+    29,
+    30,
+    6,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2370,
+   "end_ms": 2372,
+   "call_id": "toolu_01MrPFfbdBM6L2jsy3stpafS",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2650,
+   "end_ms": 2651,
+   "call_id": "toolu_01PH6xvGmh3PRtw8RZqhNKzL",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 17569,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2653,
+   "end_ms": 4212,
+   "ttft_ms": 789,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgJSQr19p1YT5rVqe9M",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 13455,
+    "output": 149,
+    "cache_read": 2077,
+    "cache_write": 11376,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01YYcBhjumCd8VLhWtZA7rXm",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_01RoXJXvfNwvH7DXT5gWns5X",
+     "name": "read_pages",
+     "input": {
+      "from": 26,
+      "to": 30
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3880,
+   "end_ms": 3882,
+   "call_id": "toolu_01YYcBhjumCd8VLhWtZA7rXm",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11417,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4204,
+   "end_ms": 4205,
+   "call_id": "toolu_01RoXJXvfNwvH7DXT5gWns5X",
+   "name": "read_pages",
+   "input": {
+    "from": 26,
+    "to": 30
+   },
+   "pages": [
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 12469,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4211,
+   "end_ms": 9602,
+   "ttft_ms": 670,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgJYjr2osB3Kx4eE3Yy",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 30012,
+    "output": 647,
+    "cache_read": 13453,
+    "cache_write": 16557,
+    "reasoning": 413
+   },
+   "text": "{\"eligible\": false, \"reason\": \"세대주인 청년은 세대 기준으로 자산을 심사하며, 2023. 3. 28. 이후 출생한 자녀 1명에 따른 가산을 적용해도 2인 가구의 총자산 한도는 2억 7,600만원입니다. 신청자 세대의 총자산은 2억 9,000만원으로 한도를 넘어, 나이·혼인·소득·자동차·거주지 요건을 충족해도 청년 계층에 신청할 수 없습니다.\", \"evidence_quote\": \"세대주인 청년                   1인         120%    276,000,000원    49,960,000원\", \"evidence_page\": 8}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "세대주인 청년은 세대 기준으로 자산을 심사하며, 2023. 3. 28. 이후 출생한 자녀 1명에 따른 가산을 적용해도 2인 가구의 총자산 한도는 2억 7,600만원입니다. 신청자 세대의 총자산은 2억 9,000만원으로 한도를 넘어, 나이·혼인·소득·자동차·거주지 요건을 충족해도 청년 계층에 신청할 수 없습니다.",
+  "evidence_quote": "세대주인 청년                   1인         120%    276,000,000원    49,960,000원",
+  "evidence_page": 8
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"세대주인 청년은 세대 기준으로 자산을 심사하며, 2023. 3. 28. 이후 출생한 자녀 1명에 따른 가산을 적용해도 2인 가구의 총자산 한도는 2억 7,600만원입니다. 신청자 세대의 총자산은 2억 9,000만원으로 한도를 넘어, 나이·혼인·소득·자동차·거주지 요건을 충족해도 청년 계층에 신청할 수 없습니다.\", \"evidence_quote\": \"세대주인 청년                   1인         120%    276,000,000원    49,960,000원\", \"evidence_page\": 8}",
+ "usage": {
+  "input": 45546,
+  "output": 1092,
+  "cache_read": 17607,
+  "cache_write": 27933,
+  "reasoning": 413
+ },
+ "cost_usd_estimate": 0.2488494
+}

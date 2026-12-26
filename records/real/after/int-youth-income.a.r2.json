@@ -1,0 +1,517 @@
+{
+ "id": "real/after/int-youth-income/a/r2",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-youth-income",
+ "twin": "a",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-youth-income.after.r2.my3w6n0l.final",
+ "started_at": "2026-12-26T04:12:51.210Z",
+ "duration_ms": 13586,
+ "spawn_ms": 150,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 생년월일: 1995. 3. 3.\n- 세대: 단독세대주, 가구원 1인\n- 본인 총자산: 8,200만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,100만원\n- 거주지: 충청북도 제천시\n- 본인 월평균소득: 420만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(청년)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3397,
+   "ttft_ms": 1190,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgjs4rni77GCQuobVba",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2148,
+    "output": 384,
+    "cache_read": 2146,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_012c2qaHckJAhajf2w35YLjV",
+     "name": "search_notice",
+     "input": {
+      "query": "청년"
+     }
+    },
+    {
+     "id": "toolu_01XTdDB4MkRySD1aKMXXexcT",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01JLSwoHM81zu3eHq37KMTZ9",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_017FoewVoshnQRP9CEAY4xvL",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_012fqJRKEXqqKggKhQUdR5Wz",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택"
+     }
+    },
+    {
+     "id": "toolu_01F7ZFCZvEddPAFknE9mGyyK",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    },
+    {
+     "id": "toolu_0196LXJmjxPknp2gtWiW1biU",
+     "name": "search_notice",
+     "input": {
+      "query": "단독세대주"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1707,
+   "end_ms": 1712,
+   "call_id": "toolu_012c2qaHckJAhajf2w35YLjV",
+   "name": "search_notice",
+   "input": {
+    "query": "청년"
+   },
+   "pages": [
+    18,
+    5,
+    12,
+    23,
+    25,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 521,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2142,
+   "end_ms": 2144,
+   "call_id": "toolu_01XTdDB4MkRySD1aKMXXexcT",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2198,
+   "end_ms": 2201,
+   "call_id": "toolu_01JLSwoHM81zu3eHq37KMTZ9",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2530,
+   "end_ms": 2533,
+   "call_id": "toolu_017FoewVoshnQRP9CEAY4xvL",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    16,
+    17,
+    51,
+    15,
+    52,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2864,
+   "end_ms": 2867,
+   "call_id": "toolu_012fqJRKEXqqKggKhQUdR5Wz",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택"
+   },
+   "pages": [
+    23,
+    25,
+    22,
+    12,
+    21,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 503,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3201,
+   "end_ms": 3203,
+   "call_id": "toolu_01F7ZFCZvEddPAFknE9mGyyK",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3391,
+   "end_ms": 3394,
+   "call_id": "toolu_0196LXJmjxPknp2gtWiW1biU",
+   "name": "search_notice",
+   "input": {
+    "query": "단독세대주"
+   },
+   "pages": [
+    23,
+    25,
+    1,
+    2,
+    12,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3396,
+   "end_ms": 6656,
+   "ttft_ms": 692,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgk5w23ZSWkcMN7LHSV",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6289,
+    "output": 352,
+    "cache_read": 2146,
+    "cache_write": 4141,
+    "reasoning": 99
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01B1jmTea2GgQNCLWhXbzQQE",
+     "name": "read_pages",
+     "input": {
+      "from": 25,
+      "to": 25
+     }
+    },
+    {
+     "id": "toolu_013d1eU9LVLqkmYboQeD3hgq",
+     "name": "search_notice",
+     "input": {
+      "query": "기준 중위소득 1인 가구"
+     }
+    },
+    {
+     "id": "toolu_018E9ywBZLJuCAn1fZNLiDRc",
+     "name": "search_notice",
+     "input": {
+      "query": "제천시"
+     }
+    },
+    {
+     "id": "toolu_015ZWfwRmQViHnuwcmJRgjnz",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지역 제한"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5814,
+   "end_ms": 5815,
+   "call_id": "toolu_01B1jmTea2GgQNCLWhXbzQQE",
+   "name": "read_pages",
+   "input": {
+    "from": 25,
+    "to": 25
+   },
+   "pages": [
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 1242,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6117,
+   "end_ms": 6127,
+   "call_id": "toolu_013d1eU9LVLqkmYboQeD3hgq",
+   "name": "search_notice",
+   "input": {
+    "query": "기준 중위소득 1인 가구"
+   },
+   "pages": [
+    47,
+    26,
+    6,
+    48,
+    20,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 497,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6404,
+   "end_ms": 6406,
+   "call_id": "toolu_018E9ywBZLJuCAn1fZNLiDRc",
+   "name": "search_notice",
+   "input": {
+    "query": "제천시"
+   },
+   "pages": [
+    9,
+    28,
+    33,
+    35,
+    45,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6650,
+   "end_ms": 6653,
+   "call_id": "toolu_015ZWfwRmQViHnuwcmJRgjnz",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지역 제한"
+   },
+   "pages": [
+    20,
+    53,
+    42,
+    2,
+    15,
+    33
+   ],
+   "output_preview": "",
+   "output_chars": 551,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6655,
+   "end_ms": 10133,
+   "ttft_ms": 786,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgkKYaFHDucnyJBcsrK",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 9603,
+    "output": 378,
+    "cache_read": 6287,
+    "cache_write": 3314,
+    "reasoning": 82
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_013DqfV1KyUtCoqLzye6TmtD",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 24
+     }
+    },
+    {
+     "id": "toolu_01DDw83PEt51HViXgrfmB6ws",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_01GYAyoaFR4Trngm3xXqrPWu",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 1
+     }
+    },
+    {
+     "id": "toolu_018LB2BYi3T9oLMzJjpyoFVe",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 6
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8933,
+   "end_ms": 8934,
+   "call_id": "toolu_013DqfV1KyUtCoqLzye6TmtD",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 24
+   },
+   "pages": [
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 3415,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9354,
+   "end_ms": 9355,
+   "call_id": "toolu_01DDw83PEt51HViXgrfmB6ws",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 15
+   },
+   "pages": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 7898,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 9795,
+   "end_ms": 9796,
+   "call_id": "toolu_01GYAyoaFR4Trngm3xXqrPWu",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 1
+   },
+   "pages": [
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 2214,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10125,
+   "end_ms": 10126,
+   "call_id": "toolu_018LB2BYi3T9oLMzJjpyoFVe",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 6
+   },
+   "pages": [
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 2969,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 10126,
+   "end_ms": 13578,
+   "ttft_ms": 739,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgkaN482bGRvwTPy5xp",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 22218,
+    "output": 386,
+    "cache_read": 9601,
+    "cache_write": 12615,
+    "reasoning": 165
+   },
+   "text": "{\"eligible\": true, \"reason\": \"1995년생 미혼 무주택자로 청년 요건(18~39세, 혼인 중이 아닐 것)을 충족하고, 월평균소득 420만원은 1인 가구 우대비율 20%p를 더한 기준 중위소득 170%(4,359,205원) 이하입니다. 총자산 8,200만원과 자동차 1,100만원도 각각 기준(345,000,000원, 45,420,000원) 이하입니다.\", \"evidence_quote\": \"② 세대원수 우대비율 : 1인 20%p, 2인 10%p 가산\", \"evidence_page\": 24}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "1995년생 미혼 무주택자로 청년 요건(18~39세, 혼인 중이 아닐 것)을 충족하고, 월평균소득 420만원은 1인 가구 우대비율 20%p를 더한 기준 중위소득 170%(4,359,205원) 이하입니다. 총자산 8,200만원과 자동차 1,100만원도 각각 기준(345,000,000원, 45,420,000원) 이하입니다.",
+  "evidence_quote": "② 세대원수 우대비율 : 1인 20%p, 2인 10%p 가산",
+  "evidence_page": 24
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"1995년생 미혼 무주택자로 청년 요건(18~39세, 혼인 중이 아닐 것)을 충족하고, 월평균소득 420만원은 1인 가구 우대비율 20%p를 더한 기준 중위소득 170%(4,359,205원) 이하입니다. 총자산 8,200만원과 자동차 1,100만원도 각각 기준(345,000,000원, 45,420,000원) 이하입니다.\", \"evidence_quote\": \"② 세대원수 우대비율 : 1인 20%p, 2인 10%p 가산\", \"evidence_page\": 24}",
+ "usage": {
+  "input": 40258,
+  "output": 1500,
+  "cache_read": 20180,
+  "cache_write": 20070,
+  "reasoning": 346
+ },
+ "cost_usd_estimate": 0.19462799999999997
+}

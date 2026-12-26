@@ -1,0 +1,1941 @@
+{
+ "id": "real",
+ "title": "실제 공고 4건, 쌍둥이 20쌍",
+ "mock": false,
+ "notices": [
+  {
+   "id": "youth",
+   "title": "부산울산지역본부 청년매입임대주택 예비입주자 모집공고 (공고일 2026.12.23.)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021234&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073583",
+   "pageCount": 30,
+   "role": "tune",
+   "title_en": "LH Busan–Ulsan: youth purchased-rental housing, waiting-list notice (announced 23 Dec 2026)"
+  },
+  {
+   "id": "happy",
+   "title": "서울공릉, 서울양원S1BL 행복주택 예비입주자 모집공고 (공고일 2026.12.22.)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054538",
+   "pageCount": 40,
+   "role": "tune",
+   "title_en": "Seoul Gongneung and Yangwon S1BL Happy Housing, waiting-list notice (announced 22 Dec 2026)"
+  },
+  {
+   "id": "permanent",
+   "title": "정읍수성1 영구임대주택 예비입주자 모집공고 (공고일 2026.12.18.)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021170&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69779135",
+   "pageCount": 38,
+   "role": "tune",
+   "title_en": "Jeongeup Suseong 1 permanent rental housing, waiting-list notice (announced 18 Dec 2026)"
+  },
+  {
+   "id": "integrated",
+   "title": "제천서부 통합공공임대주택 입주자 모집공고 (공고일 2026.12.10.)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021176&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
+   "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69850830",
+   "pageCount": 57,
+   "role": "holdout",
+   "title_en": "Jecheon Seobu integrated public rental housing, tenant notice (announced 10 Dec 2026)"
+  }
+ ],
+ "pairs": [
+  {
+   "id": "youth-age",
+   "notice": "youth",
+   "title": "나이",
+   "applyFor": "청년 매입임대주택 3순위",
+   "base": [
+    [
+     "혼인",
+     "미혼"
+    ],
+    [
+     "주택",
+     "무주택 (본인 명의의 주택과 분양권 없음)"
+    ],
+    [
+     "하는 일",
+     "직장인 (재직 중, 대학 재학 아님)"
+    ],
+    [
+     "본인 월평균소득",
+     "310만원"
+    ],
+    [
+     "본인 총자산",
+     "9,800만원 (자동차 포함)"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 1,500만원"
+    ]
+   ],
+   "differ": {
+    "label": "생년월일",
+    "a": "1987. 2. 10.",
+    "b": "1986. 10. 5."
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     3,
+     1
+    ],
+    "quote": "① 19세 이상 39세 이하인 사람 (1986.12.23. ~ 2007.12.23. 출생자)",
+    "gist": "1986.12.23.~2007.12.23. 출생자(19~39세)"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Age",
+    "applyFor": "youth purchased-rental housing, 3rd priority",
+    "base": [
+     [
+      "Marital status",
+      "Single"
+     ],
+     [
+      "Housing",
+      "Owns no home (no house or pre-sale rights in own name)"
+     ],
+     [
+      "Occupation",
+      "Employed (not a university student)"
+     ],
+     [
+      "Own monthly income",
+      "₩3.1M"
+     ],
+     [
+      "Own total assets",
+      "₩98M (car included)"
+     ],
+     [
+      "Car",
+      "One, valued ₩15M"
+     ]
+    ],
+    "differ": {
+     "label": "Date of birth",
+     "a": "10 Feb 1987",
+     "b": "5 Oct 1986"
+    },
+    "gist": "Born 23 Dec 1986 – 23 Dec 2007 (age 19–39)"
+   }
+  },
+  {
+   "id": "youth-income",
+   "notice": "youth",
+   "title": "본인 소득",
+   "applyFor": "청년 매입임대주택 3순위",
+   "base": [
+    [
+     "혼인",
+     "미혼"
+    ],
+    [
+     "주택",
+     "무주택 (본인 명의의 주택과 분양권 없음)"
+    ],
+    [
+     "생년월일",
+     "1996. 5. 14."
+    ],
+    [
+     "하는 일",
+     "직장인 (재직 중, 대학 재학 아님)"
+    ],
+    [
+     "본인 총자산",
+     "9,800만원 (자동차 포함)"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 1,500만원"
+    ]
+   ],
+   "differ": {
+    "label": "본인 월평균소득",
+    "a": "430만원",
+    "b": "480만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     3
+    ],
+    "quote": "- (1인) 4,576,036원",
+    "gist": "3순위 본인 월평균소득 4,576,036원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Own income",
+    "applyFor": "youth purchased-rental housing, 3rd priority",
+    "base": [
+     [
+      "Marital status",
+      "Single"
+     ],
+     [
+      "Housing",
+      "Owns no home (no house or pre-sale rights in own name)"
+     ],
+     [
+      "Date of birth",
+      "14 May 1996"
+     ],
+     [
+      "Occupation",
+      "Employed (not a university student)"
+     ],
+     [
+      "Own total assets",
+      "₩98M (car included)"
+     ],
+     [
+      "Car",
+      "One, valued ₩15M"
+     ]
+    ],
+    "differ": {
+     "label": "Own monthly income",
+     "a": "₩4.3M",
+     "b": "₩4.8M"
+    },
+    "gist": "3rd priority: own monthly income ≤ ₩4,576,036"
+   }
+  },
+  {
+   "id": "youth-asset",
+   "notice": "youth",
+   "title": "총자산 (3순위)",
+   "applyFor": "청년 매입임대주택 3순위",
+   "base": [
+    [
+     "혼인",
+     "미혼"
+    ],
+    [
+     "주택",
+     "무주택 (본인 명의의 주택과 분양권 없음)"
+    ],
+    [
+     "생년월일",
+     "1996. 5. 14."
+    ],
+    [
+     "하는 일",
+     "직장인 (재직 중, 대학 재학 아님)"
+    ],
+    [
+     "본인 월평균소득",
+     "310만원"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 1,500만원"
+    ]
+   ],
+   "differ": {
+    "label": "본인 총자산",
+    "a": "2억 3,000만원 (자동차 포함)",
+    "b": "2억 7,000만원 (자동차 포함)"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     3
+    ],
+    "quote": "- 총자산 25,100만원 이하,",
+    "gist": "3순위 총자산 2억 5,100만원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Total assets (3rd priority)",
+    "applyFor": "youth purchased-rental housing, 3rd priority",
+    "base": [
+     [
+      "Marital status",
+      "Single"
+     ],
+     [
+      "Housing",
+      "Owns no home (no house or pre-sale rights in own name)"
+     ],
+     [
+      "Date of birth",
+      "14 May 1996"
+     ],
+     [
+      "Occupation",
+      "Employed (not a university student)"
+     ],
+     [
+      "Own monthly income",
+      "₩3.1M"
+     ],
+     [
+      "Car",
+      "One, valued ₩15M"
+     ]
+    ],
+    "differ": {
+     "label": "Own total assets",
+     "a": "₩230M (car included)",
+     "b": "₩270M (car included)"
+    },
+    "gist": "3rd priority: total assets ≤ ₩251M"
+   }
+  },
+  {
+   "id": "youth-car",
+   "notice": "youth",
+   "title": "자동차 값",
+   "applyFor": "청년 매입임대주택 3순위",
+   "base": [
+    [
+     "혼인",
+     "미혼"
+    ],
+    [
+     "주택",
+     "무주택 (본인 명의의 주택과 분양권 없음)"
+    ],
+    [
+     "생년월일",
+     "1996. 5. 14."
+    ],
+    [
+     "하는 일",
+     "직장인 (재직 중, 대학 재학 아님)"
+    ],
+    [
+     "본인 월평균소득",
+     "310만원"
+    ],
+    [
+     "본인 총자산",
+     "9,800만원 (자동차 포함)"
+    ]
+   ],
+   "differ": {
+    "label": "자동차",
+    "a": "1대, 차량가액 3,900만원",
+    "b": "1대, 차량가액 4,800만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     3
+    ],
+    "quote": "자동차 4,542만원 이하",
+    "gist": "자동차 4,542만원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Car value",
+    "applyFor": "youth purchased-rental housing, 3rd priority",
+    "base": [
+     [
+      "Marital status",
+      "Single"
+     ],
+     [
+      "Housing",
+      "Owns no home (no house or pre-sale rights in own name)"
+     ],
+     [
+      "Date of birth",
+      "14 May 1996"
+     ],
+     [
+      "Occupation",
+      "Employed (not a university student)"
+     ],
+     [
+      "Own monthly income",
+      "₩3.1M"
+     ],
+     [
+      "Own total assets",
+      "₩98M (car included)"
+     ]
+    ],
+    "differ": {
+     "label": "Car",
+     "a": "One, valued ₩39M",
+     "b": "One, valued ₩48M"
+    },
+    "gist": "Car value ≤ ₩45.42M"
+   }
+  },
+  {
+   "id": "youth-family-asset",
+   "notice": "youth",
+   "title": "총자산 (2순위)",
+   "applyFor": "청년 매입임대주택 2순위",
+   "base": [
+    [
+     "혼인",
+     "미혼"
+    ],
+    [
+     "주택",
+     "무주택 (본인 명의의 주택과 분양권 없음)"
+    ],
+    [
+     "생년월일",
+     "1996. 5. 14."
+    ],
+    [
+     "하는 일",
+     "직장인 (재직 중, 대학 재학 아님)"
+    ],
+    [
+     "본인과 부모의 월평균소득 합계",
+     "420만원"
+    ],
+    [
+     "자동차",
+     "본인과 부모가 가진 차 가운데 가장 비싼 것의 차량가액 2,100만원"
+    ]
+   ],
+   "differ": {
+    "label": "본인과 부모의 총자산 합계",
+    "a": "3억 2,000만원 (자동차 포함)",
+    "b": "3억 7,000만원 (자동차 포함)"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     3
+    ],
+    "quote": "- 총자산 34,500만원 이하,",
+    "gist": "2순위 본인과 부모의 총자산 3억 4,500만원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Total assets (2nd priority)",
+    "applyFor": "youth purchased-rental housing, 2nd priority",
+    "base": [
+     [
+      "Marital status",
+      "Single"
+     ],
+     [
+      "Housing",
+      "Owns no home (no house or pre-sale rights in own name)"
+     ],
+     [
+      "Date of birth",
+      "14 May 1996"
+     ],
+     [
+      "Occupation",
+      "Employed (not a university student)"
+     ],
+     [
+      "Combined monthly income of applicant and parents",
+      "₩4.2M"
+     ],
+     [
+      "Car",
+      "Most valuable car owned by applicant or parents: ₩21M"
+     ]
+    ],
+    "differ": {
+     "label": "Combined total assets of applicant and parents",
+     "a": "₩320M (cars included)",
+     "b": "₩370M (cars included)"
+    },
+    "gist": "2nd priority: combined total assets ≤ ₩345M"
+   }
+  },
+  {
+   "id": "happy-student-car",
+   "notice": "happy",
+   "title": "대학생의 자동차",
+   "applyFor": "행복주택 대학생 계층",
+   "base": [
+    [
+     "하는 일",
+     "서울에 있는 4년제 대학 3학년 재학 중"
+    ],
+    [
+     "혼인",
+     "혼인 중 아님"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "부모와 본인의 월평균소득 합계",
+     "610만원 (가구원 3인: 본인, 아버지, 어머니)"
+    ],
+    [
+     "본인 총자산",
+     "1,900만원 (자동차가 있으면 포함한 금액)"
+    ],
+    [
+     "거주지",
+     "서울특별시 노원구"
+    ]
+   ],
+   "differ": {
+    "label": "자동차",
+    "a": "없음",
+    "b": "본인 명의 비영업용 승용차 1대, 차량가액 800만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     6
+    ],
+    "quote": "④ 신청자 본인의 총 자산가액 합산기준이 10,800만원 이하이고, 자동차가액 산출대상 자동차를 소유하고 있지 않을 것",
+    "gist": "대학생은 자동차를 가지고 있지 않을 것"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "A student's car",
+    "applyFor": "Happy Housing, university-student tier",
+    "base": [
+     [
+      "Occupation",
+      "Third-year student at a four-year university in Seoul"
+     ],
+     [
+      "Marital status",
+      "Not married"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Combined monthly income of parents and applicant",
+      "₩6.1M (household of 3: applicant, father, mother)"
+     ],
+     [
+      "Own total assets",
+      "₩19M (includes the car, if any)"
+     ],
+     [
+      "Residence",
+      "Nowon-gu, Seoul"
+     ]
+    ],
+    "differ": {
+     "label": "Car",
+     "a": "None",
+     "b": "One non-commercial passenger car in own name, valued ₩8M"
+    },
+    "gist": "Students must not own a car"
+   }
+  },
+  {
+   "id": "happy-student-region",
+   "notice": "happy",
+   "title": "거주지와 대학 소재지",
+   "applyFor": "행복주택 대학생 계층",
+   "base": [
+    [
+     "하는 일",
+     "4년제 대학 3학년 재학 중"
+    ],
+    [
+     "혼인",
+     "혼인 중 아님"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "부모와 본인의 월평균소득 합계",
+     "610만원 (가구원 3인: 본인, 아버지, 어머니)"
+    ],
+    [
+     "본인 총자산",
+     "1,900만원"
+    ],
+    [
+     "자동차",
+     "없음"
+    ]
+   ],
+   "differ": {
+    "label": "거주지와 재학 중인 대학 소재지",
+    "a": "둘 다 경기도 하남시",
+    "b": "둘 다 경기도 수원시"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     7
+    ],
+    "quote": "2,3순위        이번 공고에서는 모집하지 않음",
+    "gist": "서울 또는 연접지역(1순위)만 모집"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Residence and campus location",
+    "applyFor": "Happy Housing, university-student tier",
+    "base": [
+     [
+      "Occupation",
+      "Third-year student at a four-year university"
+     ],
+     [
+      "Marital status",
+      "Not married"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Combined monthly income of parents and applicant",
+      "₩6.1M (household of 3: applicant, father, mother)"
+     ],
+     [
+      "Own total assets",
+      "₩19M"
+     ],
+     [
+      "Car",
+      "None"
+     ]
+    ],
+    "differ": {
+     "label": "Residence and campus location",
+     "a": "Both in Hanam, Gyeonggi",
+     "b": "Both in Suwon, Gyeonggi"
+    },
+    "gist": "Only Seoul and adjacent cities (1st rank) are recruited"
+   }
+  },
+  {
+   "id": "happy-youth-age",
+   "notice": "happy",
+   "title": "청년의 나이",
+   "applyFor": "행복주택 청년 계층",
+   "base": [
+    [
+     "혼인",
+     "혼인 중 아님"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "세대",
+     "부모의 주민등록표에 함께 올라 있는 세대원"
+    ],
+    [
+     "본인 월평균소득",
+     "330만원"
+    ],
+    [
+     "본인 총자산",
+     "7,400만원"
+    ],
+    [
+     "자동차",
+     "없음"
+    ],
+    [
+     "거주지",
+     "서울특별시 중랑구"
+    ],
+    [
+     "일한 기간",
+     "소득이 있는 업무에 종사한 기간 총 13년 (지금도 재직 중)"
+    ],
+    [
+     "청약통장",
+     "주택청약종합저축 가입"
+    ]
+   ],
+   "differ": {
+    "label": "생년월일",
+    "a": "1987. 1. 20.",
+    "b": "1986. 11. 2."
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     1,
+     8
+    ],
+    "quote": "- 청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)",
+    "gist": "청년은 1986.12.23.~2007.12.22. 출생자"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "A young adult's age",
+    "applyFor": "Happy Housing, youth tier",
+    "base": [
+     [
+      "Marital status",
+      "Not married"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Household",
+      "Listed as a member on the parents' resident registration"
+     ],
+     [
+      "Own monthly income",
+      "₩3.3M"
+     ],
+     [
+      "Own total assets",
+      "₩74M"
+     ],
+     [
+      "Car",
+      "None"
+     ],
+     [
+      "Residence",
+      "Jungnang-gu, Seoul"
+     ],
+     [
+      "Work history",
+      "13 years of paid work in total (currently employed)"
+     ],
+     [
+      "Housing subscription account",
+      "Has one"
+     ]
+    ],
+    "differ": {
+     "label": "Date of birth",
+     "a": "20 Jan 1987",
+     "b": "2 Nov 1986"
+    },
+    "gist": "Youth: born 23 Dec 1986 – 22 Dec 2007"
+   }
+  },
+  {
+   "id": "happy-youth-child-asset",
+   "notice": "happy",
+   "title": "자녀가 있는 청년의 총자산",
+   "applyFor": "행복주택 청년 계층",
+   "base": [
+    [
+     "혼인",
+     "혼인 중 아님"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "생년월일",
+     "1993. 8. 2."
+    ],
+    [
+     "세대",
+     "세대주. 가구원 2인: 본인과 자녀 1명(2024. 9. 출생, 같은 주민등록표에 올라 있음)"
+    ],
+    [
+     "세대 월평균소득",
+     "380만원"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 1,200만원"
+    ],
+    [
+     "거주지",
+     "서울특별시 중랑구"
+    ],
+    [
+     "하는 일",
+     "직장인 (재직 중)"
+    ],
+    [
+     "청약통장",
+     "주택청약종합저축 가입"
+    ]
+   ],
+   "differ": {
+    "label": "세대 총자산",
+    "a": "2억 6,500만원 (자동차 포함)",
+    "b": "2억 9,000만원 (자동차 포함)"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     8
+    ],
+    "quote": "1인         120%    276,000,000원    49,960,000원",
+    "gist": "출산자녀 1인이면 총자산 2억 7,600만원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Total assets of a young parent",
+    "applyFor": "Happy Housing, youth tier",
+    "base": [
+     [
+      "Marital status",
+      "Not married"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Date of birth",
+      "2 Aug 1993"
+     ],
+     [
+      "Household",
+      "Head of household. Two members: applicant and one child (born Sep 2024, on the same resident registration)"
+     ],
+     [
+      "Household monthly income",
+      "₩3.8M"
+     ],
+     [
+      "Car",
+      "One, valued ₩12M"
+     ],
+     [
+      "Residence",
+      "Jungnang-gu, Seoul"
+     ],
+     [
+      "Occupation",
+      "Employed"
+     ],
+     [
+      "Housing subscription account",
+      "Has one"
+     ]
+    ],
+    "differ": {
+     "label": "Household total assets",
+     "a": "₩265M (car included)",
+     "b": "₩290M (car included)"
+    },
+    "gist": "With one child born after 28 Mar 2023: total assets ≤ ₩276M"
+   }
+  },
+  {
+   "id": "happy-newlywed-dual-income",
+   "notice": "happy",
+   "title": "맞벌이 신혼부부의 소득",
+   "applyFor": "행복주택 신혼부부·한부모가족 계층(신혼부부)",
+   "base": [
+    [
+     "혼인",
+     "혼인 중 (2023. 10. 혼인신고)"
+    ],
+    [
+     "주택",
+     "부부 모두 무주택"
+    ],
+    [
+     "세대",
+     "가구원 2인: 부부 (자녀 없음)"
+    ],
+    [
+     "맞벌이 여부",
+     "맞벌이 (부부 모두 근로소득이 있음)"
+    ],
+    [
+     "세대 총자산",
+     "2억 1,000만원 (자동차 포함)"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 2,300만원"
+    ],
+    [
+     "거주지",
+     "서울특별시 노원구"
+    ],
+    [
+     "청약통장",
+     "본인이 주택청약종합저축 가입"
+    ]
+   ],
+   "differ": {
+    "label": "세대 월평균소득",
+    "a": "720만원",
+    "b": "790만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     10,
+     11
+    ],
+    "quote": "2인          6,452,897원 이하          110%          7,626,151원 이하        130%",
+    "gist": "맞벌이 2인 가구는 7,626,151원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Income of a dual-income newlywed couple",
+    "applyFor": "Happy Housing, newlywed / single-parent tier (newlywed)",
+    "base": [
+     [
+      "Marital status",
+      "Married (registered Oct 2023)"
+     ],
+     [
+      "Housing",
+      "Neither spouse owns a home"
+     ],
+     [
+      "Household",
+      "Two members: the couple (no children)"
+     ],
+     [
+      "Dual income",
+      "Yes (both spouses have earned income)"
+     ],
+     [
+      "Household total assets",
+      "₩210M (car included)"
+     ],
+     [
+      "Car",
+      "One, valued ₩23M"
+     ],
+     [
+      "Residence",
+      "Nowon-gu, Seoul"
+     ],
+     [
+      "Housing subscription account",
+      "The applicant has one"
+     ]
+    ],
+    "differ": {
+     "label": "Household monthly income",
+     "a": "₩7.2M",
+     "b": "₩7.9M"
+    },
+    "gist": "Dual-income household of 2: ≤ ₩7,626,151"
+   }
+  },
+  {
+   "id": "perm-income-solo",
+   "notice": "permanent",
+   "title": "1인 가구의 소득",
+   "applyFor": "영구임대주택 일반공급(일반입주자)",
+   "base": [
+    [
+     "세대",
+     "단독세대주, 가구원 1인"
+    ],
+    [
+     "혼인",
+     "미혼, 자녀 없음"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "거주지",
+     "전북특별자치도 정읍시"
+    ],
+    [
+     "생년월일",
+     "1979. 4. 8."
+    ],
+    [
+     "수급 여부",
+     "수급자, 장애인, 국가유공자 등에 해당하지 않음"
+    ],
+    [
+     "세대 총자산",
+     "3,200만원"
+    ],
+    [
+     "자동차",
+     "없음"
+    ]
+   ],
+   "differ": {
+    "label": "세대 월평균소득",
+    "a": "255만원",
+    "b": "280만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     5,
+     8,
+     4
+    ],
+    "quote": "1인    1,906,682   2,288,018        2,669,354     3,050,690    3,432,027    3,813,363    4,194,699      4,576,036",
+    "gist": "1인 가구 일반입주자는 70%인 2,669,354원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Income of a one-person household",
+    "applyFor": "permanent rental housing, general supply (general applicant)",
+    "base": [
+     [
+      "Household",
+      "Head of a one-person household"
+     ],
+     [
+      "Marital status",
+      "Single, no children"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Residence",
+      "Jeongeup, Jeonbuk"
+     ],
+     [
+      "Date of birth",
+      "8 Apr 1979"
+     ],
+     [
+      "Benefit status",
+      "Not a welfare recipient, not disabled, not a veteran or similar"
+     ],
+     [
+      "Household total assets",
+      "₩32M"
+     ],
+     [
+      "Car",
+      "None"
+     ]
+    ],
+    "differ": {
+     "label": "Household monthly income",
+     "a": "₩2.55M",
+     "b": "₩2.8M"
+    },
+    "gist": "General applicant, household of 1: the 70% line, ≤ ₩2,669,354"
+   }
+  },
+  {
+   "id": "perm-income-child",
+   "notice": "permanent",
+   "title": "자녀가 있는 3인 가구의 소득",
+   "applyFor": "영구임대주택 일반공급(일반입주자)",
+   "base": [
+    [
+     "세대",
+     "가구원 3인: 부부와 자녀 1명(2024. 5. 출생, 같은 주민등록표에 올라 있음)"
+    ],
+    [
+     "주택",
+     "세대구성원 모두 무주택"
+    ],
+    [
+     "거주지",
+     "전북특별자치도 정읍시"
+    ],
+    [
+     "생년월일",
+     "1990. 9. 21."
+    ],
+    [
+     "수급 여부",
+     "수급자, 장애인, 국가유공자 등에 해당하지 않음"
+    ],
+    [
+     "세대 총자산",
+     "1억 1,000만원 (자동차 포함)"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 1,400만원"
+    ]
+   ],
+   "differ": {
+    "label": "세대 월평균소득",
+    "a": "470만원",
+    "b": "510만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     5,
+     6
+    ],
+    "quote": "※ (예시) 가구원수가 3명이고 출생자녀가 1명 있는 일반입주자는 소득기준 60%(4,901,057원) 적용, 자산",
+    "gist": "3인 가구에 출생자녀 1명이면 60%인 4,901,057원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Income of a household of 3 with a child",
+    "applyFor": "permanent rental housing, general supply (general applicant)",
+    "base": [
+     [
+      "Household",
+      "Three members: a couple and one child (born May 2024, on the same resident registration)"
+     ],
+     [
+      "Housing",
+      "No household member owns a home"
+     ],
+     [
+      "Residence",
+      "Jeongeup, Jeonbuk"
+     ],
+     [
+      "Date of birth",
+      "21 Sep 1990"
+     ],
+     [
+      "Benefit status",
+      "Not a welfare recipient, not disabled, not a veteran or similar"
+     ],
+     [
+      "Household total assets",
+      "₩110M (car included)"
+     ],
+     [
+      "Car",
+      "One, valued ₩14M"
+     ]
+    ],
+    "differ": {
+     "label": "Household monthly income",
+     "a": "₩4.7M",
+     "b": "₩5.1M"
+    },
+    "gist": "Household of 3 with one newborn: the 60% line, ≤ ₩4,901,057"
+   }
+  },
+  {
+   "id": "perm-asset",
+   "notice": "permanent",
+   "title": "총자산",
+   "applyFor": "영구임대주택 일반공급(일반입주자)",
+   "base": [
+    [
+     "세대",
+     "단독세대주, 가구원 1인"
+    ],
+    [
+     "혼인",
+     "미혼, 자녀 없음"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "거주지",
+     "전북특별자치도 정읍시"
+    ],
+    [
+     "생년월일",
+     "1979. 4. 8."
+    ],
+    [
+     "수급 여부",
+     "수급자, 장애인, 국가유공자 등에 해당하지 않음"
+    ],
+    [
+     "세대 월평균소득",
+     "180만원"
+    ],
+    [
+     "자동차",
+     "없음"
+    ]
+   ],
+   "differ": {
+    "label": "세대 총자산",
+    "a": "2억 3,000만원",
+    "b": "2억 6,000만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     4,
+     5
+    ],
+    "quote": "합산 기준 ( 24,500 )만원 이하",
+    "gist": "총자산 2억 4,500만원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Total assets",
+    "applyFor": "permanent rental housing, general supply (general applicant)",
+    "base": [
+     [
+      "Household",
+      "Head of a one-person household"
+     ],
+     [
+      "Marital status",
+      "Single, no children"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Residence",
+      "Jeongeup, Jeonbuk"
+     ],
+     [
+      "Date of birth",
+      "8 Apr 1979"
+     ],
+     [
+      "Benefit status",
+      "Not a welfare recipient, not disabled, not a veteran or similar"
+     ],
+     [
+      "Household monthly income",
+      "₩1.8M"
+     ],
+     [
+      "Car",
+      "None"
+     ]
+    ],
+    "differ": {
+     "label": "Household total assets",
+     "a": "₩230M",
+     "b": "₩260M"
+    },
+    "gist": "Total assets ≤ ₩245M"
+   }
+  },
+  {
+   "id": "perm-age",
+   "notice": "permanent",
+   "title": "성년 여부",
+   "applyFor": "영구임대주택 일반공급(일반입주자)",
+   "base": [
+    [
+     "세대",
+     "단독세대주, 가구원 1인"
+    ],
+    [
+     "혼인",
+     "미혼, 자녀 없음. 부양하는 형제자매 없음. 부모는 모두 대한민국 국민"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "거주지",
+     "전북특별자치도 정읍시"
+    ],
+    [
+     "수급 여부",
+     "수급자, 장애인, 국가유공자 등에 해당하지 않음"
+    ],
+    [
+     "세대 월평균소득",
+     "110만원"
+    ],
+    [
+     "세대 총자산",
+     "400만원"
+    ],
+    [
+     "자동차",
+     "없음"
+    ]
+   ],
+   "differ": {
+    "label": "생년월일",
+    "a": "2007. 11. 3.",
+    "b": "2008. 3. 9."
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     2
+    ],
+    "quote": "「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.",
+    "gist": "19세 미만 미성년자는 신청할 수 없음"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Adult or minor",
+    "applyFor": "permanent rental housing, general supply (general applicant)",
+    "base": [
+     [
+      "Household",
+      "Head of a one-person household"
+     ],
+     [
+      "Marital status",
+      "Single, no children. Supports no siblings. Both parents are Korean nationals"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Residence",
+      "Jeongeup, Jeonbuk"
+     ],
+     [
+      "Benefit status",
+      "Not a welfare recipient, not disabled, not a veteran or similar"
+     ],
+     [
+      "Household monthly income",
+      "₩1.1M"
+     ],
+     [
+      "Household total assets",
+      "₩4M"
+     ],
+     [
+      "Car",
+      "None"
+     ]
+    ],
+    "differ": {
+     "label": "Date of birth",
+     "a": "3 Nov 2007",
+     "b": "9 Mar 2008"
+    },
+    "gist": "Minors under 19 cannot apply"
+   }
+  },
+  {
+   "id": "perm-disabled-income",
+   "notice": "permanent",
+   "title": "장애인의 소득 (2순위)",
+   "applyFor": "영구임대주택 일반공급",
+   "base": [
+    [
+     "세대",
+     "단독세대주, 가구원 1인"
+    ],
+    [
+     "혼인",
+     "미혼, 자녀 없음"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "거주지",
+     "전북특별자치도 정읍시"
+    ],
+    [
+     "생년월일",
+     "1975. 2. 14."
+    ],
+    [
+     "장애",
+     "장애인등록증이 교부된 장애인 (본인)"
+    ],
+    [
+     "수급 여부",
+     "생계·의료급여 수급자 아님, 국가유공자 등에 해당하지 않음"
+    ],
+    [
+     "세대 총자산",
+     "5,100만원"
+    ],
+    [
+     "자동차",
+     "없음"
+    ]
+   ],
+   "differ": {
+    "label": "세대 월평균소득",
+    "a": "430만원",
+    "b": "480만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     5,
+     8
+    ],
+    "quote": "1인    1,906,682   2,288,018        2,669,354     3,050,690    3,432,027    3,813,363    4,194,699      4,576,036",
+    "gist": "1인 가구 장애인(2순위)은 120%인 4,576,036원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Income of a disabled applicant (2nd rank)",
+    "applyFor": "permanent rental housing, general supply",
+    "base": [
+     [
+      "Household",
+      "Head of a one-person household"
+     ],
+     [
+      "Marital status",
+      "Single, no children"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Residence",
+      "Jeongeup, Jeonbuk"
+     ],
+     [
+      "Date of birth",
+      "14 Feb 1975"
+     ],
+     [
+      "Disability",
+      "Registered disabled person (the applicant)"
+     ],
+     [
+      "Benefit status",
+      "Not a livelihood or medical benefit recipient, not a veteran or similar"
+     ],
+     [
+      "Household total assets",
+      "₩51M"
+     ],
+     [
+      "Car",
+      "None"
+     ]
+    ],
+    "differ": {
+     "label": "Household monthly income",
+     "a": "₩4.3M",
+     "b": "₩4.8M"
+    },
+    "gist": "Disabled applicant, 2nd rank, household of 1: the 120% line, ≤ ₩4,576,036"
+   }
+  },
+  {
+   "id": "int-youth-income",
+   "notice": "integrated",
+   "title": "1인 청년의 소득",
+   "applyFor": "통합공공임대주택 일반공급(청년)",
+   "base": [
+    [
+     "혼인",
+     "혼인 중 아님"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "생년월일",
+     "1995. 3. 3."
+    ],
+    [
+     "세대",
+     "단독세대주, 가구원 1인"
+    ],
+    [
+     "본인 총자산",
+     "8,200만원 (자동차 포함)"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 1,100만원"
+    ],
+    [
+     "거주지",
+     "충청북도 제천시"
+    ]
+   ],
+   "differ": {
+    "label": "본인 월평균소득",
+    "a": "420만원",
+    "b": "450만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     18,
+     24,
+     6,
+     25
+    ],
+    "quote": "1인    769,271 1,282,119 1,794,967 2,564,238 2,820,662 3,077,086 3,333,509 3,846,357 4,102,781 4,359,205 4,615,628 4,872,052 5,128,476",
+    "gist": "1인 가구는 기준 중위소득 170%인 4,359,205원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Income of a single young adult",
+    "applyFor": "integrated public rental housing, general supply (youth)",
+    "base": [
+     [
+      "Marital status",
+      "Not married"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Date of birth",
+      "3 Mar 1995"
+     ],
+     [
+      "Household",
+      "Head of a one-person household"
+     ],
+     [
+      "Own total assets",
+      "₩82M (car included)"
+     ],
+     [
+      "Car",
+      "One, valued ₩11M"
+     ],
+     [
+      "Residence",
+      "Jecheon, Chungbuk"
+     ]
+    ],
+    "differ": {
+     "label": "Own monthly income",
+     "a": "₩4.2M",
+     "b": "₩4.5M"
+    },
+    "gist": "Household of 1: 170% of median income, ≤ ₩4,359,205"
+   }
+  },
+  {
+   "id": "int-youth-age",
+   "notice": "integrated",
+   "title": "청년의 나이",
+   "applyFor": "통합공공임대주택 일반공급(청년)",
+   "base": [
+    [
+     "혼인",
+     "혼인 중 아님"
+    ],
+    [
+     "주택",
+     "무주택"
+    ],
+    [
+     "세대",
+     "단독세대주, 가구원 1인"
+    ],
+    [
+     "본인 월평균소득",
+     "290만원"
+    ],
+    [
+     "본인 총자산",
+     "6,300만원"
+    ],
+    [
+     "자동차",
+     "없음"
+    ],
+    [
+     "거주지",
+     "충청북도 제천시"
+    ]
+   ],
+   "differ": {
+    "label": "생년월일",
+    "a": "1987. 1. 5.",
+    "b": "1986. 11. 20."
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     25
+    ],
+    "quote": "㉯ 18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)",
+    "gist": "청년은 1986.12.11.~2008.12.10. 출생자"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "A young adult's age",
+    "applyFor": "integrated public rental housing, general supply (youth)",
+    "base": [
+     [
+      "Marital status",
+      "Not married"
+     ],
+     [
+      "Housing",
+      "Owns no home"
+     ],
+     [
+      "Household",
+      "Head of a one-person household"
+     ],
+     [
+      "Own monthly income",
+      "₩2.9M"
+     ],
+     [
+      "Own total assets",
+      "₩63M"
+     ],
+     [
+      "Car",
+      "None"
+     ],
+     [
+      "Residence",
+      "Jecheon, Chungbuk"
+     ]
+    ],
+    "differ": {
+     "label": "Date of birth",
+     "a": "5 Jan 1987",
+     "b": "20 Nov 1986"
+    },
+    "gist": "Youth: born 11 Dec 1986 – 10 Dec 2008"
+   }
+  },
+  {
+   "id": "int-newlywed-dual-income",
+   "notice": "integrated",
+   "title": "맞벌이 신혼부부의 소득",
+   "applyFor": "통합공공임대주택 일반공급(신혼부부)",
+   "base": [
+    [
+     "혼인",
+     "혼인 중 (2024. 3. 혼인신고)"
+    ],
+    [
+     "주택",
+     "부부 모두 무주택"
+    ],
+    [
+     "세대",
+     "가구원 2인: 부부 (자녀 없음, 임신 중 아님)"
+    ],
+    [
+     "맞벌이 여부",
+     "맞벌이 (부부 모두 근로소득이 있음)"
+    ],
+    [
+     "세대 총자산",
+     "1억 9,000만원 (자동차 포함)"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 2,000만원"
+    ],
+    [
+     "거주지",
+     "충청북도 제천시"
+    ]
+   ],
+   "differ": {
+    "label": "세대 월평균소득",
+    "a": "770만원",
+    "b": "820만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     18,
+     24,
+     6,
+     25
+    ],
+    "quote": "2인   1,259,788 2,099,646 2,939,504 4,199,292 4,619,221 5,039,150 5,459,080 6,298,938 6,718,867 7,138,796 7,558,726 7,978,655 8,398,584",
+    "gist": "맞벌이 신혼부부 2인 가구는 기준 중위소득 190%인 7,978,655원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Income of a dual-income newlywed couple",
+    "applyFor": "integrated public rental housing, general supply (newlywed)",
+    "base": [
+     [
+      "Marital status",
+      "Married (registered Mar 2024)"
+     ],
+     [
+      "Housing",
+      "Neither spouse owns a home"
+     ],
+     [
+      "Household",
+      "Two members: the couple (no children, not pregnant)"
+     ],
+     [
+      "Dual income",
+      "Yes (both spouses have earned income)"
+     ],
+     [
+      "Household total assets",
+      "₩190M (car included)"
+     ],
+     [
+      "Car",
+      "One, valued ₩20M"
+     ],
+     [
+      "Residence",
+      "Jecheon, Chungbuk"
+     ]
+    ],
+    "differ": {
+     "label": "Household monthly income",
+     "a": "₩7.7M",
+     "b": "₩8.2M"
+    },
+    "gist": "Dual-income newlyweds, household of 2: 190% of median income, ≤ ₩7,978,655"
+   }
+  },
+  {
+   "id": "int-general-child-income",
+   "notice": "integrated",
+   "title": "자녀가 있는 3인 가구의 소득",
+   "applyFor": "통합공공임대주택 일반공급",
+   "base": [
+    [
+     "세대",
+     "가구원 3인: 부부(혼인 10년차)와 자녀 1명(2024. 2. 출생). 모두 같은 주민등록표에 올라 있음"
+    ],
+    [
+     "맞벌이 여부",
+     "외벌이 (신청자만 근로소득이 있고 배우자는 소득 없음)"
+    ],
+    [
+     "주택",
+     "세대구성원 모두 무주택"
+    ],
+    [
+     "세대 총자산",
+     "2억 2,000만원 (자동차 포함)"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 1,700만원"
+    ],
+    [
+     "거주지",
+     "충청북도 제천시"
+    ]
+   ],
+   "differ": {
+    "label": "세대 월평균소득",
+    "a": "840만원",
+    "b": "880만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     18,
+     24,
+     6,
+     25
+    ],
+    "quote": "3인   1,607,711 2,679,518 3,751,325 5,359,036 5,894,940 6,430,843 6,966,747 8,038,554 8,574,458 9,110,361 9,646,265 10,182,168 10,718,072",
+    "gist": "3인 가구에 출산자녀 1명이면 기준 중위소득 160%인 8,574,458원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Income of a household of 3 with a child",
+    "applyFor": "integrated public rental housing, general supply",
+    "base": [
+     [
+      "Household",
+      "Three members: a couple (married 10 years) and one child (born Feb 2024), all on the same resident registration"
+     ],
+     [
+      "Dual income",
+      "No (only the applicant earns; the spouse has no income)"
+     ],
+     [
+      "Housing",
+      "No household member owns a home"
+     ],
+     [
+      "Household total assets",
+      "₩220M (car included)"
+     ],
+     [
+      "Car",
+      "One, valued ₩17M"
+     ],
+     [
+      "Residence",
+      "Jecheon, Chungbuk"
+     ]
+    ],
+    "differ": {
+     "label": "Household monthly income",
+     "a": "₩8.4M",
+     "b": "₩8.8M"
+    },
+    "gist": "Household of 3 with one newborn: 160% of median income, ≤ ₩8,574,458"
+   }
+  },
+  {
+   "id": "int-asset-two-children",
+   "notice": "integrated",
+   "title": "자녀 둘인 세대의 총자산",
+   "applyFor": "통합공공임대주택 일반공급(일반)",
+   "base": [
+    [
+     "세대",
+     "가구원 4인: 부부(혼인 9년차)와 자녀 2명(2024. 1. 출생, 2025. 8. 출생). 모두 같은 주민등록표에 올라 있음"
+    ],
+    [
+     "주택",
+     "세대구성원 모두 무주택"
+    ],
+    [
+     "세대 월평균소득",
+     "520만원"
+    ],
+    [
+     "자동차",
+     "1대, 차량가액 2,600만원"
+    ],
+    [
+     "거주지",
+     "충청북도 제천시"
+    ]
+   ],
+   "differ": {
+    "label": "세대 총자산",
+    "a": "4억원 (자동차 포함)",
+    "b": "4억 3,000만원 (자동차 포함)"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     24,
+     15,
+     19
+    ],
+    "quote": "2인 이상   170%    413,000,000원   54,510,000원",
+    "gist": "출산자녀 2명이면 총자산 4억 1,300만원 이하"
+   },
+   "checked": "rechecked",
+   "en": {
+    "title": "Total assets of a household with two children",
+    "applyFor": "integrated public rental housing, general supply (general)",
+    "base": [
+     [
+      "Household",
+      "Four members: a couple (married 9 years) and two children (born Jan 2024 and Aug 2025), all on the same resident registration"
+     ],
+     [
+      "Housing",
+      "No household member owns a home"
+     ],
+     [
+      "Household monthly income",
+      "₩5.2M"
+     ],
+     [
+      "Car",
+      "One, valued ₩26M"
+     ],
+     [
+      "Residence",
+      "Jecheon, Chungbuk"
+     ]
+    ],
+    "differ": {
+     "label": "Household total assets",
+     "a": "₩400M (car included)",
+     "b": "₩430M (car included)"
+    },
+    "gist": "With two newborns: total assets ≤ ₩413M"
+   }
+  }
+ ],
+ "phases": {
+  "before": {
+   "label": "고치기 전",
+   "rx": [],
+   "note": "처방 없이 기본 지시문만 준 상태예요.",
+   "note_en": "The baseline prompt, with no prescription."
+  },
+  "after": {
+   "label": "고친 뒤",
+   "rx": [
+    "narrow-reading"
+   ],
+   "note": "고치기 전에 틀린 답이 없었어요. 대신 추적에서 보인 낭비, 곧 기준이 한두 쪽에 있는데 열 쪽 넘게 읽는 것을 한 가지 고쳤어요.",
+   "note_en": "There were no wrong answers before the fix. So the one change targets the waste the traces showed: reading ten or more pages when the rule sits on one or two."
+  }
+ },
+ "title_en": "Four real notices, 20 twin pairs"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "trace-autopsy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Agent Autopsy Log: test a rule-reading agent with twin applicants that differ in one fact, and diff their Sentry traces",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4175",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx agent/cli/ingest.ts",
+    "record": "tsx agent/cli/record.ts",
+    "pull": "tsx agent/cli/pull.ts",
+    "autopsy": "tsx agent/cli/autopsy.ts",
+    "demo": "tsx agent/cli/record.ts --set mock --phase before --driver mock --no-sentry --force && tsx agent/cli/record.ts --set mock --phase after --driver mock --no-sentry --force && tsx agent/cli/autopsy.ts --set mock",
+    "resend": "tsx agent/cli/resend.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "@sentry/node": "^11.29.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

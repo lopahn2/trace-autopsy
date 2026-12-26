@@ -1,0 +1,14 @@
+{
+ "sets": [
+  {
+   "id": "real",
+   "title": "실제 공고 4건, 쌍둥이 20쌍",
+   "mock": false
+  },
+  {
+   "id": "mock",
+   "title": "예시: 지어낸 공고 1건, 쌍둥이 5쌍",
+   "mock": true
+  }
+ ]
+}

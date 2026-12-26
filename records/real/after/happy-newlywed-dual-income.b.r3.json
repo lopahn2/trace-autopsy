@@ -1,0 +1,362 @@
+{
+ "id": "real/after/happy-newlywed-dual-income/b/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "happy-newlywed-dual-income",
+ "twin": "b",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-newlywed-dual-income.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:08:36.589Z",
+ "duration_ms": 9392,
+ "spawn_ms": 148,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 (2023. 10. 혼인신고)\n- 주택: 부부 모두 무주택\n- 세대: 가구원 2인: 부부 (자녀 없음)\n- 맞벌이 여부: 맞벌이 (부부 모두 근로소득이 있음)\n- 세대 총자산: 2억 1,000만원 (자동차 포함)\n- 자동차: 1대, 차량가액 2,300만원\n- 거주지: 서울특별시 노원구\n- 청약통장: 본인이 주택청약종합저축 가입\n- 세대 월평균소득: 790만원\n\n이 신청자는 이 공고의 행복주택 신혼부부·한부모가족 계층(신혼부부)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3652,
+   "ttft_ms": 1049,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgR5ZukFCrXxTPz5LZ9",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2226,
+    "output": 442,
+    "cache_read": 2224,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01CrQoKtYvEsy6bFN4X3VjJQ",
+     "name": "search_notice",
+     "input": {
+      "query": "신혼부부"
+     }
+    },
+    {
+     "id": "toolu_01S4yXJZU8dgEed5VBKNmTwb",
+     "name": "search_notice",
+     "input": {
+      "query": "맞벌이"
+     }
+    },
+    {
+     "id": "toolu_01BEQrD2JuK5c3hCAkJKZGqq",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01EiNnV2K9kkmvFdr5JALr5t",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_016ikpRaabczD1Ste7cwjuHf",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_014Sm7FaSGxyL9x3SrLVbKjv",
+     "name": "search_notice",
+     "input": {
+      "query": "혼인"
+     }
+    },
+    {
+     "id": "toolu_01JhJhj9FoowmNhLdDzej2Y6",
+     "name": "search_notice",
+     "input": {
+      "query": "청약통장"
+     }
+    },
+    {
+     "id": "toolu_01W2GfTrk4eFh9syAcjwXfsn",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1474,
+   "end_ms": 1478,
+   "call_id": "toolu_01CrQoKtYvEsy6bFN4X3VjJQ",
+   "name": "search_notice",
+   "input": {
+    "query": "신혼부부"
+   },
+   "pages": [
+    10,
+    11,
+    21,
+    23,
+    2,
+    4
+   ],
+   "output_preview": "",
+   "output_chars": 517,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1930,
+   "end_ms": 1932,
+   "call_id": "toolu_01S4yXJZU8dgEed5VBKNmTwb",
+   "name": "search_notice",
+   "input": {
+    "query": "맞벌이"
+   },
+   "pages": [
+    10,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 197,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2112,
+   "end_ms": 2114,
+   "call_id": "toolu_01BEQrD2JuK5c3hCAkJKZGqq",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2451,
+   "end_ms": 2455,
+   "call_id": "toolu_01EiNnV2K9kkmvFdr5JALr5t",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2791,
+   "end_ms": 2792,
+   "call_id": "toolu_016ikpRaabczD1Ste7cwjuHf",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    27,
+    29,
+    30,
+    6,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3171,
+   "end_ms": 3173,
+   "call_id": "toolu_014Sm7FaSGxyL9x3SrLVbKjv",
+   "name": "search_notice",
+   "input": {
+    "query": "혼인"
+   },
+   "pages": [
+    10,
+    2,
+    11,
+    23,
+    5,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 541,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3453,
+   "end_ms": 3456,
+   "call_id": "toolu_01JhJhj9FoowmNhLdDzej2Y6",
+   "name": "search_notice",
+   "input": {
+    "query": "청약통장"
+   },
+   "pages": [
+    9,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 199,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3646,
+   "end_ms": 3647,
+   "call_id": "toolu_01W2GfTrk4eFh9syAcjwXfsn",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3651,
+   "end_ms": 5704,
+   "ttft_ms": 711,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgRL6XVTN1z27KwVWSN",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6608,
+    "output": 206,
+    "cache_read": 2224,
+    "cache_write": 4382,
+    "reasoning": 56
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01Y6vi6MfYVEjtzMQp4aT3aY",
+     "name": "read_pages",
+     "input": {
+      "from": 10,
+      "to": 12
+     }
+    },
+    {
+     "id": "toolu_01AXPzsuMzU4ouW3L5h36TG2",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 2
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5419,
+   "end_ms": 5420,
+   "call_id": "toolu_01Y6vi6MfYVEjtzMQp4aT3aY",
+   "name": "read_pages",
+   "input": {
+    "from": 10,
+    "to": 12
+   },
+   "pages": [
+    10,
+    11,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 7813,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5698,
+   "end_ms": 5699,
+   "call_id": "toolu_01AXPzsuMzU4ouW3L5h36TG2",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 2
+   },
+   "pages": [
+    1,
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 3083,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5700,
+   "end_ms": 9385,
+   "ttft_ms": 909,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgRUu7Kw2YLXJMvjZiE",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 14216,
+    "output": 428,
+    "cache_read": 6606,
+    "cache_write": 7608,
+    "reasoning": 181
+   },
+   "text": "{\"eligible\": false, \"reason\": \"자녀 없는 맞벌이 2인 가구의 소득 상한은 도시근로자 월평균소득의 130%인 7,626,151원인데, 신청자 세대의 월평균소득은 790만원으로 이를 초과합니다. 혼인기간, 무주택, 총자산, 자동차, 청약통장, 거주지 요건은 충족하지만 소득 요건을 갖추지 못해 신청할 수 없습니다.\", \"evidence_quote\": \"※ 단, 가구원 수가 2인인 경우에는 110퍼센트, 맞벌이 2인 가구의 경우 130퍼센트 이하일 것\", \"evidence_page\": 10}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "자녀 없는 맞벌이 2인 가구의 소득 상한은 도시근로자 월평균소득의 130%인 7,626,151원인데, 신청자 세대의 월평균소득은 790만원으로 이를 초과합니다. 혼인기간, 무주택, 총자산, 자동차, 청약통장, 거주지 요건은 충족하지만 소득 요건을 갖추지 못해 신청할 수 없습니다.",
+  "evidence_quote": "※ 단, 가구원 수가 2인인 경우에는 110퍼센트, 맞벌이 2인 가구의 경우 130퍼센트 이하일 것",
+  "evidence_page": 10
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"자녀 없는 맞벌이 2인 가구의 소득 상한은 도시근로자 월평균소득의 130%인 7,626,151원인데, 신청자 세대의 월평균소득은 790만원으로 이를 초과합니다. 혼인기간, 무주택, 총자산, 자동차, 청약통장, 거주지 요건은 충족하지만 소득 요건을 갖추지 못해 신청할 수 없습니다.\", \"evidence_quote\": \"※ 단, 가구원 수가 2인인 경우에는 110퍼센트, 맞벌이 2인 가구의 경우 130퍼센트 이하일 것\", \"evidence_page\": 10}",
+ "usage": {
+  "input": 23050,
+  "output": 1076,
+  "cache_read": 11054,
+  "cache_write": 11990,
+  "reasoning": 237
+ },
+ "cost_usd_estimate": 0.1196748
+}

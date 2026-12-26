@@ -1,0 +1,315 @@
+{
+ "id": "real/after/happy-student-car/a/r2",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "happy-student-car",
+ "twin": "a",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-student-car.after.r2.my3w6n0l.final",
+ "started_at": "2026-12-26T04:04:52.812Z",
+ "duration_ms": 8756,
+ "spawn_ms": 155,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 하는 일: 서울에 있는 4년제 대학 3학년 재학 중\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 부모와 본인의 월평균소득 합계: 610만원 (가구원 3인: 본인, 아버지, 어머니)\n- 본인 총자산: 1,900만원 (자동차가 있으면 포함한 금액)\n- 거주지: 서울특별시 노원구\n- 자동차: 없음\n\n이 신청자는 이 공고의 행복주택 대학생 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3225,
+   "ttft_ms": 1002,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg8ayG7e5TxPYgWV1sB",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2164,
+    "output": 388,
+    "cache_read": 2162,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_019nh684tV6emQ5kjB6RRF91",
+     "name": "search_notice",
+     "input": {
+      "query": "대학생 계층"
+     }
+    },
+    {
+     "id": "toolu_01EBUiGEs4N1YKeBrVfXnAU7",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01NRnVwEZAaE8QvMN5TUhfFT",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Gknacm9sTVGHDJBMPX7hka",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_013pDpqyVsGJpJexDLYtyQtj",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택"
+     }
+    },
+    {
+     "id": "toolu_01KzNPGHfELZJEY4LrSjLhxi",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    },
+    {
+     "id": "toolu_01YafceXikkmcNK71i3qbA2f",
+     "name": "search_notice",
+     "input": {
+      "query": "혼인 중"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1455,
+   "end_ms": 1459,
+   "call_id": "toolu_019nh684tV6emQ5kjB6RRF91",
+   "name": "search_notice",
+   "input": {
+    "query": "대학생 계층"
+   },
+   "pages": [
+    3,
+    4,
+    6,
+    31,
+    1,
+    21
+   ],
+   "output_preview": "",
+   "output_chars": 529,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1948,
+   "end_ms": 1951,
+   "call_id": "toolu_01EBUiGEs4N1YKeBrVfXnAU7",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1970,
+   "end_ms": 1971,
+   "call_id": "toolu_01NRnVwEZAaE8QvMN5TUhfFT",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2314,
+   "end_ms": 2315,
+   "call_id": "toolu_01Gknacm9sTVGHDJBMPX7hka",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    27,
+    29,
+    30,
+    6,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2698,
+   "end_ms": 2699,
+   "call_id": "toolu_013pDpqyVsGJpJexDLYtyQtj",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택"
+   },
+   "pages": [
+    10,
+    18,
+    32,
+    2,
+    4,
+    13
+   ],
+   "output_preview": "",
+   "output_chars": 553,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2935,
+   "end_ms": 2936,
+   "call_id": "toolu_01KzNPGHfELZJEY4LrSjLhxi",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3220,
+   "end_ms": 3222,
+   "call_id": "toolu_01YafceXikkmcNK71i3qbA2f",
+   "name": "search_notice",
+   "input": {
+    "query": "혼인 중"
+   },
+   "pages": [
+    10,
+    2,
+    11,
+    23,
+    5,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 543,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3225,
+   "end_ms": 4353,
+   "ttft_ms": 782,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg8oZYeNXgpAmBAb9wJ",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6622,
+    "output": 76,
+    "cache_read": 2162,
+    "cache_write": 4458,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01H8rWRQ7a5TTPTwij1Q9UUS",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 7
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4351,
+   "end_ms": 4352,
+   "call_id": "toolu_01H8rWRQ7a5TTPTwij1Q9UUS",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 7
+   },
+   "pages": [
+    6,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 4389,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4356,
+   "end_ms": 8741,
+   "ttft_ms": 638,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg8tPGLqk7ySRuRT92p",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 9880,
+    "output": 517,
+    "cache_read": 6620,
+    "cache_write": 3258,
+    "reasoning": 280
+   },
+   "text": "{\"eligible\": true, \"reason\": \"서울 소재 4년제 대학 재학생이고 미혼·무주택이며, 부모와 본인의 월평균소득 합계 610만원은 3인 가구 기준 8,168,429원 이하입니다. 본인 총자산 1,900만원도 10,800만원 이하이고 자동차가 없으며, 거주지가 서울 노원구라 1순위 지역 요건도 충족합니다.\", \"evidence_quote\": \"③ 신청자 부모와 본인의 월평균소득 합계가 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하\", \"evidence_page\": 6}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "서울 소재 4년제 대학 재학생이고 미혼·무주택이며, 부모와 본인의 월평균소득 합계 610만원은 3인 가구 기준 8,168,429원 이하입니다. 본인 총자산 1,900만원도 10,800만원 이하이고 자동차가 없으며, 거주지가 서울 노원구라 1순위 지역 요건도 충족합니다.",
+  "evidence_quote": "③ 신청자 부모와 본인의 월평균소득 합계가 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하",
+  "evidence_page": 6
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"서울 소재 4년제 대학 재학생이고 미혼·무주택이며, 부모와 본인의 월평균소득 합계 610만원은 3인 가구 기준 8,168,429원 이하입니다. 본인 총자산 1,900만원도 10,800만원 이하이고 자동차가 없으며, 거주지가 서울 노원구라 1순위 지역 요건도 충족합니다.\", \"evidence_quote\": \"③ 신청자 부모와 본인의 월평균소득 합계가 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하\", \"evidence_page\": 6}",
+ "usage": {
+  "input": 18666,
+  "output": 981,
+  "cache_read": 10944,
+  "cache_write": 7716,
+  "reasoning": 280
+ },
+ "cost_usd_estimate": 0.08356079999999999
+}

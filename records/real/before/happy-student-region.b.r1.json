@@ -1,0 +1,314 @@
+{
+ "id": "real/before/happy-student-region/b/r1",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "happy-student-region",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-student-region.before.r1.my3v1fb8.final",
+ "started_at": "2026-12-26T03:29:33.904Z",
+ "duration_ms": 13988,
+ "spawn_ms": 169,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 하는 일: 4년제 대학 3학년 재학 중\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 부모와 본인의 월평균소득 합계: 610만원 (가구원 3인: 본인, 아버지, 어머니)\n- 본인 총자산: 1,900만원\n- 자동차: 없음\n- 거주지와 재학 중인 대학 소재지: 둘 다 경기도 수원시\n\n이 신청자는 이 공고의 행복주택 대학생 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2480,
+   "ttft_ms": 1085,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdSPpwT3fe6xsko36Y3",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2012,
+    "output": 243,
+    "cache_read": 1191,
+    "cache_write": 819,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_016nAY4tQNXQRgd7nYQAA5uz",
+     "name": "search_notice",
+     "input": {
+      "query": "대학생 계층"
+     }
+    },
+    {
+     "id": "toolu_01EPXCEh1xr5WrrCLPvgCg8S",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01K17wL5LJFkdhmxF4VsbtxX",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_019F9vmaipJRCUFVpzeVzANa",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1514,
+   "end_ms": 1516,
+   "call_id": "toolu_016nAY4tQNXQRgd7nYQAA5uz",
+   "name": "search_notice",
+   "input": {
+    "query": "대학생 계층"
+   },
+   "pages": [
+    3,
+    4,
+    6,
+    31,
+    1,
+    21
+   ],
+   "output_preview": "",
+   "output_chars": 529,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1977,
+   "end_ms": 1978,
+   "call_id": "toolu_01EPXCEh1xr5WrrCLPvgCg8S",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2144,
+   "end_ms": 2146,
+   "call_id": "toolu_01K17wL5LJFkdhmxF4VsbtxX",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2474,
+   "end_ms": 2475,
+   "call_id": "toolu_019F9vmaipJRCUFVpzeVzANa",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 17569,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2477,
+   "end_ms": 4668,
+   "ttft_ms": 778,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdSZ5K199LaZFxhdbMz",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 12749,
+    "output": 257,
+    "cache_read": 2010,
+    "cache_write": 10737,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01FkxWJ1WvbEiJheNA9Aw2Xd",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 8
+     }
+    },
+    {
+     "id": "toolu_01MPFfmscu75RyedVw3rpynv",
+     "name": "read_pages",
+     "input": {
+      "from": 13,
+      "to": 15
+     }
+    },
+    {
+     "id": "toolu_0163HpcJ8ikougLEnq4uuS8T",
+     "name": "search_notice",
+     "input": {
+      "query": "소재지"
+     }
+    },
+    {
+     "id": "toolu_01MpWYpgssu2C2V8dBReBpiE",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3674,
+   "end_ms": 3675,
+   "call_id": "toolu_01FkxWJ1WvbEiJheNA9Aw2Xd",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 8
+   },
+   "pages": [
+    6,
+    7,
+    8
+   ],
+   "output_preview": "",
+   "output_chars": 6693,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4149,
+   "end_ms": 4150,
+   "call_id": "toolu_01MPFfmscu75RyedVw3rpynv",
+   "name": "read_pages",
+   "input": {
+    "from": 13,
+    "to": 15
+   },
+   "pages": [
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 7900,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4421,
+   "end_ms": 4422,
+   "call_id": "toolu_0163HpcJ8ikougLEnq4uuS8T",
+   "name": "search_notice",
+   "input": {
+    "query": "소재지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    23,
+    24,
+    27
+   ],
+   "output_preview": "",
+   "output_chars": 499,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4662,
+   "end_ms": 4664,
+   "call_id": "toolu_01MpWYpgssu2C2V8dBReBpiE",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4666,
+   "end_ms": 13980,
+   "ttft_ms": 682,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdSiMujnbstNNV5uhk1",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 23633,
+    "output": 1157,
+    "cache_read": 12747,
+    "cache_write": 10884,
+    "reasoning": 914
+   },
+   "text": "{\"eligible\": false, \"reason\": \"무주택·혼인·소득(3인 8,168,429원 이하)·자산·자동차 요건은 모두 충족합니다. 그러나 이번 공고는 거주지나 재학 중인 대학 소재지가 서울특별시 또는 연접지역(의정부·남양주·구리·하남·성남·과천·안양·광명·부천·인천·김포·고양·양주)인 1순위만 모집하는데, 신청자는 둘 다 수원시여서 1순위에 해당하지 않아 신청할 수 없습니다.\", \"evidence_quote\": \"2,3순위 이번 공고에서는 모집하지 않음\", \"evidence_page\": 7}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "무주택·혼인·소득(3인 8,168,429원 이하)·자산·자동차 요건은 모두 충족합니다. 그러나 이번 공고는 거주지나 재학 중인 대학 소재지가 서울특별시 또는 연접지역(의정부·남양주·구리·하남·성남·과천·안양·광명·부천·인천·김포·고양·양주)인 1순위만 모집하는데, 신청자는 둘 다 수원시여서 1순위에 해당하지 않아 신청할 수 없습니다.",
+  "evidence_quote": "2,3순위 이번 공고에서는 모집하지 않음",
+  "evidence_page": 7
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"무주택·혼인·소득(3인 8,168,429원 이하)·자산·자동차 요건은 모두 충족합니다. 그러나 이번 공고는 거주지나 재학 중인 대학 소재지가 서울특별시 또는 연접지역(의정부·남양주·구리·하남·성남·과천·안양·광명·부천·인천·김포·고양·양주)인 1순위만 모집하는데, 신청자는 둘 다 수원시여서 1순위에 해당하지 않아 신청할 수 없습니다.\", \"evidence_quote\": \"2,3순위 이번 공고에서는 모집하지 않음\", \"evidence_page\": 7}",
+ "usage": {
+  "input": 38394,
+  "output": 1657,
+  "cache_read": 15948,
+  "cache_write": 22440,
+  "reasoning": 914
+ },
+ "cost_usd_estimate": 0.2158736
+}

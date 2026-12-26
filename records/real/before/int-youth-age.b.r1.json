@@ -1,0 +1,377 @@
+{
+ "id": "real/before/int-youth-age/b/r1",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "int-youth-age",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-youth-age.before.r1.my3v4v5q.final",
+ "started_at": "2026-12-26T03:34:12.942Z",
+ "duration_ms": 10717,
+ "spawn_ms": 195,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 세대: 단독세대주, 가구원 1인\n- 본인 월평균소득: 290만원\n- 본인 총자산: 6,300만원\n- 자동차: 없음\n- 거주지: 충청북도 제천시\n- 생년월일: 1986. 11. 20.\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(청년)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2519,
+   "ttft_ms": 1161,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdnxhBF9eXVXtEt6kVB",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 1983,
+    "output": 240,
+    "cache_read": 1191,
+    "cache_write": 790,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01AXkvUc1YrDEi6qKbxr6SC1",
+     "name": "search_notice",
+     "input": {
+      "query": "청년"
+     }
+    },
+    {
+     "id": "toolu_01WyueBFMZLKkuMWHqPLWcFT",
+     "name": "search_notice",
+     "input": {
+      "query": "일반공급"
+     }
+    },
+    {
+     "id": "toolu_01X6DMeWR4CtYFA4ztnLNaxf",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    },
+    {
+     "id": "toolu_015VzGAoLZfBtjEtJ9Zb5Ejy",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1559,
+   "end_ms": 1562,
+   "call_id": "toolu_01AXkvUc1YrDEi6qKbxr6SC1",
+   "name": "search_notice",
+   "input": {
+    "query": "청년"
+   },
+   "pages": [
+    18,
+    5,
+    12,
+    23,
+    25,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 521,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2058,
+   "end_ms": 2061,
+   "call_id": "toolu_01WyueBFMZLKkuMWHqPLWcFT",
+   "name": "search_notice",
+   "input": {
+    "query": "일반공급"
+   },
+   "pages": [
+    5,
+    36,
+    26,
+    17,
+    34,
+    35
+   ],
+   "output_preview": "",
+   "output_chars": 560,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2183,
+   "end_ms": 2186,
+   "call_id": "toolu_01X6DMeWR4CtYFA4ztnLNaxf",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    27,
+    1,
+    35,
+    28,
+    2,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 527,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2510,
+   "end_ms": 2511,
+   "call_id": "toolu_015VzGAoLZfBtjEtJ9Zb5Ejy",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 31572,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2516,
+   "end_ms": 4942,
+   "ttft_ms": 613,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdo8EfNaCy64M7hdtQU",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 14378,
+    "output": 273,
+    "cache_read": 1981,
+    "cache_write": 12395,
+    "reasoning": 50
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_014csCZrSNhAhQC4VcdJGkkm",
+     "name": "read_pages",
+     "input": {
+      "from": 23,
+      "to": 26
+     }
+    },
+    {
+     "id": "toolu_01MNkfnBhSKsg3VCyM9LxVEF",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 16
+     }
+    },
+    {
+     "id": "toolu_0197JrGHfEFseXCwMdgjevSx",
+     "name": "read_pages",
+     "input": {
+      "from": 17,
+      "to": 19
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4104,
+   "end_ms": 4105,
+   "call_id": "toolu_014csCZrSNhAhQC4VcdJGkkm",
+   "name": "read_pages",
+   "input": {
+    "from": 23,
+    "to": 26
+   },
+   "pages": [
+    23,
+    24,
+    25,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 8435,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4535,
+   "end_ms": 4536,
+   "call_id": "toolu_01MNkfnBhSKsg3VCyM9LxVEF",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 16
+   },
+   "pages": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "output_preview": "",
+   "output_chars": 9900,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4941,
+   "end_ms": 4942,
+   "call_id": "toolu_0197JrGHfEFseXCwMdgjevSx",
+   "name": "read_pages",
+   "input": {
+    "from": 17,
+    "to": 19
+   },
+   "pages": [
+    17,
+    18,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 6695,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4946,
+   "end_ms": 7978,
+   "ttft_ms": 703,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdoJZXMCnjDVMw1PCFH",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 33568,
+    "output": 327,
+    "cache_read": 14376,
+    "cache_write": 19190,
+    "reasoning": 164
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_013EwkV3EkrwkssqbGtcED9z",
+     "name": "search_notice",
+     "input": {
+      "query": "39세"
+     }
+    },
+    {
+     "id": "toolu_01NTGqR6r6qMRc2sXRzt8x5f",
+     "name": "search_notice",
+     "input": {
+      "query": "1986"
+     }
+    },
+    {
+     "id": "toolu_01BqEuSuCmg6VnKRMSvwKGsj",
+     "name": "search_notice",
+     "input": {
+      "query": "병역"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7571,
+   "end_ms": 7576,
+   "call_id": "toolu_013EwkV3EkrwkssqbGtcED9z",
+   "name": "search_notice",
+   "input": {
+    "query": "39세"
+   },
+   "pages": [
+    5,
+    23,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 281,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7778,
+   "end_ms": 7781,
+   "call_id": "toolu_01NTGqR6r6qMRc2sXRzt8x5f",
+   "name": "search_notice",
+   "input": {
+    "query": "1986"
+   },
+   "pages": [
+    23,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 200,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7972,
+   "end_ms": 7977,
+   "call_id": "toolu_01BqEuSuCmg6VnKRMSvwKGsj",
+   "name": "search_notice",
+   "input": {
+    "query": "병역"
+   },
+   "pages": [],
+   "output_preview": "",
+   "output_chars": 31,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7979,
+   "end_ms": 10712,
+   "ttft_ms": 2731,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdoY4Ntgz8NJmXjNx3o",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 34501,
+    "output": 235,
+    "cache_read": 33566,
+    "cache_write": 933,
+    "reasoning": 0
+   },
+   "text": "{\"eligible\": false, \"reason\": \"일반공급 청년은 모집공고일(2026.12.10.) 기준 18세 이상 39세 이하(1986.12.11.~2008.12.10. 출생)여야 하는데, 신청자는 1986.11.20.생으로 만 40세여서 나이 요건을 충족하지 못합니다. 무주택·혼인·소득·자산 요건은 충족하지만 나이 요건 때문에 청년 계층으로는 신청할 수 없습니다.\", \"evidence_quote\": \"18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "일반공급 청년은 모집공고일(2026.12.10.) 기준 18세 이상 39세 이하(1986.12.11.~2008.12.10. 출생)여야 하는데, 신청자는 1986.11.20.생으로 만 40세여서 나이 요건을 충족하지 못합니다. 무주택·혼인·소득·자산 요건은 충족하지만 나이 요건 때문에 청년 계층으로는 신청할 수 없습니다.",
+  "evidence_quote": "18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)",
+  "evidence_page": 25
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"일반공급 청년은 모집공고일(2026.12.10.) 기준 18세 이상 39세 이하(1986.12.11.~2008.12.10. 출생)여야 하는데, 신청자는 1986.11.20.생으로 만 40세여서 나이 요건을 충족하지 못합니다. 무주택·혼인·소득·자산 요건은 충족하지만 나이 요건 때문에 청년 계층으로는 신청할 수 없습니다.\", \"evidence_quote\": \"18세 이상 39세 이하일 것 (출생일 : 1986.12.11.~2008.12.10.)\", \"evidence_page\": 25}",
+ "usage": {
+  "input": 84430,
+  "output": 1075,
+  "cache_read": 51114,
+  "cache_write": 33308,
+  "reasoning": 214
+ },
+ "cost_usd_estimate": 0.29821879999999995
+}

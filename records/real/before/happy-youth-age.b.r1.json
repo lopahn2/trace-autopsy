@@ -1,0 +1,378 @@
+{
+ "id": "real/before/happy-youth-age/b/r1",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "happy-youth-age",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-youth-age.before.r1.my3v1fb8.final",
+ "started_at": "2026-12-26T03:29:59.476Z",
+ "duration_ms": 11164,
+ "spawn_ms": 204,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 세대: 부모의 주민등록표에 함께 올라 있는 세대원\n- 본인 월평균소득: 330만원\n- 본인 총자산: 7,400만원\n- 자동차: 없음\n- 거주지: 서울특별시 중랑구\n- 일한 기간: 소득이 있는 업무에 종사한 기간 총 13년 (지금도 재직 중)\n- 청약통장: 주택청약종합저축 가입\n- 생년월일: 1986. 11. 2.\n\n이 신청자는 이 공고의 행복주택 청년 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2268,
+   "ttft_ms": 1268,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdUHjPTzmcLPFSMRJW9",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2051,
+    "output": 183,
+    "cache_read": 1191,
+    "cache_write": 858,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01SaBzdoGgHavPjfJCBUdpN3",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 계층"
+     }
+    },
+    {
+     "id": "toolu_01HFz7S5usm2HNESLkUh88Jm",
+     "name": "search_notice",
+     "input": {
+      "query": "소득이 있는 업무에 종사한 기간"
+     }
+    },
+    {
+     "id": "toolu_017NjNtBC8h75FZ2dKPPCyot",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1750,
+   "end_ms": 1753,
+   "call_id": "toolu_01SaBzdoGgHavPjfJCBUdpN3",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 계층"
+   },
+   "pages": [
+    3,
+    8,
+    4,
+    31,
+    1,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 526,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2122,
+   "end_ms": 2126,
+   "call_id": "toolu_01HFz7S5usm2HNESLkUh88Jm",
+   "name": "search_notice",
+   "input": {
+    "query": "소득이 있는 업무에 종사한 기간"
+   },
+   "pages": [
+    9,
+    23,
+    31,
+    8,
+    1,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 561,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2263,
+   "end_ms": 2268,
+   "call_id": "toolu_017NjNtBC8h75FZ2dKPPCyot",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    21,
+    1,
+    6,
+    18,
+    32,
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 544,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2270,
+   "end_ms": 4553,
+   "ttft_ms": 808,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdURTyGAd9pZatNSJNw",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 3986,
+    "output": 208,
+    "cache_read": 2049,
+    "cache_write": 1935,
+    "reasoning": 58
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01W2tvdojXDBc7JYNcBuwDds",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    },
+    {
+     "id": "toolu_01TwU5vhKuQPKMMF38Ypum4z",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4207,
+   "end_ms": 4208,
+   "call_id": "toolu_01W2tvdojXDBc7JYNcBuwDds",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 17569,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4552,
+   "end_ms": 4553,
+   "call_id": "toolu_01TwU5vhKuQPKMMF38Ypum4z",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 11417,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4556,
+   "end_ms": 8380,
+   "ttft_ms": 911,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdUbbB5Eib3TVm7nMRB",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 20687,
+    "output": 434,
+    "cache_read": 3984,
+    "cache_write": 16701,
+    "reasoning": 122
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01EQ12NK7bcjd6WP8e6f5ukf",
+     "name": "search_notice",
+     "input": {
+      "query": "39세"
+     }
+    },
+    {
+     "id": "toolu_013DZEdc7t1CS2zcyDppiy2S",
+     "name": "search_notice",
+     "input": {
+      "query": "병역"
+     }
+    },
+    {
+     "id": "toolu_01DZzXgWEAAdT92FPwYrZDJg",
+     "name": "search_notice",
+     "input": {
+      "query": "사회초년생"
+     }
+    },
+    {
+     "id": "toolu_01RyBFsuhh7rEzhdHW223XwJ",
+     "name": "read_pages",
+     "input": {
+      "from": 13,
+      "to": 13
+     }
+    },
+    {
+     "id": "toolu_011AjuevPbxPqxMLMepSFvdW",
+     "name": "read_pages",
+     "input": {
+      "from": 23,
+      "to": 23
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6944,
+   "end_ms": 6946,
+   "call_id": "toolu_01EQ12NK7bcjd6WP8e6f5ukf",
+   "name": "search_notice",
+   "input": {
+    "query": "39세"
+   },
+   "pages": [
+    1,
+    8,
+    22,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 365,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7319,
+   "end_ms": 7322,
+   "call_id": "toolu_013DZEdc7t1CS2zcyDppiy2S",
+   "name": "search_notice",
+   "input": {
+    "query": "병역"
+   },
+   "pages": [
+    9,
+    23,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 277,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7612,
+   "end_ms": 7615,
+   "call_id": "toolu_01DZzXgWEAAdT92FPwYrZDJg",
+   "name": "search_notice",
+   "input": {
+    "query": "사회초년생"
+   },
+   "pages": [
+    8,
+    1,
+    22
+   ],
+   "output_preview": "",
+   "output_chars": 288,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8083,
+   "end_ms": 8084,
+   "call_id": "toolu_01RyBFsuhh7rEzhdHW223XwJ",
+   "name": "read_pages",
+   "input": {
+    "from": 13,
+    "to": 13
+   },
+   "pages": [
+    13
+   ],
+   "output_preview": "",
+   "output_chars": 1886,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8379,
+   "end_ms": 8380,
+   "call_id": "toolu_011AjuevPbxPqxMLMepSFvdW",
+   "name": "read_pages",
+   "input": {
+    "from": 23,
+    "to": 23
+   },
+   "pages": [
+    23
+   ],
+   "output_preview": "",
+   "output_chars": 3055,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 8384,
+   "end_ms": 11160,
+   "ttft_ms": 726,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPdUsd5qghrsHv2H6k5j",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 25051,
+    "output": 317,
+    "cache_read": 20685,
+    "cache_write": 4364,
+    "reasoning": 76
+   },
+   "text": "{\"eligible\": false, \"reason\": \"신청자는 1986. 11. 2.생으로 공고일(2026.12.22.) 현재 만 40세여서, 청년 요건인 19세 이상 39세 이하(출생일 1986.12.23.~2007.12.22.)를 벗어납니다. 소득이 있는 업무에 종사한 기간도 총 13년으로 5년을 넘어 사회초년생 요건도 충족하지 못하므로, 청년 계층에 신청할 수 없습니다.\", \"evidence_quote\": \"청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)\", \"evidence_page\": 1}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "신청자는 1986. 11. 2.생으로 공고일(2026.12.22.) 현재 만 40세여서, 청년 요건인 19세 이상 39세 이하(출생일 1986.12.23.~2007.12.22.)를 벗어납니다. 소득이 있는 업무에 종사한 기간도 총 13년으로 5년을 넘어 사회초년생 요건도 충족하지 못하므로, 청년 계층에 신청할 수 없습니다.",
+  "evidence_quote": "청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)",
+  "evidence_page": 1
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"신청자는 1986. 11. 2.생으로 공고일(2026.12.22.) 현재 만 40세여서, 청년 요건인 19세 이상 39세 이하(출생일 1986.12.23.~2007.12.22.)를 벗어납니다. 소득이 있는 업무에 종사한 기간도 총 13년으로 5년을 넘어 사회초년생 요건도 충족하지 못하므로, 청년 계층에 신청할 수 없습니다.\", \"evidence_quote\": \"청년 : 19세 이상 39세 이하인 사람(출생일 1986.12.23.~2007.12.22.)\", \"evidence_page\": 1}",
+ "usage": {
+  "input": 51775,
+  "output": 1142,
+  "cache_read": 27909,
+  "cache_write": 23858,
+  "reasoning": 256
+ },
+ "cost_usd_estimate": 0.21931779999999998
+}

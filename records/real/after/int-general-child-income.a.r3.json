@@ -1,0 +1,489 @@
+{
+ "id": "real/after/int-general-child-income/a/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "int-general-child-income",
+ "twin": "a",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-general-child-income.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:16:27.272Z",
+ "duration_ms": 16379,
+ "spawn_ms": 191,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 세대: 가구원 3인: 부부(혼인 10년차)와 자녀 1명(2024. 2. 출생). 모두 같은 주민등록표에 올라 있음\n- 맞벌이 여부: 외벌이 (신청자만 근로소득이 있고 배우자는 소득 없음)\n- 주택: 세대구성원 모두 무주택\n- 세대 총자산: 2억 2,000만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,700만원\n- 거주지: 충청북도 제천시\n- 세대 월평균소득: 840만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3854,
+   "ttft_ms": 1169,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPh1nCcTYrXMxgzaLD7S",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2210,
+    "output": 453,
+    "cache_read": 2208,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01GMtneUoMmmHRAJ6eZ5ETZs",
+     "name": "search_notice",
+     "input": {
+      "query": "일반공급 소득"
+     }
+    },
+    {
+     "id": "toolu_017VRYLjCWbYxRdoPuiJ95uZ",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득 150%"
+     }
+    },
+    {
+     "id": "toolu_012exSXCyvrRunn9ZFcHhsJt",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01B8Pqa5WzKEUFXNsnvdU8hC",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01XtfAfHXG4FnPbtVMqP7ymf",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택세대구성원"
+     }
+    },
+    {
+     "id": "toolu_01H8eCpP93aXj7LGDbZda55D",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    },
+    {
+     "id": "toolu_018rYgg2CEmRQ53n2KbSgBQq",
+     "name": "search_notice",
+     "input": {
+      "query": "출생 가산"
+     }
+    },
+    {
+     "id": "toolu_01H6ku1za9tVa4AqHn128XTV",
+     "name": "search_notice",
+     "input": {
+      "query": "맞벌이"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1678,
+   "end_ms": 1680,
+   "call_id": "toolu_01GMtneUoMmmHRAJ6eZ5ETZs",
+   "name": "search_notice",
+   "input": {
+    "query": "일반공급 소득"
+   },
+   "pages": [
+    5,
+    17,
+    26,
+    36,
+    34,
+    35
+   ],
+   "output_preview": "",
+   "output_chars": 515,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2084,
+   "end_ms": 2087,
+   "call_id": "toolu_017VRYLjCWbYxRdoPuiJ95uZ",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득 150%"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    6,
+    17,
+    18
+   ],
+   "output_preview": "",
+   "output_chars": 571,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2220,
+   "end_ms": 2223,
+   "call_id": "toolu_012exSXCyvrRunn9ZFcHhsJt",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    16,
+    15,
+    19,
+    24,
+    26,
+    48
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2554,
+   "end_ms": 2557,
+   "call_id": "toolu_01B8Pqa5WzKEUFXNsnvdU8hC",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    16,
+    17,
+    51,
+    15,
+    52,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2919,
+   "end_ms": 2922,
+   "call_id": "toolu_01XtfAfHXG4FnPbtVMqP7ymf",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택세대구성원"
+   },
+   "pages": [
+    12,
+    22,
+    23,
+    25,
+    21,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 537,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3246,
+   "end_ms": 3249,
+   "call_id": "toolu_01H8eCpP93aXj7LGDbZda55D",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3613,
+   "end_ms": 3616,
+   "call_id": "toolu_018rYgg2CEmRQ53n2KbSgBQq",
+   "name": "search_notice",
+   "input": {
+    "query": "출생 가산"
+   },
+   "pages": [
+    25,
+    23,
+    24,
+    26,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 550,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3845,
+   "end_ms": 3848,
+   "call_id": "toolu_01H6ku1za9tVa4AqHn128XTV",
+   "name": "search_notice",
+   "input": {
+    "query": "맞벌이"
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 197,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3850,
+   "end_ms": 7354,
+   "ttft_ms": 798,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPh23pDaVwUa6AVbaWiB",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6618,
+    "output": 401,
+    "cache_read": 2208,
+    "cache_write": 4408,
+    "reasoning": 84
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01FqP6an6zVeQcn58K7tk7h4",
+     "name": "read_pages",
+     "input": {
+      "from": 24,
+      "to": 25
+     }
+    },
+    {
+     "id": "toolu_01NThhEq4vPMu1QDao5bZPRn",
+     "name": "read_pages",
+     "input": {
+      "from": 15,
+      "to": 18
+     }
+    },
+    {
+     "id": "toolu_01L1xvT4LZD7qtT8f1nMJE6f",
+     "name": "search_notice",
+     "input": {
+      "query": "거주 지역 제한"
+     }
+    },
+    {
+     "id": "toolu_01XXBRxZ8uwSD34FpStYtN3d",
+     "name": "search_notice",
+     "input": {
+      "query": "충청북도"
+     }
+    },
+    {
+     "id": "toolu_01RwfdkTeERpXhVs4EKUzNUj",
+     "name": "search_notice",
+     "input": {
+      "query": "제천"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5959,
+   "end_ms": 5960,
+   "call_id": "toolu_01FqP6an6zVeQcn58K7tk7h4",
+   "name": "read_pages",
+   "input": {
+    "from": 24,
+    "to": 25
+   },
+   "pages": [
+    24,
+    25
+   ],
+   "output_preview": "",
+   "output_chars": 4659,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6428,
+   "end_ms": 6429,
+   "call_id": "toolu_01NThhEq4vPMu1QDao5bZPRn",
+   "name": "read_pages",
+   "input": {
+    "from": 15,
+    "to": 18
+   },
+   "pages": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "output_preview": "",
+   "output_chars": 8914,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6814,
+   "end_ms": 6822,
+   "call_id": "toolu_01L1xvT4LZD7qtT8f1nMJE6f",
+   "name": "search_notice",
+   "input": {
+    "query": "거주 지역 제한"
+   },
+   "pages": [
+    20,
+    14,
+    35,
+    22,
+    30,
+    36
+   ],
+   "output_preview": "",
+   "output_chars": 501,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7150,
+   "end_ms": 7151,
+   "call_id": "toolu_01XXBRxZ8uwSD34FpStYtN3d",
+   "name": "search_notice",
+   "input": {
+    "query": "충청북도"
+   },
+   "pages": [
+    45,
+    1,
+    57
+   ],
+   "output_preview": "",
+   "output_chars": 285,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7344,
+   "end_ms": 7346,
+   "call_id": "toolu_01RwfdkTeERpXhVs4EKUzNUj",
+   "name": "search_notice",
+   "input": {
+    "query": "제천"
+   },
+   "pages": [
+    9,
+    33,
+    57,
+    40,
+    1,
+    28
+   ],
+   "output_preview": "",
+   "output_chars": 509,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7348,
+   "end_ms": 12597,
+   "ttft_ms": 918,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPh2JJrarUFKwojAC8Qd",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 17665,
+    "output": 491,
+    "cache_read": 6616,
+    "cache_write": 11047,
+    "reasoning": 414
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_011GXJ7MkeWijqH76LBYT4Hd",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 12
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 12596,
+   "end_ms": 12597,
+   "call_id": "toolu_011GXJ7MkeWijqH76LBYT4Hd",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 12
+   },
+   "pages": [
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 1787,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 12601,
+   "end_ms": 16372,
+   "ttft_ms": 661,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPh2gky2fxK2S4ySVnMp",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 19787,
+    "output": 436,
+    "cache_read": 17663,
+    "cache_write": 2122,
+    "reasoning": 142
+   },
+   "text": "{\"eligible\": true, \"reason\": \"2024년 2월생 자녀 1명이 '23.3.28. 이후 출산한 자녀로 인정되어 3인 가구 소득기준이 기준 중위소득 150%에서 160%(8,574,458원)로 올라가므로, 월평균소득 840만원은 기준 이하입니다. 세대 전원이 무주택이고 6세 이하 자녀를 둔 혼인 중인 사람이라 혼인 10년차여도 신혼부부 자격에 해당하며, 총자산 2억 2,000만원과 자동차 1,700만원도 기준(379,000,000원, 49,960,000원) 이하입니다.\", \"evidence_quote\": \"③ 출산자녀수 우대비율 : 2인 이상 20%p, 1인 10%p 가산\", \"evidence_page\": 24}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "2024년 2월생 자녀 1명이 '23.3.28. 이후 출산한 자녀로 인정되어 3인 가구 소득기준이 기준 중위소득 150%에서 160%(8,574,458원)로 올라가므로, 월평균소득 840만원은 기준 이하입니다. 세대 전원이 무주택이고 6세 이하 자녀를 둔 혼인 중인 사람이라 혼인 10년차여도 신혼부부 자격에 해당하며, 총자산 2억 2,000만원과 자동차 1,700만원도 기준(379,000,000원, 49,960,000원) 이하입니다.",
+  "evidence_quote": "③ 출산자녀수 우대비율 : 2인 이상 20%p, 1인 10%p 가산",
+  "evidence_page": 24
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"2024년 2월생 자녀 1명이 '23.3.28. 이후 출산한 자녀로 인정되어 3인 가구 소득기준이 기준 중위소득 150%에서 160%(8,574,458원)로 올라가므로, 월평균소득 840만원은 기준 이하입니다. 세대 전원이 무주택이고 6세 이하 자녀를 둔 혼인 중인 사람이라 혼인 10년차여도 신혼부부 자격에 해당하며, 총자산 2억 2,000만원과 자동차 1,700만원도 기준(379,000,000원, 49,960,000원) 이하입니다.\", \"evidence_quote\": \"③ 출산자녀수 우대비율 : 2인 이상 20%p, 1인 10%p 가산\", \"evidence_page\": 24}",
+ "usage": {
+  "input": 46280,
+  "output": 1781,
+  "cache_read": 28695,
+  "cache_write": 17577,
+  "reasoning": 640
+ },
+ "cost_usd_estimate": 0.182007
+}

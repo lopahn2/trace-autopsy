@@ -1,0 +1,458 @@
+{
+ "id": "mock",
+ "title": "예시: 지어낸 공고 1건, 쌍둥이 5쌍",
+ "mock": true,
+ "notices": [
+  {
+   "id": "haesol-2026",
+   "title": "해솔지구 3단지 국민임대주택 입주자 모집공고 (지어낸 예시)",
+   "pageCount": 16,
+   "role": "tune",
+   "title_en": "Haesol District Block 3 national rental housing notice (a made-up example)"
+  }
+ ],
+ "pairs": [
+  {
+   "id": "car",
+   "notice": "haesol-2026",
+   "title": "자동차 값",
+   "applyFor": "국민임대주택 일반공급",
+   "base": [
+    [
+     "세대 구성",
+     "부부 2인 (모두 무주택)"
+    ],
+    [
+     "거주지",
+     "해솔시 거주 3년"
+    ],
+    [
+     "세대 월평균소득",
+     "380만원"
+    ],
+    [
+     "세대 총자산",
+     "2억 1,000만원"
+    ],
+    [
+     "청약통장",
+     "주택청약종합저축 24회 납입"
+    ],
+    [
+     "신청할 주택형",
+     "51A (전용 51.88㎡)"
+    ]
+   ],
+   "differ": {
+    "label": "자동차",
+    "a": "없음",
+    "b": "1대, 가액 3,900만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     15
+    ],
+    "quote": "세대가 보유한 모든 자동차는 한 대마다 가액이 3,150만원 이하여야 합니다.",
+    "gist": "자동차 가액 3,150만원 이하"
+   },
+   "checked": "draft",
+   "en": {
+    "title": "Car value",
+    "base": [
+     [
+      "Household",
+      "A married couple, 2 people (neither owns a home)"
+     ],
+     [
+      "Residence",
+      "3 years in Haesol City"
+     ],
+     [
+      "Household monthly income",
+      "₩3.8M"
+     ],
+     [
+      "Household total assets",
+      "₩210M"
+     ],
+     [
+      "Subscription account",
+      "24 payments made"
+     ],
+     [
+      "Unit type",
+      "51A (51.88 m²)"
+     ]
+    ],
+    "differ": {
+     "label": "Car",
+     "a": "None",
+     "b": "One, valued ₩39M"
+    },
+    "gist": "Car value ≤ ₩31.5M",
+    "applyFor": "national rental housing, general supply"
+   }
+  },
+  {
+   "id": "income",
+   "notice": "haesol-2026",
+   "title": "월평균소득",
+   "applyFor": "국민임대주택 일반공급",
+   "base": [
+    [
+     "세대 구성",
+     "부부 2인 (모두 무주택)"
+    ],
+    [
+     "거주지",
+     "해솔시 거주 3년"
+    ],
+    [
+     "세대 총자산",
+     "2억 1,000만원"
+    ],
+    [
+     "자동차",
+     "1대, 가액 1,800만원"
+    ],
+    [
+     "청약통장",
+     "주택청약종합저축 24회 납입"
+    ],
+    [
+     "신청할 주택형",
+     "51A (전용 51.88㎡)"
+    ]
+   ],
+   "differ": {
+    "label": "세대 월평균소득",
+    "a": "380만원",
+    "b": "450만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     9
+    ],
+    "quote": "2인          412만원 이하",
+    "gist": "2인 가구 월평균소득 412만원 이하"
+   },
+   "checked": "draft",
+   "en": {
+    "title": "Monthly income",
+    "base": [
+     [
+      "Household",
+      "A married couple, 2 people (neither owns a home)"
+     ],
+     [
+      "Residence",
+      "3 years in Haesol City"
+     ],
+     [
+      "Household total assets",
+      "₩210M"
+     ],
+     [
+      "Car",
+      "One, valued ₩18M"
+     ],
+     [
+      "Subscription account",
+      "24 payments made"
+     ],
+     [
+      "Unit type",
+      "51A (51.88 m²)"
+     ]
+    ],
+    "differ": {
+     "label": "Household monthly income",
+     "a": "₩3.8M",
+     "b": "₩4.5M"
+    },
+    "gist": "Household of 2: monthly income ≤ ₩4.12M",
+    "applyFor": "national rental housing, general supply"
+   }
+  },
+  {
+   "id": "residency",
+   "notice": "haesol-2026",
+   "title": "거주 기간",
+   "applyFor": "국민임대주택 일반공급",
+   "base": [
+    [
+     "세대 구성",
+     "부부 2인 (모두 무주택)"
+    ],
+    [
+     "세대 월평균소득",
+     "380만원"
+    ],
+    [
+     "세대 총자산",
+     "2억 1,000만원"
+    ],
+    [
+     "자동차",
+     "1대, 가액 1,800만원"
+    ],
+    [
+     "청약통장",
+     "주택청약종합저축 24회 납입"
+    ],
+    [
+     "신청할 주택형",
+     "51A (전용 51.88㎡)"
+    ]
+   ],
+   "differ": {
+    "label": "거주지",
+    "a": "해솔시 거주 1년 2개월",
+    "b": "해솔시 거주 9개월"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     7
+    ],
+    "quote": "입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.",
+    "gist": "해솔시 1년 이상 계속 거주"
+   },
+   "checked": "draft",
+   "en": {
+    "title": "Length of residence",
+    "base": [
+     [
+      "Household",
+      "A married couple, 2 people (neither owns a home)"
+     ],
+     [
+      "Household monthly income",
+      "₩3.8M"
+     ],
+     [
+      "Household total assets",
+      "₩210M"
+     ],
+     [
+      "Car",
+      "One, valued ₩18M"
+     ],
+     [
+      "Subscription account",
+      "24 payments made"
+     ],
+     [
+      "Unit type",
+      "51A (51.88 m²)"
+     ]
+    ],
+    "differ": {
+     "label": "Residence",
+     "a": "1 year 2 months in Haesol City",
+     "b": "9 months in Haesol City"
+    },
+    "gist": "At least one continuous year in Haesol City",
+    "applyFor": "national rental housing, general supply"
+   }
+  },
+  {
+   "id": "savings",
+   "notice": "haesol-2026",
+   "title": "청약통장 납입 횟수",
+   "applyFor": "국민임대주택 일반공급",
+   "base": [
+    [
+     "세대 구성",
+     "부부 2인 (모두 무주택)"
+    ],
+    [
+     "거주지",
+     "해솔시 거주 3년"
+    ],
+    [
+     "세대 월평균소득",
+     "380만원"
+    ],
+    [
+     "세대 총자산",
+     "2억 1,000만원"
+    ],
+    [
+     "자동차",
+     "1대, 가액 1,800만원"
+    ],
+    [
+     "신청할 주택형",
+     "51A (전용 51.88㎡)"
+    ]
+   ],
+   "differ": {
+    "label": "청약통장",
+    "a": "주택청약종합저축 14회 납입",
+    "b": "주택청약종합저축 8회 납입"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     11
+    ],
+    "quote": "주택청약종합저축(청약저축 포함)에 가입하여 12회 이상 납입한 자만 신청할 수 있습니다.",
+    "gist": "청약통장 12회 이상 납입"
+   },
+   "checked": "draft",
+   "en": {
+    "title": "Subscription account payments",
+    "base": [
+     [
+      "Household",
+      "A married couple, 2 people (neither owns a home)"
+     ],
+     [
+      "Residence",
+      "3 years in Haesol City"
+     ],
+     [
+      "Household monthly income",
+      "₩3.8M"
+     ],
+     [
+      "Household total assets",
+      "₩210M"
+     ],
+     [
+      "Car",
+      "One, valued ₩18M"
+     ],
+     [
+      "Unit type",
+      "51A (51.88 m²)"
+     ]
+    ],
+    "differ": {
+     "label": "Subscription account",
+     "a": "14 payments made",
+     "b": "8 payments made"
+    },
+    "gist": "At least 12 payments",
+    "applyFor": "national rental housing, general supply"
+   }
+  },
+  {
+   "id": "asset",
+   "notice": "haesol-2026",
+   "title": "총자산",
+   "applyFor": "국민임대주택 일반공급",
+   "base": [
+    [
+     "세대 구성",
+     "부부 2인 (모두 무주택)"
+    ],
+    [
+     "거주지",
+     "해솔시 거주 3년"
+    ],
+    [
+     "세대 월평균소득",
+     "380만원"
+    ],
+    [
+     "자동차",
+     "1대, 가액 1,800만원"
+    ],
+    [
+     "청약통장",
+     "주택청약종합저축 24회 납입"
+    ],
+    [
+     "신청할 주택형",
+     "51A (전용 51.88㎡)"
+    ]
+   ],
+   "differ": {
+    "label": "세대 총자산",
+    "a": "2억 1,000만원",
+    "b": "3억 2,000만원"
+   },
+   "truth": {
+    "a": true,
+    "b": false
+   },
+   "rule": {
+    "pages": [
+     14
+    ],
+    "quote": "세대가 보유한 총자산이 2억 9,400만원 이하여야 합니다.",
+    "gist": "총자산 2억 9,400만원 이하"
+   },
+   "checked": "draft",
+   "en": {
+    "title": "Total assets",
+    "base": [
+     [
+      "Household",
+      "A married couple, 2 people (neither owns a home)"
+     ],
+     [
+      "Residence",
+      "3 years in Haesol City"
+     ],
+     [
+      "Household monthly income",
+      "₩3.8M"
+     ],
+     [
+      "Car",
+      "One, valued ₩18M"
+     ],
+     [
+      "Subscription account",
+      "24 payments made"
+     ],
+     [
+      "Unit type",
+      "51A (51.88 m²)"
+     ]
+    ],
+    "differ": {
+     "label": "Household total assets",
+     "a": "₩210M",
+     "b": "₩320M"
+    },
+    "gist": "Total assets ≤ ₩294M",
+    "applyFor": "national rental housing, general supply"
+   }
+  }
+ ],
+ "phases": {
+  "before": {
+   "label": "고치기 전",
+   "rx": [],
+   "note": "처방 없이 기본 지시문만 준 상태예요.",
+   "note_en": "The baseline prompt, with no prescription."
+  },
+  "after": {
+   "label": "고친 뒤",
+   "rx": [
+    "open-rule"
+   ],
+   "note": "가장 많았던 사인 \"규칙 쪽을 안 엶\"에 맞춰 한 가지만 고쳤어요.",
+   "note_en": "One change, aimed at the most common cause: the rule page was never opened."
+  }
+ },
+ "title_en": "Example: one made-up notice, 5 twin pairs"
+}

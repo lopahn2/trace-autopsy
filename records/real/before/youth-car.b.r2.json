@@ -1,0 +1,280 @@
+{
+ "id": "real/before/youth-car/b/r2",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "youth-car",
+ "twin": "b",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.youth-car.before.r2.my3w6n0v.final",
+ "started_at": "2026-12-26T04:03:28.488Z",
+ "duration_ms": 8099,
+ "spawn_ms": 207,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 미혼\n- 주택: 무주택 (본인 명의의 주택과 분양권 없음)\n- 생년월일: 1996. 5. 14.\n- 하는 일: 직장인 (재직 중, 대학 재학 아님)\n- 본인 월평균소득: 310만원\n- 본인 총자산: 9,800만원 (자동차 포함)\n- 자동차: 1대, 차량가액 4,800만원\n\n이 신청자는 이 공고의 청년 매입임대주택 3순위에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2277,
+   "ttft_ms": 1035,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg2NP4U9PD7G44SoTWk",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2008,
+    "output": 238,
+    "cache_read": 2006,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01ShdHC1eF3aJrEwf8iHydLV",
+     "name": "search_notice",
+     "input": {
+      "query": "3순위"
+     }
+    },
+    {
+     "id": "toolu_01FBLswzSGunEvHBk2d7GVzw",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01NTipLdmjQXQDwQReV1uYvz",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01FZDsABKog8Es6KHBh6wvPy",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1439,
+   "end_ms": 1441,
+   "call_id": "toolu_01ShdHC1eF3aJrEwf8iHydLV",
+   "name": "search_notice",
+   "input": {
+    "query": "3순위"
+   },
+   "pages": [
+    3,
+    4,
+    9,
+    2,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 439,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1894,
+   "end_ms": 1896,
+   "call_id": "toolu_01FBLswzSGunEvHBk2d7GVzw",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    17,
+    30,
+    19,
+    4,
+    16,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 532,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1983,
+   "end_ms": 1984,
+   "call_id": "toolu_01NTipLdmjQXQDwQReV1uYvz",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    4,
+    3,
+    16,
+    17,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 508,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2273,
+   "end_ms": 2274,
+   "call_id": "toolu_01FZDsABKog8Es6KHBh6wvPy",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 10779,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2276,
+   "end_ms": 4904,
+   "ttft_ms": 997,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg2WxFPtAZnybqVrgdF",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 11471,
+    "output": 260,
+    "cache_read": 2006,
+    "cache_write": 9463,
+    "reasoning": 72
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01VRiTkY4uPZaZZERDhhnUp5",
+     "name": "read_pages",
+     "input": {
+      "from": 16,
+      "to": 20
+     }
+    },
+    {
+     "id": "toolu_01NRzwSKTm8z9mg3ryAAVP1Y",
+     "name": "search_notice",
+     "input": {
+      "query": "차량가액"
+     }
+    },
+    {
+     "id": "toolu_0156RtMfcdfsHB46QrWkWAab",
+     "name": "search_notice",
+     "input": {
+      "query": "4,542만원"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4382,
+   "end_ms": 4383,
+   "call_id": "toolu_01VRiTkY4uPZaZZERDhhnUp5",
+   "name": "read_pages",
+   "input": {
+    "from": 16,
+    "to": 20
+   },
+   "pages": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 11655,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4708,
+   "end_ms": 4710,
+   "call_id": "toolu_01NRzwSKTm8z9mg3ryAAVP1Y",
+   "name": "search_notice",
+   "input": {
+    "query": "차량가액"
+   },
+   "pages": [
+    4,
+    16,
+    17
+   ],
+   "output_preview": "",
+   "output_chars": 285,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4894,
+   "end_ms": 4896,
+   "call_id": "toolu_0156RtMfcdfsHB46QrWkWAab",
+   "name": "search_notice",
+   "input": {
+    "query": "4,542만원"
+   },
+   "pages": [
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 117,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4899,
+   "end_ms": 8091,
+   "ttft_ms": 573,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPg2iABuCKQYoN5nPxh8",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 19164,
+    "output": 386,
+    "cache_read": 11469,
+    "cache_write": 7693,
+    "reasoning": 198
+   },
+   "text": "{\"eligible\": false, \"reason\": \"나이·미혼·무주택·소득(310만원 ≤ 4,576,036원)·총자산(9,800만원 ≤ 25,100만원) 기준은 충족합니다. 그러나 자동차는 총자산과 별도로 개별 기준도 충족해야 하는데, 차량가액 4,800만원이 3순위 상한 4,542만원을 넘어 신청할 수 없습니다.\", \"evidence_quote\": \"자동차 4,542만원 이하\", \"evidence_page\": 3}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "나이·미혼·무주택·소득(310만원 ≤ 4,576,036원)·총자산(9,800만원 ≤ 25,100만원) 기준은 충족합니다. 그러나 자동차는 총자산과 별도로 개별 기준도 충족해야 하는데, 차량가액 4,800만원이 3순위 상한 4,542만원을 넘어 신청할 수 없습니다.",
+  "evidence_quote": "자동차 4,542만원 이하",
+  "evidence_page": 3
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"나이·미혼·무주택·소득(310만원 ≤ 4,576,036원)·총자산(9,800만원 ≤ 25,100만원) 기준은 충족합니다. 그러나 자동차는 총자산과 별도로 개별 기준도 충족해야 하는데, 차량가액 4,800만원이 3순위 상한 4,542만원을 넘어 신청할 수 없습니다.\", \"evidence_quote\": \"자동차 4,542만원 이하\", \"evidence_page\": 3}",
+ "usage": {
+  "input": 32643,
+  "output": 884,
+  "cache_read": 15481,
+  "cache_write": 17156,
+  "reasoning": 270
+ },
+ "cost_usd_estimate": 0.15804819999999997
+}

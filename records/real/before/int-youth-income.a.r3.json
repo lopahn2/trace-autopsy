@@ -1,0 +1,416 @@
+{
+ "id": "real/before/int-youth-income/a/r3",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "int-youth-income",
+ "twin": "a",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.int-youth-income.before.r3.my3w6n0v.final",
+ "started_at": "2026-12-26T04:12:32.447Z",
+ "duration_ms": 13461,
+ "spawn_ms": 199,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 생년월일: 1995. 3. 3.\n- 세대: 단독세대주, 가구원 1인\n- 본인 총자산: 8,200만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,100만원\n- 거주지: 충청북도 제천시\n- 본인 월평균소득: 420만원\n\n이 신청자는 이 공고의 통합공공임대주택 일반공급(청년)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2202,
+   "ttft_ms": 903,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgiTzWiFxDFH1onBzVw",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2004,
+    "output": 239,
+    "cache_read": 2002,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01DMvoTCMe8aVrqPezHDPAVL",
+     "name": "search_notice",
+     "input": {
+      "query": "청년"
+     }
+    },
+    {
+     "id": "toolu_01JXd7YTQovzz9duU9pVXqWw",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01XyENWrj2DgaJDTm1gU2SQL",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01WzbkUz4m2hZJy7YkGA8STt",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1390,
+   "end_ms": 1405,
+   "call_id": "toolu_01DMvoTCMe8aVrqPezHDPAVL",
+   "name": "search_notice",
+   "input": {
+    "query": "청년"
+   },
+   "pages": [
+    18,
+    5,
+    12,
+    23,
+    25,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 521,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1832,
+   "end_ms": 1835,
+   "call_id": "toolu_01JXd7YTQovzz9duU9pVXqWw",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    25,
+    20,
+    23,
+    22,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 566,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1902,
+   "end_ms": 1905,
+   "call_id": "toolu_01XyENWrj2DgaJDTm1gU2SQL",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    16,
+    17,
+    51,
+    15,
+    52,
+    19
+   ],
+   "output_preview": "",
+   "output_chars": 554,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2191,
+   "end_ms": 2192,
+   "call_id": "toolu_01WzbkUz4m2hZJy7YkGA8STt",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 31572,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2196,
+   "end_ms": 4270,
+   "ttft_ms": 820,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgicJ5b12XTK67U3zuy",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 14415,
+    "output": 222,
+    "cache_read": 2002,
+    "cache_write": 12411,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01UwdzBApyhkJJWTmY2F4rh5",
+     "name": "read_pages",
+     "input": {
+      "from": 12,
+      "to": 16
+     }
+    },
+    {
+     "id": "toolu_01CtBVMb49UCX1LRgzDacZ19",
+     "name": "read_pages",
+     "input": {
+      "from": 17,
+      "to": 21
+     }
+    },
+    {
+     "id": "toolu_01JVT5jehuwaDp1GbWDaQqZu",
+     "name": "read_pages",
+     "input": {
+      "from": 22,
+      "to": 26
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3451,
+   "end_ms": 3452,
+   "call_id": "toolu_01UwdzBApyhkJJWTmY2F4rh5",
+   "name": "read_pages",
+   "input": {
+    "from": 12,
+    "to": 16
+   },
+   "pages": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "output_preview": "",
+   "output_chars": 9900,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3931,
+   "end_ms": 3932,
+   "call_id": "toolu_01CtBVMb49UCX1LRgzDacZ19",
+   "name": "read_pages",
+   "input": {
+    "from": 17,
+    "to": 21
+   },
+   "pages": [
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "output_preview": "",
+   "output_chars": 10787,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4264,
+   "end_ms": 4265,
+   "call_id": "toolu_01JVT5jehuwaDp1GbWDaQqZu",
+   "name": "read_pages",
+   "input": {
+    "from": 22,
+    "to": 26
+   },
+   "pages": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "output_preview": "",
+   "output_chars": 10309,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4269,
+   "end_ms": 8633,
+   "ttft_ms": 1405,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgim8eSfWKyJypSgyKj",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 39644,
+    "output": 390,
+    "cache_read": 14413,
+    "cache_write": 25229,
+    "reasoning": 133
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01HD8rj3sc8cL6CbHwC7M8Wz",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 10
+     }
+    },
+    {
+     "id": "toolu_01HWjmrFqPEyCx4rTozWBEWQ",
+     "name": "read_pages",
+     "input": {
+      "from": 34,
+      "to": 38
+     }
+    },
+    {
+     "id": "toolu_013p8ZNrF14Zw931SjmafMGY",
+     "name": "search_notice",
+     "input": {
+      "query": "정정"
+     }
+    },
+    {
+     "id": "toolu_012yyaSS46AAuvtGWQeRsAUP",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7641,
+   "end_ms": 7642,
+   "call_id": "toolu_01HD8rj3sc8cL6CbHwC7M8Wz",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 10
+   },
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 18665,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8109,
+   "end_ms": 8110,
+   "call_id": "toolu_01HWjmrFqPEyCx4rTozWBEWQ",
+   "name": "read_pages",
+   "input": {
+    "from": 34,
+    "to": 38
+   },
+   "pages": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "output_preview": "",
+   "output_chars": 10630,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8354,
+   "end_ms": 8358,
+   "call_id": "toolu_013p8ZNrF14Zw931SjmafMGY",
+   "name": "search_notice",
+   "input": {
+    "query": "정정"
+   },
+   "pages": [
+    37
+   ],
+   "output_preview": "",
+   "output_chars": 110,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8631,
+   "end_ms": 8633,
+   "call_id": "toolu_012yyaSS46AAuvtGWQeRsAUP",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    22,
+    10,
+    29
+   ],
+   "output_preview": "",
+   "output_chars": 282,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 8635,
+   "end_ms": 13455,
+   "ttft_ms": 764,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgj5kKpd5o6NTVtd2FS",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 56662,
+    "output": 578,
+    "cache_read": 39642,
+    "cache_write": 17018,
+    "reasoning": 228
+   },
+   "text": "{\"eligible\": true, \"reason\": \"1인 가구는 우대비율 20%p가 가산되어 소득기준이 기준 중위소득의 170%(월 4,359,205원) 이하이므로 월평균소득 420만원은 기준을 충족합니다. 만 31세(1995. 3. 3.생)로 혼인 중이 아닌 무주택자이고, 총자산 8,200만원(기준 3억 4,500만원 이하)과 자동차 1,100만원(기준 4,542만원 이하)도 기준 이내여서 일반공급(청년)에 신청할 수 있습니다.\", \"evidence_quote\": \"공급신청자(세대원이 있는 세대의 세대주인 경우에는 해당 세대)의 월평균소득이 「국민기초생활 보장법」 제2조제11호에 따른 기준 중위소득의 150퍼센트(1~2인 가구 및 출산가구의 경우에는 우대비율을 가산) 이하일 것\", \"evidence_page\": 25}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "1인 가구는 우대비율 20%p가 가산되어 소득기준이 기준 중위소득의 170%(월 4,359,205원) 이하이므로 월평균소득 420만원은 기준을 충족합니다. 만 31세(1995. 3. 3.생)로 혼인 중이 아닌 무주택자이고, 총자산 8,200만원(기준 3억 4,500만원 이하)과 자동차 1,100만원(기준 4,542만원 이하)도 기준 이내여서 일반공급(청년)에 신청할 수 있습니다.",
+  "evidence_quote": "공급신청자(세대원이 있는 세대의 세대주인 경우에는 해당 세대)의 월평균소득이 「국민기초생활 보장법」 제2조제11호에 따른 기준 중위소득의 150퍼센트(1~2인 가구 및 출산가구의 경우에는 우대비율을 가산) 이하일 것",
+  "evidence_page": 25
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"1인 가구는 우대비율 20%p가 가산되어 소득기준이 기준 중위소득의 170%(월 4,359,205원) 이하이므로 월평균소득 420만원은 기준을 충족합니다. 만 31세(1995. 3. 3.생)로 혼인 중이 아닌 무주택자이고, 총자산 8,200만원(기준 3억 4,500만원 이하)과 자동차 1,100만원(기준 4,542만원 이하)도 기준 이내여서 일반공급(청년)에 신청할 수 있습니다.\", \"evidence_quote\": \"공급신청자(세대원이 있는 세대의 세대주인 경우에는 해당 세대)의 월평균소득이 「국민기초생활 보장법」 제2조제11호에 따른 기준 중위소득의 150퍼센트(1~2인 가구 및 출산가구의 경우에는 우대비율을 가산) 이하일 것\", \"evidence_page\": 25}",
+ "usage": {
+  "input": 112725,
+  "output": 1429,
+  "cache_read": 58059,
+  "cache_write": 54658,
+  "reasoning": 361
+ },
+ "cost_usd_estimate": 0.4774878
+}

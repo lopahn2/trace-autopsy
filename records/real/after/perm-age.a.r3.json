@@ -1,0 +1,446 @@
+{
+ "id": "real/after/perm-age/a/r3",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "perm-age",
+ "twin": "a",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.perm-age.after.r3.my3w6n0l.final",
+ "started_at": "2026-12-26T04:11:34.264Z",
+ "duration_ms": 10980,
+ "spawn_ms": 175,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 세대: 단독세대주, 가구원 1인\n- 혼인: 미혼, 자녀 없음. 부양하는 형제자매 없음. 부모는 모두 대한민국 국민\n- 주택: 무주택\n- 거주지: 전북특별자치도 정읍시\n- 수급 여부: 수급자, 장애인, 국가유공자 등에 해당하지 않음\n- 세대 월평균소득: 110만원\n- 세대 총자산: 400만원\n- 자동차: 없음\n- 생년월일: 2007. 11. 3.\n\n이 신청자는 이 공고의 영구임대주택 일반공급(일반입주자)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3228,
+   "ttft_ms": 978,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgeBFatkc3JpodSVJzK",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2199,
+    "output": 391,
+    "cache_read": 2197,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01Ci7CwxuX3y9ErCD44dCadT",
+     "name": "search_notice",
+     "input": {
+      "query": "미성년자"
+     }
+    },
+    {
+     "id": "toolu_01JYvMYS3hD8cXt9c7drbXWQ",
+     "name": "search_notice",
+     "input": {
+      "query": "일반입주자"
+     }
+    },
+    {
+     "id": "toolu_01NZf8nc9vPXQtJ3ZXQBiVcz",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일"
+     }
+    },
+    {
+     "id": "toolu_01TGtUCdcbc7QDCgXkF6g4XS",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01NWwywyGcGQUbFBMXH9iJKV",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01HP5hK5xZUoHzio84xEsa1N",
+     "name": "search_notice",
+     "input": {
+      "query": "정읍시"
+     }
+    },
+    {
+     "id": "toolu_01Ntj1TAVcyCjWBaVskbRJsr",
+     "name": "search_notice",
+     "input": {
+      "query": "단독세대주"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1436,
+   "end_ms": 1438,
+   "call_id": "toolu_01Ci7CwxuX3y9ErCD44dCadT",
+   "name": "search_notice",
+   "input": {
+    "query": "미성년자"
+   },
+   "pages": [
+    2,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 198,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1948,
+   "end_ms": 1950,
+   "call_id": "toolu_01JYvMYS3hD8cXt9c7drbXWQ",
+   "name": "search_notice",
+   "input": {
+    "query": "일반입주자"
+   },
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "output_preview": "",
+   "output_chars": 287,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2024,
+   "end_ms": 2026,
+   "call_id": "toolu_01NZf8nc9vPXQtJ3ZXQBiVcz",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일"
+   },
+   "pages": [
+    11,
+    1,
+    2,
+    12,
+    3,
+    13
+   ],
+   "output_preview": "",
+   "output_chars": 555,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2359,
+   "end_ms": 2360,
+   "call_id": "toolu_01TGtUCdcbc7QDCgXkF6g4XS",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    8,
+    29,
+    4
+   ],
+   "output_preview": "",
+   "output_chars": 288,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2696,
+   "end_ms": 2697,
+   "call_id": "toolu_01NWwywyGcGQUbFBMXH9iJKV",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    29,
+    6,
+    4,
+    27,
+    5,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 550,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2984,
+   "end_ms": 2985,
+   "call_id": "toolu_01HP5hK5xZUoHzio84xEsa1N",
+   "name": "search_notice",
+   "input": {
+    "query": "정읍시"
+   },
+   "pages": [
+    1,
+    2,
+    9,
+    10,
+    14,
+    28
+   ],
+   "output_preview": "",
+   "output_chars": 524,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3221,
+   "end_ms": 3222,
+   "call_id": "toolu_01Ntj1TAVcyCjWBaVskbRJsr",
+   "name": "search_notice",
+   "input": {
+    "query": "단독세대주"
+   },
+   "pages": [],
+   "output_preview": "",
+   "output_chars": 34,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3236,
+   "end_ms": 5070,
+   "ttft_ms": 662,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgePyJp9P3wi7MV8BsM",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 5236,
+    "output": 198,
+    "cache_read": 2197,
+    "cache_write": 3037,
+    "reasoning": 48
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_019ouJbbTVtZKAmFpN2j1pTj",
+     "name": "read_pages",
+     "input": {
+      "from": 2,
+      "to": 5
+     }
+    },
+    {
+     "id": "toolu_01ALptCaZL7VAXSCFEUiqGUg",
+     "name": "read_pages",
+     "input": {
+      "from": 8,
+      "to": 8
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4777,
+   "end_ms": 4778,
+   "call_id": "toolu_019ouJbbTVtZKAmFpN2j1pTj",
+   "name": "read_pages",
+   "input": {
+    "from": 2,
+    "to": 5
+   },
+   "pages": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 10086,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5065,
+   "end_ms": 5066,
+   "call_id": "toolu_01ALptCaZL7VAXSCFEUiqGUg",
+   "name": "read_pages",
+   "input": {
+    "from": 8,
+    "to": 8
+   },
+   "pages": [
+    8
+   ],
+   "output_preview": "",
+   "output_chars": 2975,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5067,
+   "end_ms": 8717,
+   "ttft_ms": 712,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgeXqpyjCiN2iNZXc7H",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 12964,
+    "output": 394,
+    "cache_read": 5234,
+    "cache_write": 7728,
+    "reasoning": 171
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01A9PvGMjyHgi68hTY4EfFmg",
+     "name": "search_notice",
+     "input": {
+      "query": "1인 가구"
+     }
+    },
+    {
+     "id": "toolu_01T8XAfYXHpyeTm9RAHTSrY4",
+     "name": "search_notice",
+     "input": {
+      "query": "신청 불가"
+     }
+    },
+    {
+     "id": "toolu_019wmBGbTbxEhgfhbEZawDpu",
+     "name": "search_notice",
+     "input": {
+      "query": "미혼"
+     }
+    },
+    {
+     "id": "toolu_01FBhfGqNzFFPo4GkV1TMLaH",
+     "name": "search_notice",
+     "input": {
+      "query": "19세"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7804,
+   "end_ms": 7807,
+   "call_id": "toolu_01A9PvGMjyHgi68hTY4EfFmg",
+   "name": "search_notice",
+   "input": {
+    "query": "1인 가구"
+   },
+   "pages": [
+    5,
+    29,
+    8,
+    4,
+    14,
+    37
+   ],
+   "output_preview": "",
+   "output_chars": 547,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8125,
+   "end_ms": 8127,
+   "call_id": "toolu_01T8XAfYXHpyeTm9RAHTSrY4",
+   "name": "search_notice",
+   "input": {
+    "query": "신청 불가"
+   },
+   "pages": [
+    3,
+    1,
+    10,
+    11,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 522,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8475,
+   "end_ms": 8476,
+   "call_id": "toolu_019wmBGbTbxEhgfhbEZawDpu",
+   "name": "search_notice",
+   "input": {
+    "query": "미혼"
+   },
+   "pages": [
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 110,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 8713,
+   "end_ms": 8715,
+   "call_id": "toolu_01FBhfGqNzFFPo4GkV1TMLaH",
+   "name": "search_notice",
+   "input": {
+    "query": "19세"
+   },
+   "pages": [
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 111,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 8717,
+   "end_ms": 10973,
+   "ttft_ms": 2246,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgeoRha8ovU3aSywvsH",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 14808,
+    "output": 230,
+    "cache_read": 12962,
+    "cache_write": 1844,
+    "reasoning": 0
+   },
+   "text": "{\"eligible\": true, \"reason\": \"2007. 11. 3.생으로 모집공고일(2026. 12. 18.) 현재 만 19세 성년자이며, 정읍시에 거주하는 무주택자입니다. 월평균소득 110만원은 1인 가구 일반입주자 기준(70%, 2,669,354원) 이하이고, 총자산 400만원도 기준(24,500만원) 이하이며 자동차가 없어 일반입주자(차목) 요건을 충족합니다.\", \"evidence_quote\": \"「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.\", \"evidence_page\": 2}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "2007. 11. 3.생으로 모집공고일(2026. 12. 18.) 현재 만 19세 성년자이며, 정읍시에 거주하는 무주택자입니다. 월평균소득 110만원은 1인 가구 일반입주자 기준(70%, 2,669,354원) 이하이고, 총자산 400만원도 기준(24,500만원) 이하이며 자동차가 없어 일반입주자(차목) 요건을 충족합니다.",
+  "evidence_quote": "「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.",
+  "evidence_page": 2
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"2007. 11. 3.생으로 모집공고일(2026. 12. 18.) 현재 만 19세 성년자이며, 정읍시에 거주하는 무주택자입니다. 월평균소득 110만원은 1인 가구 일반입주자 기준(70%, 2,669,354원) 이하이고, 총자산 400만원도 기준(24,500만원) 이하이며 자동차가 없어 일반입주자(차목) 요건을 충족합니다.\", \"evidence_quote\": \"「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.\", \"evidence_page\": 2}",
+ "usage": {
+  "input": 35207,
+  "output": 1213,
+  "cache_read": 22590,
+  "cache_write": 12609,
+  "reasoning": 219
+ },
+ "cost_usd_estimate": 0.12968200000000002
+}

@@ -1,0 +1,383 @@
+{
+ "id": "real/before/happy-student-region/a/r3",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "happy-student-region",
+ "twin": "a",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-student-region.before.r3.my3w6n0v.final",
+ "started_at": "2026-12-26T04:05:53.072Z",
+ "duration_ms": 9563,
+ "spawn_ms": 200,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 하는 일: 4년제 대학 3학년 재학 중\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 부모와 본인의 월평균소득 합계: 610만원 (가구원 3인: 본인, 아버지, 어머니)\n- 본인 총자산: 1,900만원\n- 자동차: 없음\n- 거주지와 재학 중인 대학 소재지: 둘 다 경기도 하남시\n\n이 신청자는 이 공고의 행복주택 대학생 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2213,
+   "ttft_ms": 893,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgD2XGeAFRmLQ7jfce4",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2012,
+    "output": 224,
+    "cache_read": 2010,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_019mhbz3qbbohkhHxF1jBC37",
+     "name": "search_notice",
+     "input": {
+      "query": "대학생 계층"
+     }
+    },
+    {
+     "id": "toolu_01TBwd3Q3UVzZvD4e4pqwxzs",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_011xjuJgCMuzBqvuLqmcQK9M",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01DUe1n55h6bRPWik6mqD5ZR",
+     "name": "search_notice",
+     "input": {
+      "query": "하남시"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1362,
+   "end_ms": 1365,
+   "call_id": "toolu_019mhbz3qbbohkhHxF1jBC37",
+   "name": "search_notice",
+   "input": {
+    "query": "대학생 계층"
+   },
+   "pages": [
+    3,
+    4,
+    6,
+    31,
+    1,
+    21
+   ],
+   "output_preview": "",
+   "output_chars": 529,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1838,
+   "end_ms": 1840,
+   "call_id": "toolu_01TBwd3Q3UVzZvD4e4pqwxzs",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1901,
+   "end_ms": 1903,
+   "call_id": "toolu_011xjuJgCMuzBqvuLqmcQK9M",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2211,
+   "end_ms": 2212,
+   "call_id": "toolu_01DUe1n55h6bRPWik6mqD5ZR",
+   "name": "search_notice",
+   "input": {
+    "query": "하남시"
+   },
+   "pages": [
+    7,
+    9,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 280,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2215,
+   "end_ms": 4113,
+   "ttft_ms": 705,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgDAobPSRaF9ht1Xwm5",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 4266,
+    "output": 222,
+    "cache_read": 4264,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01UmDwLRPmBquAAnpxiftYUc",
+     "name": "read_pages",
+     "input": {
+      "from": 3,
+      "to": 7
+     }
+    },
+    {
+     "id": "toolu_01YSXa4UR9SXuwoGCxpX28Qh",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 2
+     }
+    },
+    {
+     "id": "toolu_0155unKs6xwu2Ko5dinyuaHD",
+     "name": "read_pages",
+     "input": {
+      "from": 13,
+      "to": 15
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3376,
+   "end_ms": 3377,
+   "call_id": "toolu_01UmDwLRPmBquAAnpxiftYUc",
+   "name": "read_pages",
+   "input": {
+    "from": 3,
+    "to": 7
+   },
+   "pages": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 18875,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3833,
+   "end_ms": 3834,
+   "call_id": "toolu_01YSXa4UR9SXuwoGCxpX28Qh",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 2
+   },
+   "pages": [
+    1,
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 3083,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4101,
+   "end_ms": 4102,
+   "call_id": "toolu_0155unKs6xwu2Ko5dinyuaHD",
+   "name": "read_pages",
+   "input": {
+    "from": 13,
+    "to": 15
+   },
+   "pages": [
+    13,
+    14,
+    15
+   ],
+   "output_preview": "",
+   "output_chars": 7900,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 4103,
+   "end_ms": 6625,
+   "ttft_ms": 727,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgDJyUnNi3jFz5jcGi9",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 21455,
+    "output": 281,
+    "cache_read": 4264,
+    "cache_write": 17189,
+    "reasoning": 114
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_015G8M7tsepJSgtBRrTfKxki",
+     "name": "search_notice",
+     "input": {
+      "query": "대학생"
+     }
+    },
+    {
+     "id": "toolu_01N1JNK9dfci7YCLMmdJXn7Q",
+     "name": "search_notice",
+     "input": {
+      "query": "정정"
+     }
+    },
+    {
+     "id": "toolu_017J46sKiWhxqjsYa4zjgnyS",
+     "name": "search_notice",
+     "input": {
+      "query": "신청 불가"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6090,
+   "end_ms": 6096,
+   "call_id": "toolu_015G8M7tsepJSgtBRrTfKxki",
+   "name": "search_notice",
+   "input": {
+    "query": "대학생"
+   },
+   "pages": [
+    3,
+    4,
+    6,
+    7,
+    31,
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 525,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6424,
+   "end_ms": 6427,
+   "call_id": "toolu_01N1JNK9dfci7YCLMmdJXn7Q",
+   "name": "search_notice",
+   "input": {
+    "query": "정정"
+   },
+   "pages": [
+    19,
+    17,
+    20,
+    32
+   ],
+   "output_preview": "",
+   "output_chars": 362,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6614,
+   "end_ms": 6615,
+   "call_id": "toolu_017J46sKiWhxqjsYa4zjgnyS",
+   "name": "search_notice",
+   "input": {
+    "query": "신청 불가"
+   },
+   "pages": [
+    16,
+    19,
+    14,
+    5,
+    20,
+    32
+   ],
+   "output_preview": "",
+   "output_chars": 502,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6617,
+   "end_ms": 9557,
+   "ttft_ms": 663,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgDVg9wsx8RY8dpa6Jn",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 23257,
+    "output": 327,
+    "cache_read": 21453,
+    "cache_write": 1802,
+    "reasoning": 89
+   },
+   "text": "{\"eligible\": true, \"reason\": \"대학 재학 중인 미혼 무주택자이고, 부모와 본인의 월평균소득 합계 610만원은 3인 가구 기준(100%) 8,168,429원 이하입니다. 본인 총자산 1,900만원도 10,800만원 이하이고 자동차가 없으며, 거주지와 대학 소재지인 하남시는 연접지역이라 1순위에 해당합니다.\", \"evidence_quote\": \"③ 신청자 부모와 본인의 월평균소득 합계가 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하\", \"evidence_page\": 6}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "대학 재학 중인 미혼 무주택자이고, 부모와 본인의 월평균소득 합계 610만원은 3인 가구 기준(100%) 8,168,429원 이하입니다. 본인 총자산 1,900만원도 10,800만원 이하이고 자동차가 없으며, 거주지와 대학 소재지인 하남시는 연접지역이라 1순위에 해당합니다.",
+  "evidence_quote": "③ 신청자 부모와 본인의 월평균소득 합계가 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하",
+  "evidence_page": 6
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"대학 재학 중인 미혼 무주택자이고, 부모와 본인의 월평균소득 합계 610만원은 3인 가구 기준(100%) 8,168,429원 이하입니다. 본인 총자산 1,900만원도 10,800만원 이하이고 자동차가 없으며, 거주지와 대학 소재지인 하남시는 연접지역이라 1순위에 해당합니다.\", \"evidence_quote\": \"③ 신청자 부모와 본인의 월평균소득 합계가 전년도 도시근로자 가구원수별 가구당 월평균소득의 100퍼센트 이하\", \"evidence_page\": 6}",
+ "usage": {
+  "input": 50990,
+  "output": 1054,
+  "cache_read": 31991,
+  "cache_write": 18991,
+  "reasoning": 203
+ },
+ "cost_usd_estimate": 0.1794382
+}

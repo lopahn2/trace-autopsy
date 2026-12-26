@@ -1,0 +1,508 @@
+{
+ "id": "real/after/happy-newlywed-dual-income/b/r1",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "happy-newlywed-dual-income",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-newlywed-dual-income.after.r1.my3vdd6s.final",
+ "started_at": "2026-12-26T03:40:12.027Z",
+ "duration_ms": 13432,
+ "spawn_ms": 225,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 (2023. 10. 혼인신고)\n- 주택: 부부 모두 무주택\n- 세대: 가구원 2인: 부부 (자녀 없음)\n- 맞벌이 여부: 맞벌이 (부부 모두 근로소득이 있음)\n- 세대 총자산: 2억 1,000만원 (자동차 포함)\n- 자동차: 1대, 차량가액 2,300만원\n- 거주지: 서울특별시 노원구\n- 청약통장: 본인이 주택청약종합저축 가입\n- 세대 월평균소득: 790만원\n\n이 신청자는 이 공고의 행복주택 신혼부부·한부모가족 계층(신혼부부)에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3301,
+   "ttft_ms": 1051,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeFRwk8yxotd2p8qsXW",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2226,
+    "output": 395,
+    "cache_read": 1335,
+    "cache_write": 889,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01Y6PWXERfA9Lxe3pbjU3Nkn",
+     "name": "search_notice",
+     "input": {
+      "query": "신혼부부"
+     }
+    },
+    {
+     "id": "toolu_01KTbL8L2L9yvyaNs4Y9duRF",
+     "name": "search_notice",
+     "input": {
+      "query": "맞벌이"
+     }
+    },
+    {
+     "id": "toolu_01QbyfM2kvLCr1BmXRm2pwNs",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_012CiXc2oZAvzjwXwG8MmxAe",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Xs97U5ShV6NgtD2TAFxBXw",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차가액"
+     }
+    },
+    {
+     "id": "toolu_01DTMgEVyHFeBXAfNS5WN6gj",
+     "name": "search_notice",
+     "input": {
+      "query": "청약종합저축"
+     }
+    },
+    {
+     "id": "toolu_01HjvMqbbK6WWAQUTQ9YMRJG",
+     "name": "search_notice",
+     "input": {
+      "query": "혼인 기간"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1528,
+   "end_ms": 1539,
+   "call_id": "toolu_01Y6PWXERfA9Lxe3pbjU3Nkn",
+   "name": "search_notice",
+   "input": {
+    "query": "신혼부부"
+   },
+   "pages": [
+    10,
+    11,
+    21,
+    23,
+    2,
+    4
+   ],
+   "output_preview": "",
+   "output_chars": 517,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1991,
+   "end_ms": 1993,
+   "call_id": "toolu_01KTbL8L2L9yvyaNs4Y9duRF",
+   "name": "search_notice",
+   "input": {
+    "query": "맞벌이"
+   },
+   "pages": [
+    10,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 197,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2097,
+   "end_ms": 2099,
+   "call_id": "toolu_01QbyfM2kvLCr1BmXRm2pwNs",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2433,
+   "end_ms": 2434,
+   "call_id": "toolu_012CiXc2oZAvzjwXwG8MmxAe",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2766,
+   "end_ms": 2768,
+   "call_id": "toolu_01Xs97U5ShV6NgtD2TAFxBXw",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차가액"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    31
+   ],
+   "output_preview": "",
+   "output_chars": 549,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3103,
+   "end_ms": 3104,
+   "call_id": "toolu_01DTMgEVyHFeBXAfNS5WN6gj",
+   "name": "search_notice",
+   "input": {
+    "query": "청약종합저축"
+   },
+   "pages": [
+    2,
+    23,
+    24,
+    31,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 573,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3295,
+   "end_ms": 3300,
+   "call_id": "toolu_01HjvMqbbK6WWAQUTQ9YMRJG",
+   "name": "search_notice",
+   "input": {
+    "query": "혼인 기간"
+   },
+   "pages": [
+    23,
+    31,
+    2,
+    10,
+    5,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 545,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3309,
+   "end_ms": 6622,
+   "ttft_ms": 727,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeFerste4MNJbQiswJY",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6361,
+    "output": 394,
+    "cache_read": 2224,
+    "cache_write": 4135,
+    "reasoning": 71
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01XXTggCBXqBJAo2jCKpgqQo",
+     "name": "read_pages",
+     "input": {
+      "from": 10,
+      "to": 11
+     }
+    },
+    {
+     "id": "toolu_01AxCp8Mce12b9pzBhf9EQaJ",
+     "name": "read_pages",
+     "input": {
+      "from": 2,
+      "to": 2
+     }
+    },
+    {
+     "id": "toolu_0162TLapQQWo8ugqiTbmJsYB",
+     "name": "search_notice",
+     "input": {
+      "query": "가구원수별 월평균소득 2인"
+     }
+    },
+    {
+     "id": "toolu_01NJ8RgqiXQTggzvEmxunQQQ",
+     "name": "search_notice",
+     "input": {
+      "query": "노원구"
+     }
+    },
+    {
+     "id": "toolu_018bHBEXxTW7dMvheyGovz7g",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5227,
+   "end_ms": 5228,
+   "call_id": "toolu_01XXTggCBXqBJAo2jCKpgqQo",
+   "name": "read_pages",
+   "input": {
+    "from": 10,
+    "to": 11
+   },
+   "pages": [
+    10,
+    11
+   ],
+   "output_preview": "",
+   "output_chars": 5272,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5782,
+   "end_ms": 5783,
+   "call_id": "toolu_01AxCp8Mce12b9pzBhf9EQaJ",
+   "name": "read_pages",
+   "input": {
+    "from": 2,
+    "to": 2
+   },
+   "pages": [
+    2
+   ],
+   "output_preview": "",
+   "output_chars": 1379,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6037,
+   "end_ms": 6039,
+   "call_id": "toolu_0162TLapQQWo8ugqiTbmJsYB",
+   "name": "search_notice",
+   "input": {
+    "query": "가구원수별 월평균소득 2인"
+   },
+   "pages": [
+    10,
+    8,
+    6,
+    12,
+    31,
+    11
+   ],
+   "output_preview": "",
+   "output_chars": 569,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6370,
+   "end_ms": 6372,
+   "call_id": "toolu_01NJ8RgqiXQTggzvEmxunQQQ",
+   "name": "search_notice",
+   "input": {
+    "query": "노원구"
+   },
+   "pages": [
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 111,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6617,
+   "end_ms": 6619,
+   "call_id": "toolu_018bHBEXxTW7dMvheyGovz7g",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6621,
+   "end_ms": 11298,
+   "ttft_ms": 759,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeFu3R6bFJVZdcQkGgy",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 12312,
+    "output": 552,
+    "cache_read": 6359,
+    "cache_write": 5951,
+    "reasoning": 367
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_0193whRdkVw8fy8eaB6ztnqz",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 1
+     }
+    },
+    {
+     "id": "toolu_01NBfMAvbR8qALmwZ9K59r3R",
+     "name": "search_notice",
+     "input": {
+      "query": "완화"
+     }
+    },
+    {
+     "id": "toolu_01WC8k9io9FwCSLRAKtnbvQd",
+     "name": "search_notice",
+     "input": {
+      "query": "소득기준"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 10780,
+   "end_ms": 10781,
+   "call_id": "toolu_0193whRdkVw8fy8eaB6ztnqz",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 1
+   },
+   "pages": [
+    1
+   ],
+   "output_preview": "",
+   "output_chars": 1702,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 11053,
+   "end_ms": 11058,
+   "call_id": "toolu_01NBfMAvbR8qALmwZ9K59r3R",
+   "name": "search_notice",
+   "input": {
+    "query": "완화"
+   },
+   "pages": [],
+   "output_preview": "",
+   "output_chars": 31,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 11290,
+   "end_ms": 11292,
+   "call_id": "toolu_01WC8k9io9FwCSLRAKtnbvQd",
+   "name": "search_notice",
+   "input": {
+    "query": "소득기준"
+   },
+   "pages": [
+    7,
+    31,
+    5,
+    6,
+    8,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 556,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 11295,
+   "end_ms": 13424,
+   "ttft_ms": 2127,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPeGF2hRRkuDUHM8U2a4",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 15153,
+    "output": 224,
+    "cache_read": 12310,
+    "cache_write": 2841,
+    "reasoning": 0
+   },
+   "text": "{\"eligible\": false, \"reason\": \"맞벌이 2인 가구의 월평균소득 기준은 130%인 7,626,151원 이하인데, 신청자 세대의 월평균소득은 790만원으로 이를 초과합니다. 혼인기간·무주택·총자산·자동차·청약통장 요건은 충족하지만 소득 요건을 충족하지 못해 신청할 수 없습니다.\", \"evidence_quote\": \"※ 단, 가구원 수가 2인인 경우에는 110퍼센트, 맞벌이 2인 가구의 경우 130퍼센트 이하일 것\", \"evidence_page\": 10}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "맞벌이 2인 가구의 월평균소득 기준은 130%인 7,626,151원 이하인데, 신청자 세대의 월평균소득은 790만원으로 이를 초과합니다. 혼인기간·무주택·총자산·자동차·청약통장 요건은 충족하지만 소득 요건을 충족하지 못해 신청할 수 없습니다.",
+  "evidence_quote": "※ 단, 가구원 수가 2인인 경우에는 110퍼센트, 맞벌이 2인 가구의 경우 130퍼센트 이하일 것",
+  "evidence_page": 10
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"맞벌이 2인 가구의 월평균소득 기준은 130%인 7,626,151원 이하인데, 신청자 세대의 월평균소득은 790만원으로 이를 초과합니다. 혼인기간·무주택·총자산·자동차·청약통장 요건은 충족하지만 소득 요건을 충족하지 못해 신청할 수 없습니다.\", \"evidence_quote\": \"※ 단, 가구원 수가 2인인 경우에는 110퍼센트, 맞벌이 2인 가구의 경우 130퍼센트 이하일 것\", \"evidence_page\": 10}",
+ "usage": {
+  "input": 36052,
+  "output": 1565,
+  "cache_read": 22228,
+  "cache_write": 13816,
+  "reasoning": 438
+ },
+ "cost_usd_estimate": 0.1463056
+}

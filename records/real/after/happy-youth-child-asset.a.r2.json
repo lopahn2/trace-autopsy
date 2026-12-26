@@ -1,0 +1,366 @@
+{
+ "id": "real/after/happy-youth-child-asset/a/r2",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "happy-youth-child-asset",
+ "twin": "a",
+ "repeat": 2,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-youth-child-asset.after.r2.my3w6n0l.final",
+ "started_at": "2026-12-26T04:07:08.410Z",
+ "duration_ms": 12332,
+ "spawn_ms": 227,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 생년월일: 1993. 8. 2.\n- 세대: 세대주. 가구원 2인: 본인과 자녀 1명(2024. 9. 출생, 같은 주민등록표에 올라 있음)\n- 세대 월평균소득: 380만원\n- 자동차: 1대, 차량가액 1,200만원\n- 거주지: 서울특별시 중랑구\n- 하는 일: 직장인 (재직 중)\n- 청약통장: 주택청약종합저축 가입\n- 세대 총자산: 2억 6,500만원 (자동차 포함)\n\n이 신청자는 이 공고의 행복주택 청년 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 3672,
+   "ttft_ms": 979,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgJak9cFaDyGSXeDqkE",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2223,
+    "output": 445,
+    "cache_read": 2221,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01FzSr7bF2SphD9yWpSLznEk",
+     "name": "search_notice",
+     "input": {
+      "query": "청년 계층"
+     }
+    },
+    {
+     "id": "toolu_01QqfSD5j34ELQZKjKFD2rmw",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01LXk22D6KMy1fajs3VXxzX5",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Q7ST2E556q8zwj1JnuMzz3",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01AFUh8LjoHBRZNHPpQmcwJQ",
+     "name": "search_notice",
+     "input": {
+      "query": "모집공고일 현재"
+     }
+    },
+    {
+     "id": "toolu_01X3MBxfWCJaYDfGM4iQfLAP",
+     "name": "search_notice",
+     "input": {
+      "query": "한부모"
+     }
+    },
+    {
+     "id": "toolu_01DbSqujL9zwvJJbuzYY34f5",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    },
+    {
+     "id": "toolu_013ZR7C1hdbz2kxiTtC6RWSV",
+     "name": "search_notice",
+     "input": {
+      "query": "청약통장"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1469,
+   "end_ms": 1471,
+   "call_id": "toolu_01FzSr7bF2SphD9yWpSLznEk",
+   "name": "search_notice",
+   "input": {
+    "query": "청년 계층"
+   },
+   "pages": [
+    3,
+    8,
+    4,
+    31,
+    1,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 526,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1907,
+   "end_ms": 1908,
+   "call_id": "toolu_01QqfSD5j34ELQZKjKFD2rmw",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2078,
+   "end_ms": 2080,
+   "call_id": "toolu_01LXk22D6KMy1fajs3VXxzX5",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2413,
+   "end_ms": 2415,
+   "call_id": "toolu_01Q7ST2E556q8zwj1JnuMzz3",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    27,
+    29,
+    30,
+    6,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2782,
+   "end_ms": 2784,
+   "call_id": "toolu_01AFUh8LjoHBRZNHPpQmcwJQ",
+   "name": "search_notice",
+   "input": {
+    "query": "모집공고일 현재"
+   },
+   "pages": [
+    21,
+    1,
+    6,
+    32,
+    22,
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 542,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3131,
+   "end_ms": 3133,
+   "call_id": "toolu_01X3MBxfWCJaYDfGM4iQfLAP",
+   "name": "search_notice",
+   "input": {
+    "query": "한부모"
+   },
+   "pages": [
+    10,
+    2,
+    4,
+    21,
+    11,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 500,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3469,
+   "end_ms": 3470,
+   "call_id": "toolu_01DbSqujL9zwvJJbuzYY34f5",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3664,
+   "end_ms": 3668,
+   "call_id": "toolu_013ZR7C1hdbz2kxiTtC6RWSV",
+   "name": "search_notice",
+   "input": {
+    "query": "청약통장"
+   },
+   "pages": [
+    9,
+    12
+   ],
+   "output_preview": "",
+   "output_chars": 199,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3671,
+   "end_ms": 5165,
+   "ttft_ms": 789,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgJqBobWS2XgJVs5MD8",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 6904,
+    "output": 149,
+    "cache_read": 2221,
+    "cache_write": 4681,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01EwhDdjS4YTJXJCrD3NjB5N",
+     "name": "read_pages",
+     "input": {
+      "from": 8,
+      "to": 9
+     }
+    },
+    {
+     "id": "toolu_01Nd96RCXD8mo72FBTjfM4ci",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 3
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 4844,
+   "end_ms": 4845,
+   "call_id": "toolu_01EwhDdjS4YTJXJCrD3NjB5N",
+   "name": "read_pages",
+   "input": {
+    "from": 8,
+    "to": 9
+   },
+   "pages": [
+    8,
+    9
+   ],
+   "output_preview": "",
+   "output_chars": 4708,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5160,
+   "end_ms": 5161,
+   "call_id": "toolu_01Nd96RCXD8mo72FBTjfM4ci",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 3
+   },
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 13593,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5163,
+   "end_ms": 12325,
+   "ttft_ms": 740,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPgJwZ37ZiF7rSv3Ujqo",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 15161,
+    "output": 830,
+    "cache_read": 6902,
+    "cache_write": 8257,
+    "reasoning": 575
+   },
+   "text": "{\"eligible\": true, \"reason\": \"만 33세의 혼인 중이 아닌 무주택 세대주로, 서울 중랑구에 거주해 1순위이고 주택청약종합저축에도 가입되어 있습니다. 2023.3.28 이후 출생한 자녀 1명이 있어 2인 가구 가산 기준(소득 120% 7,039,524원, 총자산 2억 7,600만원, 자동차 4,996만원 이하)이 적용되며, 월소득 380만원, 총자산 2억 6,500만원, 자동차 1,200만원이 모두 기준 이내입니다.\", \"evidence_quote\": \"1인         120%    276,000,000원    49,960,000원\", \"evidence_page\": 8}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "만 33세의 혼인 중이 아닌 무주택 세대주로, 서울 중랑구에 거주해 1순위이고 주택청약종합저축에도 가입되어 있습니다. 2023.3.28 이후 출생한 자녀 1명이 있어 2인 가구 가산 기준(소득 120% 7,039,524원, 총자산 2억 7,600만원, 자동차 4,996만원 이하)이 적용되며, 월소득 380만원, 총자산 2억 6,500만원, 자동차 1,200만원이 모두 기준 이내입니다.",
+  "evidence_quote": "1인         120%    276,000,000원    49,960,000원",
+  "evidence_page": 8
+ },
+ "answer_raw": "{\"eligible\": true, \"reason\": \"만 33세의 혼인 중이 아닌 무주택 세대주로, 서울 중랑구에 거주해 1순위이고 주택청약종합저축에도 가입되어 있습니다. 2023.3.28 이후 출생한 자녀 1명이 있어 2인 가구 가산 기준(소득 120% 7,039,524원, 총자산 2억 7,600만원, 자동차 4,996만원 이하)이 적용되며, 월소득 380만원, 총자산 2억 6,500만원, 자동차 1,200만원이 모두 기준 이내입니다.\", \"evidence_quote\": \"1인         120%    276,000,000원    49,960,000원\", \"evidence_page\": 8}",
+ "usage": {
+  "input": 24288,
+  "output": 1424,
+  "cache_read": 11344,
+  "cache_write": 12938,
+  "reasoning": 575
+ },
+ "cost_usd_estimate": 0.1342768
+}

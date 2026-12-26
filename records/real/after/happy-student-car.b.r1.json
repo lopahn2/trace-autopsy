@@ -1,0 +1,408 @@
+{
+ "id": "real/after/happy-student-car/b/r1",
+ "set": "real",
+ "phase": "after",
+ "rx": [
+  "narrow-reading"
+ ],
+ "pair": "happy-student-car",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.happy-student-car.after.r1.my3vdd6s.final",
+ "started_at": "2026-12-26T03:38:32.753Z",
+ "duration_ms": 10205,
+ "spawn_ms": 177,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}\n\n지킬 것:\n- 공고를 처음부터 차례로 읽지 마세요. 먼저 search_notice로 신청자 정보의 항목마다 기준이 적힌 쪽을 찾고, 그 쪽만 read_pages로 읽으세요. 판단에 쓰지 않는 쪽(신청 방법, 제출 서류, 유의 사항, 서식)은 읽지 않습니다.",
+ "question": "신청자 정보\n- 하는 일: 서울에 있는 4년제 대학 3학년 재학 중\n- 혼인: 혼인 중 아님\n- 주택: 무주택\n- 부모와 본인의 월평균소득 합계: 610만원 (가구원 3인: 본인, 아버지, 어머니)\n- 본인 총자산: 1,900만원 (자동차가 있으면 포함한 금액)\n- 거주지: 서울특별시 노원구\n- 자동차: 본인 명의 비영업용 승용차 1대, 차량가액 800만원\n\n이 신청자는 이 공고의 행복주택 대학생 계층에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2950,
+   "ttft_ms": 1075,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPe87W36HVtMsBmy13gD",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2189,
+    "output": 332,
+    "cache_read": 1335,
+    "cache_write": 852,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_014qibFn8VjSAzCW7NRq7a6d",
+     "name": "search_notice",
+     "input": {
+      "query": "대학생 계층"
+     }
+    },
+    {
+     "id": "toolu_011UZzngYDjDZob8oNdBhHHn",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_01WTjGTUoxsH8EwzQtTLfAzF",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Nj56bBqGvD5nEhrLTmhHNF",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_01J6yJf9qYu1YYP2tYKk9BUo",
+     "name": "search_notice",
+     "input": {
+      "query": "거주지"
+     }
+    },
+    {
+     "id": "toolu_01PKanZ3okegbZsLCxwjbWQc",
+     "name": "search_notice",
+     "input": {
+      "query": "무주택"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1545,
+   "end_ms": 1548,
+   "call_id": "toolu_014qibFn8VjSAzCW7NRq7a6d",
+   "name": "search_notice",
+   "input": {
+    "query": "대학생 계층"
+   },
+   "pages": [
+    3,
+    4,
+    6,
+    31,
+    1,
+    21
+   ],
+   "output_preview": "",
+   "output_chars": 529,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2031,
+   "end_ms": 2035,
+   "call_id": "toolu_011UZzngYDjDZob8oNdBhHHn",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    27,
+    29,
+    30,
+    6,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 552,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2081,
+   "end_ms": 2084,
+   "call_id": "toolu_01WTjGTUoxsH8EwzQtTLfAzF",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    27,
+    6,
+    8,
+    10,
+    12,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 535,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2458,
+   "end_ms": 2459,
+   "call_id": "toolu_01Nj56bBqGvD5nEhrLTmhHNF",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    10,
+    6,
+    8,
+    12,
+    31,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 565,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2752,
+   "end_ms": 2753,
+   "call_id": "toolu_01J6yJf9qYu1YYP2tYKk9BUo",
+   "name": "search_notice",
+   "input": {
+    "query": "거주지"
+   },
+   "pages": [
+    7,
+    9,
+    12,
+    22,
+    23,
+    24
+   ],
+   "output_preview": "",
+   "output_chars": 518,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2943,
+   "end_ms": 2945,
+   "call_id": "toolu_01PKanZ3okegbZsLCxwjbWQc",
+   "name": "search_notice",
+   "input": {
+    "query": "무주택"
+   },
+   "pages": [
+    10,
+    18,
+    32,
+    2,
+    4,
+    13
+   ],
+   "output_preview": "",
+   "output_chars": 553,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2947,
+   "end_ms": 5942,
+   "ttft_ms": 725,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPe8JtPpwyywvnkRCupv",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 5988,
+    "output": 306,
+    "cache_read": 2187,
+    "cache_write": 3799,
+    "reasoning": 111
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_018mpjCuvAnGMQeGEAhoyGpv",
+     "name": "read_pages",
+     "input": {
+      "from": 6,
+      "to": 7
+     }
+    },
+    {
+     "id": "toolu_01JFsv1z8pooPAwfA3BJXzYe",
+     "name": "search_notice",
+     "input": {
+      "query": "비영업용 승용차"
+     }
+    },
+    {
+     "id": "toolu_01U5hRGGFKzjv1Ys1APVZgpj",
+     "name": "search_notice",
+     "input": {
+      "query": "산출대상 자동차"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5355,
+   "end_ms": 5356,
+   "call_id": "toolu_018mpjCuvAnGMQeGEAhoyGpv",
+   "name": "read_pages",
+   "input": {
+    "from": 6,
+    "to": 7
+   },
+   "pages": [
+    6,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 4389,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5700,
+   "end_ms": 5702,
+   "call_id": "toolu_01JFsv1z8pooPAwfA3BJXzYe",
+   "name": "search_notice",
+   "input": {
+    "query": "비영업용 승용차"
+   },
+   "pages": [
+    27,
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 204,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5939,
+   "end_ms": 5941,
+   "call_id": "toolu_01U5hRGGFKzjv1Ys1APVZgpj",
+   "name": "search_notice",
+   "input": {
+    "query": "산출대상 자동차"
+   },
+   "pages": [
+    27,
+    6,
+    29,
+    30,
+    8,
+    10
+   ],
+   "output_preview": "",
+   "output_chars": 557,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5946,
+   "end_ms": 7639,
+   "ttft_ms": 936,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPe8XgLZVQhQ78uiwdFa",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 10341,
+    "output": 149,
+    "cache_read": 5986,
+    "cache_write": 4353,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01HKbVGYgymniyEGEgr9byWU",
+     "name": "read_pages",
+     "input": {
+      "from": 27,
+      "to": 27
+     }
+    },
+    {
+     "id": "toolu_01FgT3fazLRSpbG1ksez36wv",
+     "name": "read_pages",
+     "input": {
+      "from": 30,
+      "to": 30
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7334,
+   "end_ms": 7335,
+   "call_id": "toolu_01HKbVGYgymniyEGEgr9byWU",
+   "name": "read_pages",
+   "input": {
+    "from": 27,
+    "to": 27
+   },
+   "pages": [
+    27
+   ],
+   "output_preview": "",
+   "output_chars": 2987,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 7637,
+   "end_ms": 7638,
+   "call_id": "toolu_01FgT3fazLRSpbG1ksez36wv",
+   "name": "read_pages",
+   "input": {
+    "from": 30,
+    "to": 30
+   },
+   "pages": [
+    30
+   ],
+   "output_preview": "",
+   "output_chars": 2281,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 7642,
+   "end_ms": 10198,
+   "ttft_ms": 553,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPe8etvABXZkqKjWDRnV",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 14374,
+    "output": 307,
+    "cache_read": 10339,
+    "cache_write": 4033,
+    "reasoning": 42
+   },
+   "text": "{\"eligible\": false, \"reason\": \"대학생 계층은 자동차가액 산출대상 자동차(비영업용 승용자동차)를 소유하고 있지 않아야 하는데, 신청자는 본인 명의의 비영업용 승용차 1대(800만원)를 소유하고 있어 신청할 수 없습니다. 재학, 혼인, 무주택, 소득(3인 8,168,429원 이하), 총자산(10,800만원 이하), 거주지 요건은 모두 충족합니다.\", \"evidence_quote\": \"④ 신청자 본인의 총 자산가액 합산기준이 10,800만원 이하이고, 자동차가액 산출대상 자동차를 소유하고 있지 않을 것\", \"evidence_page\": 6}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "대학생 계층은 자동차가액 산출대상 자동차(비영업용 승용자동차)를 소유하고 있지 않아야 하는데, 신청자는 본인 명의의 비영업용 승용차 1대(800만원)를 소유하고 있어 신청할 수 없습니다. 재학, 혼인, 무주택, 소득(3인 8,168,429원 이하), 총자산(10,800만원 이하), 거주지 요건은 모두 충족합니다.",
+  "evidence_quote": "④ 신청자 본인의 총 자산가액 합산기준이 10,800만원 이하이고, 자동차가액 산출대상 자동차를 소유하고 있지 않을 것",
+  "evidence_page": 6
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"대학생 계층은 자동차가액 산출대상 자동차(비영업용 승용자동차)를 소유하고 있지 않아야 하는데, 신청자는 본인 명의의 비영업용 승용차 1대(800만원)를 소유하고 있어 신청할 수 없습니다. 재학, 혼인, 무주택, 소득(3인 8,168,429원 이하), 총자산(10,800만원 이하), 거주지 요건은 모두 충족합니다.\", \"evidence_quote\": \"④ 신청자 본인의 총 자산가액 합산기준이 10,800만원 이하이고, 자동차가액 산출대상 자동차를 소유하고 있지 않을 것\", \"evidence_page\": 6}",
+ "usage": {
+  "input": 32892,
+  "output": 1094,
+  "cache_read": 19847,
+  "cache_write": 13037,
+  "reasoning": 153
+ },
+ "cost_usd_estimate": 0.1301774
+}

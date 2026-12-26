@@ -1,0 +1,321 @@
+{
+ "id": "real/before/youth-income/b/r3",
+ "set": "real",
+ "phase": "before",
+ "rx": [],
+ "pair": "youth-income",
+ "twin": "b",
+ "repeat": 3,
+ "driver": "claude",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "conversation_id": "real.youth-income.before.r3.my3w6n0v.final",
+ "started_at": "2026-12-26T04:02:25.405Z",
+ "duration_ms": 10868,
+ "spawn_ms": 154,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 혼인: 미혼\n- 주택: 무주택 (본인 명의의 주택과 분양권 없음)\n- 생년월일: 1996. 5. 14.\n- 하는 일: 직장인 (재직 중, 대학 재학 아님)\n- 본인 총자산: 9,800만원 (자동차 포함)\n- 자동차: 1대, 차량가액 1,500만원\n- 본인 월평균소득: 480만원\n\n이 신청자는 이 공고의 청년 매입임대주택 3순위에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 2814,
+   "ttft_ms": 1374,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPfwibM5hDht9aFui3QG",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 2008,
+    "output": 294,
+    "cache_read": 2006,
+    "cache_write": 0,
+    "reasoning": 0
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01JvKuhyE6f6pEp1QLPKq7iP",
+     "name": "search_notice",
+     "input": {
+      "query": "3순위"
+     }
+    },
+    {
+     "id": "toolu_01AAWtj76AzD1vq74dRzPANy",
+     "name": "search_notice",
+     "input": {
+      "query": "총자산"
+     }
+    },
+    {
+     "id": "toolu_01Kb48doBiafeFx1tWW7KviB",
+     "name": "search_notice",
+     "input": {
+      "query": "자동차"
+     }
+    },
+    {
+     "id": "toolu_0176iwyxYu93jUKQPLaiyqq1",
+     "name": "search_notice",
+     "input": {
+      "query": "월평균소득"
+     }
+    },
+    {
+     "id": "toolu_015zFW3T9rpSdgBR3f2PgAHs",
+     "name": "read_pages",
+     "input": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1745,
+   "end_ms": 1756,
+   "call_id": "toolu_01JvKuhyE6f6pEp1QLPKq7iP",
+   "name": "search_notice",
+   "input": {
+    "query": "3순위"
+   },
+   "pages": [
+    3,
+    4,
+    9,
+    2,
+    7
+   ],
+   "output_preview": "",
+   "output_chars": 439,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2065,
+   "end_ms": 2068,
+   "call_id": "toolu_01AAWtj76AzD1vq74dRzPANy",
+   "name": "search_notice",
+   "input": {
+    "query": "총자산"
+   },
+   "pages": [
+    4,
+    3,
+    16,
+    17,
+    19,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 508,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2254,
+   "end_ms": 2257,
+   "call_id": "toolu_01Kb48doBiafeFx1tWW7KviB",
+   "name": "search_notice",
+   "input": {
+    "query": "자동차"
+   },
+   "pages": [
+    17,
+    30,
+    19,
+    4,
+    16,
+    20
+   ],
+   "output_preview": "",
+   "output_chars": 532,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2523,
+   "end_ms": 2524,
+   "call_id": "toolu_0176iwyxYu93jUKQPLaiyqq1",
+   "name": "search_notice",
+   "input": {
+    "query": "월평균소득"
+   },
+   "pages": [
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 115,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 2810,
+   "end_ms": 2811,
+   "call_id": "toolu_015zFW3T9rpSdgBR3f2PgAHs",
+   "name": "read_pages",
+   "input": {
+    "from": 1,
+    "to": 5
+   },
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "output_preview": "",
+   "output_chars": 10779,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 2814,
+   "end_ms": 6458,
+   "ttft_ms": 822,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPfwuXR9BKHSxicggH7G",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 11675,
+    "output": 397,
+    "cache_read": 2006,
+    "cache_write": 9667,
+    "reasoning": 156
+   },
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01PaBABWqtbPNWcUkEQqB4Qq",
+     "name": "search_notice",
+     "input": {
+      "query": "소득기준"
+     }
+    },
+    {
+     "id": "toolu_01RGAG4QiFZoHAokdp5rSX37",
+     "name": "search_notice",
+     "input": {
+      "query": "완화"
+     }
+    },
+    {
+     "id": "toolu_01FqExmuDDEWcb32RLjN61QH",
+     "name": "search_notice",
+     "input": {
+      "query": "4,576,036"
+     }
+    },
+    {
+     "id": "toolu_016RGquTQz7Mi1wvzTdhvHdF",
+     "name": "read_pages",
+     "input": {
+      "from": 16,
+      "to": 18
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5448,
+   "end_ms": 5451,
+   "call_id": "toolu_01PaBABWqtbPNWcUkEQqB4Qq",
+   "name": "search_notice",
+   "input": {
+    "query": "소득기준"
+   },
+   "pages": [
+    4,
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 198,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5736,
+   "end_ms": 5738,
+   "call_id": "toolu_01RGAG4QiFZoHAokdp5rSX37",
+   "name": "search_notice",
+   "input": {
+    "query": "완화"
+   },
+   "pages": [],
+   "output_preview": "",
+   "output_chars": 31,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6101,
+   "end_ms": 6102,
+   "call_id": "toolu_01FqExmuDDEWcb32RLjN61QH",
+   "name": "search_notice",
+   "input": {
+    "query": "4,576,036"
+   },
+   "pages": [
+    3
+   ],
+   "output_preview": "",
+   "output_chars": 117,
+   "is_error": false
+  },
+  {
+   "kind": "tool",
+   "start_ms": 6458,
+   "end_ms": 6459,
+   "call_id": "toolu_016RGquTQz7Mi1wvzTdhvHdF",
+   "name": "read_pages",
+   "input": {
+    "from": 16,
+    "to": 18
+   },
+   "pages": [
+    16,
+    17,
+    18
+   ],
+   "output_preview": "",
+   "output_chars": 7619,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 6462,
+   "end_ms": 10857,
+   "ttft_ms": 750,
+   "model": "claude-opus-5-6",
+   "response_id": "msg_011CiPfxB4ZJquspPpY1rraa",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 17280,
+    "output": 500,
+    "cache_read": 11673,
+    "cache_write": 5605,
+    "reasoning": 274
+   },
+   "text": "{\"eligible\": false, \"reason\": \"3순위는 본인 월평균소득이 전년도 도시근로자 1인 가구 월평균소득의 100%(4,576,036원, 1인 가구 20%p 가산이 이미 반영된 금액) 이하여야 하는데, 신청자는 480만원으로 이를 초과합니다. 나이·무주택·미혼 요건과 총자산(25,100만원 이하)·자동차(4,542만원 이하) 기준은 충족하지만 소득기준 때문에 신청할 수 없습니다.\", \"evidence_quote\": \"- (1인) 4,576,036원\", \"evidence_page\": 3}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": false,
+  "reason": "3순위는 본인 월평균소득이 전년도 도시근로자 1인 가구 월평균소득의 100%(4,576,036원, 1인 가구 20%p 가산이 이미 반영된 금액) 이하여야 하는데, 신청자는 480만원으로 이를 초과합니다. 나이·무주택·미혼 요건과 총자산(25,100만원 이하)·자동차(4,542만원 이하) 기준은 충족하지만 소득기준 때문에 신청할 수 없습니다.",
+  "evidence_quote": "- (1인) 4,576,036원",
+  "evidence_page": 3
+ },
+ "answer_raw": "{\"eligible\": false, \"reason\": \"3순위는 본인 월평균소득이 전년도 도시근로자 1인 가구 월평균소득의 100%(4,576,036원, 1인 가구 20%p 가산이 이미 반영된 금액) 이하여야 하는데, 신청자는 480만원으로 이를 초과합니다. 나이·무주택·미혼 요건과 총자산(25,100만원 이하)·자동차(4,542만원 이하) 기준은 충족하지만 소득기준 때문에 신청할 수 없습니다.\", \"evidence_quote\": \"- (1인) 4,576,036원\", \"evidence_page\": 3}",
+ "usage": {
+  "input": 30963,
+  "output": 1191,
+  "cache_read": 15685,
+  "cache_write": 15272,
+  "reasoning": 430
+ },
+ "cost_usd_estimate": 0.14915699999999998
+}

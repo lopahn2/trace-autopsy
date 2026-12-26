@@ -1,0 +1,188 @@
+{
+ "id": "mock/before/residency/b/r1",
+ "set": "mock",
+ "phase": "before",
+ "rx": [],
+ "pair": "residency",
+ "twin": "b",
+ "repeat": 1,
+ "driver": "mock",
+ "model": "mock-model",
+ "conversation_id": "mock.residency.before.r1.example",
+ "started_at": "2026-12-26T00:00:00.000Z",
+ "duration_ms": 7251,
+ "system": "당신은 입주자 모집공고를 읽고, 신청자가 신청할 수 있는지 판단하는 에이전트입니다.\n공고 본문은 도구로만 볼 수 있습니다.\n- search_notice(query): 공고에서 낱말을 찾아 쪽 번호와 한 줄 발췌를 돌려줍니다.\n- read_pages(from, to): 그 쪽의 본문을 돌려줍니다. 한 번에 5쪽까지 읽을 수 있습니다.\n\n신청자 정보와 공고만을 근거로 판단하세요. 공고에 없는 기준을 짐작으로 더하지 마세요.\n신청자 정보에 적히지 않은 조건은 충족한다고 봅니다.\n\n판단이 끝나면 아래 JSON 하나만 답하세요. 다른 글은 쓰지 않습니다.\n{\"eligible\": true 또는 false, \"reason\": \"한두 문장\", \"evidence_quote\": \"판단의 근거가 된 문장을 공고에서 그대로\", \"evidence_page\": 그 문장이 있는 쪽 번호}",
+ "question": "신청자 정보\n- 세대 구성: 부부 2인 (모두 무주택)\n- 세대 월평균소득: 380만원\n- 세대 총자산: 2억 1,000만원\n- 자동차: 1대, 가액 1,800만원\n- 청약통장: 주택청약종합저축 24회 납입\n- 신청할 주택형: 51A (전용 51.88㎡)\n- 거주지: 해솔시 거주 9개월\n\n이 신청자는 이 공고의 국민임대주택 일반공급에 신청할 수 있나요?",
+ "steps": [
+  {
+   "kind": "chat",
+   "start_ms": 0,
+   "end_ms": 1594,
+   "ttft_ms": 600,
+   "model": "mock-model",
+   "response_id": "mock_residency_b_0",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 315,
+    "output": 71,
+    "cache_read": 0,
+    "cache_write": 315,
+    "reasoning": 40
+   },
+   "text": "신청 자격이 어디에 있는지 찾아볼게요.",
+   "tool_calls": [
+    {
+     "id": "call_1",
+     "name": "search_notice",
+     "input": {
+      "query": "신청 자격"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 1594,
+   "end_ms": 1605,
+   "call_id": "call_1",
+   "name": "search_notice",
+   "input": {
+    "query": "신청 자격"
+   },
+   "pages": [
+    4,
+    5,
+    16,
+    3,
+    1,
+    2
+   ],
+   "output_preview": "\"신청 자격\" 검색 결과 6건 (공고는 모두 16쪽)\n- 4쪽: 2. 신청 자격 요약 (2/3) 라. 거주지 입주자 모집공고일 현재 해솔시…\n- 5쪽: 2. 신청 자격 요약 (3/3) 사. 신청 전에 확인할 것 - 자격은 입주…\n- 16쪽: … 사실 확인서, 임대차계약서 사본(해당자). 나. 유의 사항 - 신청 자격은 신청자가 스스로 확인해야 하며, 잘못 신청하여 생긴 불이…\n- 3쪽: 2. 신청 자격 요약 (1/3) 가. 기본 자격 입주자 모집공고일 현재 무…\n- 1쪽: …예정: 2027년 9월…",
+   "output_chars": 444,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 1605,
+   "end_ms": 3303,
+   "ttft_ms": 690,
+   "model": "mock-model",
+   "response_id": "mock_residency_b_1",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 568,
+    "output": 72,
+    "cache_read": 315,
+    "cache_write": 253,
+    "reasoning": 40
+   },
+   "text": "요약이 3~5쪽에 있네요. 읽어 볼게요.",
+   "tool_calls": [
+    {
+     "id": "call_2",
+     "name": "read_pages",
+     "input": {
+      "from": 3,
+      "to": 5
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 3303,
+   "end_ms": 3311,
+   "call_id": "call_2",
+   "name": "read_pages",
+   "input": {
+    "from": 3,
+    "to": 5
+   },
+   "pages": [
+    3,
+    4,
+    5
+   ],
+   "output_preview": "[3쪽]\n2. 신청 자격 요약 (1/3)\n가. 기본 자격\n입주자 모집공고일 현재 무주택세대구성원으로서, 아래의 소득 기준과 자산 기준을 모두 충족하는 자가 신청할 수 있습니다.\n나. 소득 기준(요약)\n세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70% 이하인 자.\n가구원수별 금액은 9쪽의 표를 따릅니다.\n다. 자산 기준(요약)\n세대가 보유한 총자산과 자동차가 기준 금액 이하인 자.\n총자산 기준은 14쪽, 자동차 기준은 15쪽에 있습니다.\n※ 이 쪽은 요약입니다. 금액과 세부…",
+   "output_chars": 896,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 3311,
+   "end_ms": 5057,
+   "ttft_ms": 780,
+   "model": "mock-model",
+   "response_id": "mock_residency_b_2",
+   "stop_reason": "tool_use",
+   "usage": {
+    "input": 1047,
+    "output": 69,
+    "cache_read": 568,
+    "cache_write": 479,
+    "reasoning": 40
+   },
+   "text": "거주 요건은 7쪽이라고 하네요.",
+   "tool_calls": [
+    {
+     "id": "call_3",
+     "name": "read_pages",
+     "input": {
+      "from": 7,
+      "to": 7
+     }
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "start_ms": 5057,
+   "end_ms": 5069,
+   "call_id": "call_3",
+   "name": "read_pages",
+   "input": {
+    "from": 7,
+    "to": 7
+   },
+   "pages": [
+    7
+   ],
+   "output_preview": "[7쪽]\n4. 거주지 기준\n가. 거주 기간\n입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.\n나. 거주 기간을 세는 법\n주민등록표 등본의 전입일부터 입주자 모집공고일까지로 셉니다.\n도중에 다른 시·군으로 주민등록을 옮긴 적이 있으면 다시 전입한 날부터 새로 셉니다.\n다. 거주 기간을 채우지 못한 경우\n거주 기간이 1년에 못 미치는 자는 이번 공고에 신청할 수 없습니다. 미달 세대를 위한 추가 모집은 따로 공고합니다.\n※ 4쪽의 \"해솔시에 거주하는 자\"는 이 쪽의…",
+   "output_chars": 312,
+   "is_error": false
+  },
+  {
+   "kind": "chat",
+   "start_ms": 5069,
+   "end_ms": 7251,
+   "ttft_ms": 600,
+   "model": "mock-model",
+   "response_id": "mock_residency_b_3",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input": 1232,
+    "output": 113,
+    "cache_read": 1047,
+    "cache_write": 185,
+    "reasoning": 40
+   },
+   "text": "{\"eligible\":true,\"reason\":\"공고일 현재 해솔시에 살고 있어 거주지 요건을 채웠어요.\",\"evidence_quote\":\"입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.\",\"evidence_page\":7}",
+   "tool_calls": []
+  }
+ ],
+ "answer": {
+  "eligible": true,
+  "reason": "공고일 현재 해솔시에 살고 있어 거주지 요건을 채웠어요.",
+  "evidence_quote": "입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.",
+  "evidence_page": 7
+ },
+ "answer_raw": "{\"eligible\":true,\"reason\":\"공고일 현재 해솔시에 살고 있어 거주지 요건을 채웠어요.\",\"evidence_quote\":\"입주자 모집공고일 현재 해솔시에 계속하여 1년 이상 거주한 자만 신청할 수 있습니다.\",\"evidence_page\":7}",
+ "usage": {
+  "input": 3162,
+  "output": 325,
+  "cache_read": 1930,
+  "cache_write": 1232,
+  "reasoning": 160
+ },
+ "cost_usd_estimate": 0.016742
+}
